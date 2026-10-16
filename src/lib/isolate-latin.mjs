@@ -4,8 +4,12 @@
 // appear in the wrong order. Code, explicit LTR/language blocks and our own term and quote
 // components are left alone.
 
-const LATIN_RUN = /[A-Za-zÀ-ÖØ-öø-ÿ0-9][A-Za-zÀ-ÖØ-öø-ÿ0-9 .,:/+\-–'’&]*[A-Za-zÀ-ÖØ-öø-ÿ0-9+]|[A-Za-zÀ-ÖØ-öø-ÿ]/g;
+const LATIN_RUN = /[A-Za-zÀ-ÖØ-öø-ÿ0-9][A-Za-zÀ-ÖØ-öø-ÿ0-9 .,:/+\-–'’&?!]*[A-Za-zÀ-ÖØ-öø-ÿ0-9+?!]|[A-Za-zÀ-ÖØ-öø-ÿ]/g;
 const HAS_LATIN_LETTER = /[A-Za-zÀ-ÖØ-öø-ÿ]/;
+// A German "?" or "!" at the end of a run would otherwise jump to the other side in RTL text, also in
+// the table of contents, which only sees plain text. A trailing LEFT-TO-RIGHT MARK keeps it in place.
+const LRM = String.fromCharCode(0x200e);
+const withMark = (run) => (/[?!]$/.test(run) ? run + LRM : run);
 const SKIP_TAGS = new Set(['code', 'pre', 'kbd', 'samp', 'bdi', 'bdo', 'script', 'style', 'svg', 'math', 'textarea', 'title']);
 const SKIP_COMPONENTS = new Set(['De', 'T', 'Quiz', 'TermTable', 'LessonHeader', 'Code']);
 
@@ -29,7 +33,7 @@ export function splitLatin(value) {
 	for (const m of value.matchAll(LATIN_RUN)) {
 		if (!HAS_LATIN_LETTER.test(m[0])) continue; // a bare number needs no isolation
 		if (m.index > last) parts.push({ type: 'text', value: value.slice(last, m.index) });
-		parts.push({ type: 'element', tagName: 'bdi', properties: { dir: 'ltr' }, children: [{ type: 'text', value: m[0] }] });
+		parts.push({ type: 'element', tagName: 'bdi', properties: { dir: 'ltr' }, children: [{ type: 'text', value: withMark(m[0]) }] });
 		last = m.index + m[0].length;
 	}
 	if (parts.length === 0) return null;

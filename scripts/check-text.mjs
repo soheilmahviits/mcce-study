@@ -21,6 +21,21 @@ async function* walk(dir) {
 	}
 }
 
+// 3. Slide-by-slide pages (*-folien.mdx) must have one "### اسلاید N" entry for every page 1..last,
+//    in order, so the student can follow the PDF without gaps.
+const PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+const toLatin = (s) => s.replace(/[۰-۹]/g, (d) => String(PERSIAN_DIGITS.indexOf(d)));
+
+function checkSlideSequence(rel, content) {
+	const numbers = [...content.matchAll(/^###\s+اسلاید\s+([۰-۹0-9]+)/gm)].map((m) => Number(toLatin(m[1])));
+	if (numbers.length === 0) return [`${rel}: no "### اسلاید N" entries found`];
+	const out = [];
+	numbers.forEach((n, i) => {
+		if (n !== i + 1) out.push(`${rel}: slide entry #${i + 1} is numbered ${n} (missing, duplicate or out of order)`);
+	});
+	return out.slice(0, 5);
+}
+
 const problems = [];
 for await (const file of walk(ROOT)) {
 	const rel = relative(ROOT, file).replaceAll('\\', '/');
@@ -30,7 +45,9 @@ for await (const file of walk(ROOT)) {
 		continue;
 	}
 	if (!TEXT_EXT.has(ext)) continue;
-	const lines = (await readFile(file, 'utf8')).split('\n');
+	const content = await readFile(file, 'utf8');
+	if (rel.endsWith('-folien.mdx')) problems.push(...checkSlideSequence(rel, content));
+	const lines = content.split('\n');
 	lines.forEach((line, i) => {
 		for (const m of line.matchAll(ARABIC)) {
 			const fix = m[0] === '\u064A' ? 'ی' : 'ک';

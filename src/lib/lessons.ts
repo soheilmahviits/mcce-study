@@ -105,7 +105,7 @@ export function termChipHtml(t: Term, short = false): string {
 
 // A run of Latin-script text (product names, abbreviations, German words) inside Persian prose.
 // Brackets stay outside the run so they pair up in the Persian context.
-const LATIN_RUN = /[A-Za-zÀ-ÖØ-öø-ÿ0-9][A-Za-zÀ-ÖØ-öø-ÿ0-9 .,:/+\-–'’&]*[A-Za-zÀ-ÖØ-öø-ÿ0-9+]|[A-Za-zÀ-ÖØ-öø-ÿ]/g;
+const LATIN_RUN = /[A-Za-zÀ-ÖØ-öø-ÿ0-9][A-Za-zÀ-ÖØ-öø-ÿ0-9 .,:/+\-–'’&?!]*[A-Za-zÀ-ÖØ-öø-ÿ0-9+?!]|[A-Za-zÀ-ÖØ-öø-ÿ]/g;
 
 /**
  * In Persian text every Latin run becomes its own bidi isolate. Without this, neutral characters

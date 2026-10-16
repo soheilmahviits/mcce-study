@@ -25,6 +25,7 @@ Eine Lektion = zwei Dateien mit derselben ID `<kurs>-<seite>`:
 |---|---|
 | `src/data/lessons/virt-ilv-03.yaml` | Begriffe (`terms`) und Fragen (`questions`: `tf`, `recall`) |
 | `src/content/docs/virt/ilv-03.mdx` | Erklärung mit `<T id="…" />`, `<De>`, `<Explain>`, `<TermTable>`, `<Quiz>` |
+| `src/content/docs/virt/ilv-03-folien.mdx` | Folie für Folie: ein `### اسلاید N · Titel` je PDF-Seite (Lint prüft lückenlose Nummerierung) |
 
 Kurs-IDs und Prüfungsdaten stehen in `src/data/courses.ts`, Termine in `src/data/semester.yaml`.
 Das Schema in `src/content.config.ts` und `src/lib/lessons.ts` lässt den Build scheitern bei
