@@ -1,0 +1,251 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import QuizItem from '../components/lesson/QuizItem.astro';
+import TermCard from '../components/lesson/TermCard.astro';
+import { registry } from '../lib/lessons';
+
+const { lessons, pages, terms } = await registry();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (lessonId: string) => `${base}/${pages.get(lessonId)}/`;
+const all = [...lessons.values()];
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'مرور روزانه',
+		description: 'مرور فاصله‌دار سؤال‌ها و اصطلاح‌های همه‌ی درس‌ها',
+		pagefind: false,
+		tableOfContents: false,
+	}}
+>
+	<div class="review" data-review data-pagefind-ignore>
+		<p class="storage-banner" data-storage-banner hidden></p>
+		<div class="review-stats" data-stats>در حال بارگذاری…</div>
+		<div class="review-controls">
+			<button type="button" data-start hidden>شروع مرور</button>
+		</div>
+		<div class="review-stage" data-stage></div>
+		<div class="review-nav" data-nav hidden>
+			<span data-progress></span>
+			<button type="button" data-next disabled>بعدی ←</button>
+		</div>
+
+		<details class="review-backup">
+			<summary>پشتیبان‌گیری از پیشرفت (Export / Import)</summary>
+			<p>
+				پیشرفت فقط در همین مرورگر ذخیره می‌شود. هفته‌ای یک بار پشتیبان بگیر و فایل را بیرون از مخزن عمومی نگه دار (مثلاً
+				<code dir="ltr">D:\MCCE\_fortschritt\</code>). برای انتقال به دستگاه دیگر، همان فایل را آنجا وارد کن.
+			</p>
+			<p>
+				<button type="button" data-export>دانلود پشتیبان</button>
+				<label class="file-label">
+					وارد کردن پشتیبان
+					<input type="file" accept="application/json,.json" data-import />
+				</label>
+			</p>
+			<p data-io-result></p>
+		</details>
+
+		<div data-pool hidden>
+			{
+				all.map((l) => (
+					<>
+						{l.questions.map((q) => (
+							<QuizItem lesson={l} q={q} href={href(l.lesson)} hidden />
+						))}
+						{l.terms.map((t) => (
+							<>
+								<TermCard lesson={l} term={terms.get(t.id)!} direction="de" href={href(l.lesson)} />
+								<TermCard lesson={l} term={terms.get(t.id)!} direction="fa" href={href(l.lesson)} />
+							</>
+						))}
+					</>
+				))
+			}
+		</div>
+	</div>
+</StarlightPage>
+
+<script>
+	import { wireItem, resetItem, examOf } from '../scripts/items';
+	import { getState, record, setLastMisses, exportBackup, importBackup } from '../scripts/store';
+	import { localDay, type Grade } from '../scripts/leitner';
+
+	const SESSION_CAP = 40;
+	const RETRY_GAP = 4;
+	const fa = (x: number) => x.toLocaleString('fa-IR');
+
+	const root = document.querySelector<HTMLElement>('[data-review]')!;
+	const poolEl = root.querySelector<HTMLElement>('[data-pool]')!;
+	const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+	const stats = root.querySelector<HTMLElement>('[data-stats]')!;
+	const startBtn = root.querySelector<HTMLButtonElement>('[data-start]')!;
+	const nav = root.querySelector<HTMLElement>('[data-nav]')!;
+	const nextBtn = root.querySelector<HTMLButtonElement>('[data-next]')!;
+	const progress = root.querySelector<HTMLElement>('[data-progress]')!;
+
+	const pool = new Map<string, HTMLElement>();
+	poolEl.querySelectorAll<HTMLElement>('.qi').forEach((el) => pool.set(el.dataset.key!, el));
+
+	/** Round-robin across lessons (interleaving), then pull items with the same `group` next to each other. */
+	function order(keys: string[]): string[] {
+		const byLesson = new Map<string, string[]>();
+		for (const k of keys) {
+			const lesson = pool.get(k)!.dataset.lesson!;
+			byLesson.set(lesson, [...(byLesson.get(lesson) ?? []), k]);
+		}
+		const lists = [...byLesson.values()];
+		const mixed: string[] = [];
+		while (lists.some((l) => l.length)) for (const l of lists) if (l.length) mixed.push(l.shift()!);
+		const out: string[] = [];
+		const used = new Set<string>();
+		for (const k of mixed) {
+			if (used.has(k)) continue;
+			out.push(k);
+			used.add(k);
+			const group = pool.get(k)!.dataset.group;
+			if (!group) continue;
+			for (const other of mixed) {
+				if (!used.has(other) && pool.get(other)!.dataset.group === group) {
+					out.push(other);
+					used.add(other);
+				}
+			}
+		}
+		return out;
+	}
+
+	function dueKeys(): string[] {
+		const s = getState();
+		const today = localDay();
+		const due = Object.entries(s.cards)
+			.filter(([k, c]) => c.due <= today && pool.has(k))
+			.sort(([, a], [, b]) => a.due.localeCompare(b.due))
+			.map(([k]) => k);
+		const misses = s.lastMisses.filter((k) => due.includes(k));
+		const rest = due.filter((k) => !misses.includes(k));
+		return [...misses, ...order(rest)];
+	}
+
+	function showStats() {
+		const s = getState();
+		const due = dueKeys();
+		const scheduled = Object.keys(s.cards).filter((k) => pool.has(k)).length;
+		const perCourse = new Map<string, number>();
+		for (const k of due) {
+			const c = pool.get(k)!.querySelector('.qi-course')!.textContent!;
+			perCourse.set(c, (perCourse.get(c) ?? 0) + 1);
+		}
+		if (scheduled === 0) {
+			stats.innerHTML = '';
+			stats.append(
+				'هنوز چیزی در برنامه‌ی مرور نیست. یک درس را بخوان، آزمونش را بده و دکمه‌ی «افزودن به مرور» را بزن.',
+			);
+			startBtn.hidden = true;
+			return;
+		}
+		if (due.length === 0) {
+			const upcoming = Object.values(s.cards)
+				.map((c) => c.due)
+				.sort()[0];
+			const nextDay = new Date(`${upcoming}T00:00:00`).toLocaleDateString('fa-IR', { calendar: 'gregory', weekday: 'long', day: 'numeric', month: 'long' });
+			stats.textContent = `امروز چیزی برای مرور نمانده. ✔ (${fa(scheduled)} مورد در برنامه؛ نوبت بعدی: ${nextDay})`;
+			startBtn.hidden = true;
+			return;
+		}
+		const parts = [...perCourse].map(([c, n]) => `${c}: ${fa(n)}`).join(' · ');
+		const capped = due.length > SESSION_CAP ? ` (این جلسه ${fa(SESSION_CAP)} تا؛ بقیه فردا)` : '';
+		stats.textContent = `امروز ${fa(due.length)} مورد برای مرور${capped} — ${parts}`;
+		startBtn.hidden = false;
+	}
+
+	let queue: string[] = [];
+	let pos = 0;
+	const attempted = new Set<string>();
+	const missed = new Set<string>();
+	let correctFirst = 0;
+	let current: HTMLElement | undefined;
+
+	function park(el: HTMLElement) {
+		el.hidden = true;
+		poolEl.append(el);
+	}
+
+	function show() {
+		if (current) park(current);
+		if (pos >= queue.length) return end();
+		const el = pool.get(queue[pos])!;
+		if (el.dataset.state) resetItem(el);
+		el.hidden = false;
+		stage.append(el);
+		current = el;
+		nextBtn.disabled = true;
+		progress.textContent = `${fa(pos + 1)} / ${fa(queue.length)}`;
+		el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+	}
+
+	function onGrade(el: HTMLElement, grade: Grade) {
+		const key = el.dataset.key!;
+		if (!attempted.has(key)) {
+			attempted.add(key);
+			record(key, grade, examOf(el));
+			if (grade === 1) missed.add(key);
+			else correctFirst++;
+		}
+		// Repeat until correct once: a miss comes back a few items later in the same session.
+		if (grade === 1) queue.splice(Math.min(queue.length, pos + 1 + RETRY_GAP), 0, key);
+		nextBtn.disabled = false;
+		nextBtn.focus();
+	}
+
+	function end() {
+		current = undefined;
+		nav.hidden = true;
+		setLastMisses([...missed]);
+		stage.textContent = `جلسه تمام شد: ${fa(correctFirst)} از ${fa(attempted.size)} در اولین تلاش درست. ${
+			missed.size ? `${fa(missed.size)} مورد فردا اول از همه دوباره می‌آید.` : 'عالی!'
+		}`;
+		showStats();
+	}
+
+	for (const el of pool.values()) wireItem(el, onGrade);
+
+	startBtn.addEventListener('click', () => {
+		queue = dueKeys().slice(0, SESSION_CAP);
+		pos = 0;
+		attempted.clear();
+		missed.clear();
+		correctFirst = 0;
+		stage.textContent = '';
+		startBtn.hidden = true;
+		nav.hidden = false;
+		show();
+	});
+
+	nextBtn.addEventListener('click', () => {
+		pos++;
+		show();
+	});
+
+	const io = root.querySelector<HTMLElement>('[data-io-result]')!;
+	root.querySelector('[data-export]')!.addEventListener('click', () => {
+		exportBackup();
+		io.textContent = 'فایل پشتیبان دانلود شد.';
+	});
+	root.querySelector<HTMLInputElement>('[data-import]')!.addEventListener('change', async (e) => {
+		const input = e.currentTarget as HTMLInputElement;
+		const f = input.files?.[0];
+		if (!f) return;
+		try {
+			const r = importBackup(await f.text());
+			io.textContent = `وارد شد: ${fa(r.cards)} کارت به‌روز شد، ${fa(r.log)} پاسخ تازه به تاریخچه اضافه شد.`;
+			showStats();
+		} catch (err) {
+			io.textContent = `وارد نشد: ${err instanceof Error ? err.message : String(err)}`;
+		} finally {
+			input.value = '';
+		}
+	});
+
+	showStats();
+</script>

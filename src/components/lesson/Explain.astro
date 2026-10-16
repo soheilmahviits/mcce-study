@@ -1,0 +1,17 @@
+---
+interface Props {
+	/** the self-explanation prompt, Persian (optionally followed by the German question) */
+	q: string;
+}
+
+const { q } = Astro.props;
+---
+
+<div class="explain">
+	<p class="explain-q"><strong>🤔 {q}</strong></p>
+	<textarea rows="3" dir="rtl" placeholder="دو تا چهار جمله با کلمات خودت بنویس، بعد پاسخ نمونه را باز کن."></textarea>
+	<details>
+		<summary>پاسخ نمونه</summary>
+		<div class="explain-a"><slot /></div>
+	</details>
+</div>

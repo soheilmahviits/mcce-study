@@ -1,0 +1,14 @@
+---
+import { getTerm, termChipHtml } from '../../lib/lessons';
+
+interface Props {
+	id: string;
+	/** Persian + German only, for repeated mentions */
+	short?: boolean;
+}
+
+const { id, short = false } = Astro.props;
+const html = termChipHtml(await getTerm(id), short);
+---
+
+<Fragment set:html={html} />

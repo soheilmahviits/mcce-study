@@ -1,0 +1,112 @@
+---
+import { COURSES } from '../../data/courses';
+import { KIND_LABEL, formatDay, formatMonth, sortedDeadlines } from './deadlines';
+
+const items = await sortedDeadlines();
+const groups = new Map<string, typeof items>();
+for (const d of items) {
+	const key = d.date ? formatMonth(d.date) : 'بدون تاریخ';
+	groups.set(key, [...(groups.get(key) ?? []), d]);
+}
+---
+
+<div class="plan" data-plan>
+	<p class="storage-banner" data-storage-banner hidden></p>
+	<div class="plan-filters">
+		<label><input type="checkbox" data-show-past /> نمایش موارد گذشته</label>
+		<label><input type="checkbox" data-only-exams /> فقط امتحان‌ها، تحویل‌ها و کارهای گروهی</label>
+	</div>
+	{
+		[...groups].map(([month, list]) => (
+			<section class="plan-month">
+				<h3>{month}</h3>
+				<ul>
+					{list.map((d) => (
+						<li class={`plan-item kind-${d.kind}`} data-id={d.id} data-date={d.date ?? ''} data-kind={d.kind}>
+							<label class="plan-check" title="انجام شد">
+								<input type="checkbox" data-done />
+							</label>
+							<div class="plan-body">
+								<p class="plan-head">
+									<span class="plan-date">
+										{d.date ? formatDay(d.date) : '—'}
+										{d.time && (
+											<>
+												{' · '}
+												<bdi dir="ltr">{d.time}</bdi>
+											</>
+										)}
+									</span>
+									<span class="plan-badge plan-course">{COURSES[d.course].short}</span>
+									<span class={`plan-badge plan-kind kind-${d.kind}`}>{KIND_LABEL[d.kind]}</span>
+									{d.weight && (
+										<bdi class="plan-weight" dir="ltr">
+											{d.weight}
+										</bdi>
+									)}
+									<span class="plan-left" data-left />
+								</p>
+								<p class="plan-title" lang={COURSES[d.course].examLang} dir="ltr">
+									{d.title}
+								</p>
+								{d.note_fa && <p class="plan-note">{d.note_fa}</p>}
+								{d.confirm && <p class="plan-confirm">⚠ تاریخ قطعی نیست؛ از استاد یا در Moodle تأیید کن.</p>}
+							</div>
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
+</div>
+
+<script>
+	import { getState, setDone, onChange } from '../../scripts/store';
+	import { localDay } from '../../scripts/leitner';
+
+	const root = document.querySelector<HTMLElement>('[data-plan]');
+	if (root) {
+		const items = [...root.querySelectorAll<HTMLElement>('.plan-item')];
+		const showPast = root.querySelector<HTMLInputElement>('[data-show-past]')!;
+		const onlyExams = root.querySelector<HTMLInputElement>('[data-only-exams]')!;
+		const fa = (x: number) => x.toLocaleString('fa-IR');
+		const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
+
+		const render = () => {
+			const today = localDay();
+			const done = getState().done;
+			for (const el of items) {
+				const date = el.dataset.date;
+				const isDone = Boolean(done[el.dataset.id!]);
+				const past = Boolean(date && date < today);
+				el.querySelector<HTMLInputElement>('[data-done]')!.checked = isDone;
+				el.classList.toggle('done', isDone);
+				el.classList.toggle('past', past);
+				const left = el.querySelector<HTMLElement>('[data-left]')!;
+				if (date && !past) {
+					const n = daysBetween(today, date);
+					left.textContent = n === 0 ? 'امروز!' : n === 1 ? 'فردا' : `${fa(n)} روز مانده`;
+					el.classList.toggle('soon', n <= 7 && !isDone);
+				} else {
+					left.textContent = '';
+					el.classList.remove('soon');
+				}
+				const examish = ['abgabe', 'pruefung', 'gruppe'].includes(el.dataset.kind!);
+				el.hidden = (past && !showPast.checked) || (onlyExams.checked && !examish);
+			}
+			root.querySelectorAll<HTMLElement>('.plan-month').forEach((m) => {
+				m.hidden = [...m.querySelectorAll<HTMLElement>('.plan-item')].every((li) => li.hidden);
+			});
+		};
+
+		for (const el of items) {
+			el.querySelector<HTMLInputElement>('[data-done]')!.addEventListener('change', (e) => {
+				setDone(el.dataset.id!, (e.currentTarget as HTMLInputElement).checked);
+			});
+		}
+		showPast.addEventListener('change', render);
+		onlyExams.addEventListener('change', render);
+		onChange(render);
+		render();
+	}
+</script>

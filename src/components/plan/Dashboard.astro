@@ -1,0 +1,131 @@
+---
+import { COURSES } from '../../data/courses';
+import { itemKey, registry } from '../../lib/lessons';
+import { KIND_LABEL, formatDay, sortedDeadlines } from './deadlines';
+
+const { lessons, pages } = await registry();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const lessonList = [...lessons.values()].map((l) => ({
+	id: l.lesson,
+	title: l.title,
+	course: COURSES[l.course].short,
+	href: `${base}/${pages.get(l.lesson)}/`,
+	keys: [
+		...l.questions.map((q) => itemKey(l.lesson, q.id)),
+		...l.terms.flatMap((t) => [`${l.lesson}:term:${t.id}:de`, `${l.lesson}:term:${t.id}:fa`]),
+	],
+}));
+const deadlines = (await sortedDeadlines())
+	.filter((d) => d.date)
+	.map((d) => ({
+		id: d.id,
+		date: d.date!,
+		day: formatDay(d.date!),
+		course: COURSES[d.course].short,
+		kind: KIND_LABEL[d.kind],
+		title: d.title,
+		weight: d.weight ?? '',
+	}));
+---
+
+<div class="dash" data-dashboard data-lessons={JSON.stringify(lessonList)} data-deadlines={JSON.stringify(deadlines)}>
+	<p class="storage-banner" data-storage-banner hidden></p>
+	<div class="dash-due">
+		<p data-due>…</p>
+		<a class="dash-button" href={`${base}/review/`}>شروع مرور روزانه</a>
+	</div>
+	<p class="dash-export" data-export-reminder hidden></p>
+
+	<h2>نزدیک‌ترین کارها</h2>
+	<ol class="dash-next" data-next></ol>
+	<p><a href={`${base}/semesterplan/`}>برنامه‌ی کامل ترم ←</a></p>
+
+	<h2>درس‌ها و میزان تسلط</h2>
+	<ul class="dash-lessons">
+		{
+			lessonList.map((l) => (
+				<li>
+					<a href={l.href} lang="de" dir="ltr">
+						{l.title}
+					</a>
+					<span class="plan-badge plan-course">{l.course}</span>
+					<meter min="0" max="1" value="0" data-mastery={l.id} title="سهم مواردی که دست‌کم دو بار درست و مطمئن جواب داده‌ای" />
+					<span data-mastery-text={l.id} />
+				</li>
+			))
+		}
+	</ul>
+</div>
+
+<script>
+	import { getState, daysSinceExport } from '../../scripts/store';
+	import { localDay, mastery } from '../../scripts/leitner';
+
+	interface DeadlineRow {
+		id: string;
+		date: string;
+		day: string;
+		course: string;
+		kind: string;
+		title: string;
+		weight: string;
+	}
+
+	const root = document.querySelector<HTMLElement>('[data-dashboard]');
+	if (root) {
+		const fa = (x: number) => x.toLocaleString('fa-IR');
+		const s = getState();
+		const today = localDay();
+		const lessons: { id: string; keys: string[] }[] = JSON.parse(root.dataset.lessons!);
+		const deadlines: DeadlineRow[] = JSON.parse(root.dataset.deadlines!);
+
+		const known = new Set(lessons.flatMap((l) => l.keys));
+		const scheduled = Object.keys(s.cards).filter((k) => known.has(k)).length;
+		const due = Object.entries(s.cards).filter(([k, c]) => known.has(k) && c.due <= today).length;
+		root.querySelector('[data-due]')!.textContent =
+			due > 0
+				? `امروز ${fa(due)} مورد برای مرور داری.`
+				: scheduled > 0
+					? 'امروز مروری نمانده. ✔'
+					: 'هنوز مروری شروع نکرده‌ای؛ از اولین درس شروع کن.';
+
+		const days = daysSinceExport();
+		if (scheduled > 0 && (days === null || days >= 7)) {
+			const reminder = root.querySelector<HTMLElement>('[data-export-reminder]')!;
+			reminder.hidden = false;
+			reminder.textContent =
+				days === null
+					? '⚠ هنوز از پیشرفتت پشتیبان نگرفته‌ای (صفحه‌ی «مرور روزانه» ← پشتیبان‌گیری).'
+					: `⚠ آخرین پشتیبان ${fa(days)} روز پیش بوده؛ یکی بگیر.`;
+		}
+
+		const next = root.querySelector<HTMLElement>('[data-next]')!;
+		const upcoming = deadlines.filter((d) => d.date >= today && !s.done[d.id]).slice(0, 7);
+		for (const d of upcoming) {
+			const li = document.createElement('li');
+			const n = Math.round((Date.parse(d.date) - Date.parse(today)) / 86_400_000);
+			const when = n === 0 ? 'امروز' : n === 1 ? 'فردا' : `${fa(n)} روز دیگر`;
+			const head = document.createElement('strong');
+			head.textContent = `${d.day} (${when}) · ${d.course} · ${d.kind}`;
+			if (d.weight) {
+				const w = document.createElement('bdi');
+				w.dir = 'ltr';
+				w.textContent = d.weight;
+				head.append(' · ', w);
+			}
+			const title = document.createElement('span');
+			title.dir = 'ltr';
+			title.textContent = d.title;
+			li.append(head, document.createElement('br'), title);
+			if (n <= 3) li.classList.add('soon');
+			next.append(li);
+		}
+		if (upcoming.length === 0) next.textContent = 'کار باقی‌مانده‌ای در برنامه نیست.';
+
+		for (const l of lessons) {
+			const m = mastery(s.cards, l.keys);
+			root.querySelector<HTMLMeterElement>(`[data-mastery="${l.id}"]`)!.value = m;
+			root.querySelector(`[data-mastery-text="${l.id}"]`)!.textContent = `${fa(Math.round(m * 100))}٪`;
+		}
+	}
+</script>

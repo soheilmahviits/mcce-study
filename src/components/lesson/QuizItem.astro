@@ -1,0 +1,118 @@
+---
+import { COURSES } from '../../data/courses';
+import { inline, itemKey, type LessonData, type Question } from '../../lib/lessons';
+
+interface Props {
+	lesson: LessonData;
+	q: Question;
+	/** link back to the lesson page (shown on the review page) */
+	href?: string;
+	hidden?: boolean;
+}
+
+const { lesson, q, href, hidden = false } = Astro.props;
+const course = COURSES[lesson.course];
+const lang = lesson.examLang;
+const key = itemKey(lesson.lesson, q.id);
+const explain = await inline(q.explain_fa, { rtl: true });
+const qHtml = await inline(q.q);
+const correctHtml = q.type === 'tf' ? await inline(q.answer ? q.q : q.correction) : '';
+const temptingHtml = q.type === 'tf' && !q.answer ? await inline(q.why_tempting_fa, { rtl: true }) : '';
+const modelHtml = q.type === 'recall' ? await inline(q.model) : '';
+const checklistHtml = q.type === 'recall' ? await Promise.all(q.checklist.map((c) => inline(c))) : [];
+const slideRef = q.slide ? `اسلاید ${q.slide.toLocaleString('fa-IR')}` : '';
+---
+
+<article
+	class="qi"
+	data-key={key}
+	data-type={q.type}
+	data-lesson={lesson.lesson}
+	data-course={lesson.course}
+	data-exam={course.examDate ?? ''}
+	data-group={q.group ?? ''}
+	data-answer={q.type === 'tf' ? String(q.answer) : undefined}
+	hidden={hidden}
+>
+	<p class="qi-meta">
+		<span class="qi-badge">{q.type === 'tf' ? 'صحیح / غلط' : 'سؤال امتحانی'}</span>
+		<span class="qi-course">{course.short}</span>
+	</p>
+	<p class="qi-q" lang={lang} dir="ltr" set:html={qHtml} />
+
+	{
+		q.type === 'tf' ? (
+			<>
+				<div class="qi-actions">
+					<button type="button" data-choice="true">
+						صحیح · <span lang={lang}>{lang === 'de' ? 'Richtig' : 'True'}</span>
+					</button>
+					<button type="button" data-choice="false">
+						غلط · <span lang={lang}>{lang === 'de' ? 'Falsch' : 'False'}</span>
+					</button>
+					<button type="button" data-choice="dk" class="qi-dk">
+						نمی‌دانم
+					</button>
+					<label class="qi-guess">
+						<input type="checkbox" data-guess /> حدس زدم
+					</label>
+				</div>
+				<div class="qi-fix" hidden>
+					<label>
+						جمله‌ی درست را بنویس (اختیاری):
+						<input type="text" lang={lang} dir="ltr" autocomplete="off" />
+					</label>
+					<button type="button" data-fix-done>
+						بررسی
+					</button>
+				</div>
+				<div class="qi-feedback" hidden>
+					<p class="qi-verdict" data-verdict />
+					<p class="qi-correct" lang={lang} dir="ltr">
+						✔ <span set:html={correctHtml} />
+					</p>
+					<p class="qi-explain" set:html={explain} />
+					{temptingHtml && (
+						<p class="qi-tempting">
+							<strong>چرا وسوسه‌انگیز بود؟</strong> <span set:html={temptingHtml} />
+						</p>
+					)}
+					<p class="qi-ref">
+						{slideRef}
+						{href && <a href={href}>بازگشت به درس</a>}
+					</p>
+				</div>
+			</>
+		) : (
+			<>
+				<p class="qi-hint">اول خودت جواب بده (آلمانی یا فارسی)، بعد پاسخ نمونه را ببین.</p>
+				<textarea lang={lang} dir="auto" rows="4" />
+				<div class="qi-actions">
+					<button type="button" data-reveal>
+						نمایش پاسخ نمونه
+					</button>
+				</div>
+				<div class="qi-feedback" hidden>
+					<div class="qi-model" lang={lang} dir="ltr" set:html={modelHtml} />
+					<fieldset class="qi-check">
+						<legend>کدام نکته‌ها در پاسخ تو بود؟</legend>
+						{checklistHtml.map((c) => (
+							<label lang={lang} dir="ltr">
+								<input type="checkbox" /> <span set:html={c} />
+							</label>
+						))}
+					</fieldset>
+					<button type="button" data-grade-recall>
+						ثبت نتیجه
+					</button>
+					<p class="qi-verdict" data-verdict />
+					<p class="qi-explain" set:html={explain} />
+					<p class="qi-ref">
+						{slideRef}
+						{href && <a href={href}>بازگشت به درس</a>}
+					</p>
+				</div>
+			</>
+		)
+	}
+</article>

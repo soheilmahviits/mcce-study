@@ -1,0 +1,419 @@
+# Semester plan WS 2026 – source: Moodle course pages (LV Planung, Beurteilung, Aufgaben), read 2026-10-16.
+# kind: abgabe | pruefung | praesenz | gruppe | info
+# confirm: true  -> Moodle still shows a date from last year or the dates contradict each other; ask the lecturer.
+
+# --- Virtualisierungstechnologien ---------------------------------------------------------
+- id: virt-pt1
+  course: virt
+  date: "2026-10-24"
+  time: "14:00"
+  kind: praesenz
+  title: "PT Termin 1: Organisatorisches + Azure Intro (praktisch)"
+- id: virt-pt2
+  course: virt
+  date: "2026-11-21"
+  time: "09:30"
+  kind: praesenz
+  title: "PT Termin 2: Cloud-native Workloads, Infrastructure as Code, Configuration as Code"
+- id: virt-ilv3
+  course: virt
+  date: "2026-12-05"
+  time: "14:00"
+  kind: pruefung
+  title: "ILV Termin 3 (Hybride Cloud 2/2, Cloud Security & Compliance) + laufende Moodle-Prüfung"
+  weight: "Teil von 60 %"
+  note_fa: "طبق اسلاید ماژول ۱، آزمون هر جلسه درباره‌ی محتوای جلسه‌ی قبل است. چون یک آزمون در ۱۶ اکتبر هم برگزار شد، زمان دقیق آزمون بعدی را از استاد بپرس."
+  confirm: true
+- id: virt-pt3
+  course: virt
+  date: "2026-12-19"
+  time: "09:30"
+  kind: pruefung
+  title: "PT Termin 3: Container + AKS – mit Moodle-Prüfung über ILV Termin 3"
+  weight: "Teil von 60 %"
+  confirm: true
+- id: virt-pt4
+  course: virt
+  date: "2026-12-19"
+  time: "14:00"
+  kind: praesenz
+  title: "PT Termin 4: Cloud Compliance & Security, ISO 27001:2022, CSA"
+- id: virt-pres
+  course: virt
+  date: "2027-01-22"
+  kind: gruppe
+  title: "Abschlusspräsentation: Azure Landing Zones – Design Area der eigenen Gruppe (10–15 min) + Abgabe der Präsentation"
+  weight: "20 % (ILV)"
+  note_fa: "Vortrag ۶۰٪ (شامل ۲۰٪ پرسش و پاسخ) + فایل ارائه ۴۰٪. موضوع هر گروه: یکی از Design Areas در Microsoft CAF → Ready."
+- id: virt-pt5
+  course: virt
+  date: "2027-01-22"
+  time: "17:45"
+  kind: praesenz
+  title: "PT Termin 5: Azure Arc"
+- id: virt-event
+  course: virt
+  date: "2027-01-29"
+  time: "14:00"
+  kind: praesenz
+  title: "Abschlussevent in Wien (Microsoft Cybersecurity Referenzarchitektur, War Stories)"
+- id: virt-uebungen
+  course: virt
+  date: "2027-01-31"
+  kind: abgabe
+  title: "PT: Abgabe der Übungsprotokolle – mindestens 5 praktische und insgesamt 8 Übungen"
+  weight: "90 % (PT, 6 ECTS)"
+  note_fa: "سنگین‌ترین کار ترم. پروتکل هر تمرین را همان هفته بنویس؛ حتی تمرین ناموفق با مستندسازی خوب نمره می‌گیرد."
+  confirm: true
+
+# --- Einführung in Cloud Computing ----------------------------------------------------------
+- id: ccc-roadmap
+  course: ccc
+  date: "2026-12-17"
+  time: "23:59"
+  kind: gruppe
+  title: "Cloud Migration Roadmap (PDF, gleiche Gruppe und Fallbeispiel wie in Impact of Cloud)"
+  weight: "10 %"
+- id: ccc-test
+  course: ccc
+  date: "2026-12-18"
+  time: "14:00"
+  kind: pruefung
+  title: "Abschlusstest (Moodle, 14:00–15:00)"
+  weight: "60 %"
+- id: ccc-hebel
+  course: ccc
+  date: "2026-12-18"
+  kind: praesenz
+  title: "Hebelworkshop (gemeinsam mit Impact of Cloud Computing)"
+- id: ccc-massnahmen
+  course: ccc
+  date: "2026-12-23"
+  time: "23:59"
+  kind: gruppe
+  title: "Maßnahmenkatalog (PDF, ein Upload pro Gruppe)"
+  weight: "10 %"
+
+# --- Aktuelle Themen --------------------------------------------------------------------------
+- id: aktt-ha
+  course: aktt
+  date: "2026-11-21"
+  kind: praesenz
+  title: "Präsenz: High Availability (Datenbank hochverfügbar machen)"
+- id: aktt-iac
+  course: aktt
+  date: "2027-01-08"
+  kind: praesenz
+  title: "Präsenz: Infrastructure as Code (OpenTofu, Ansible)"
+- id: aktt-infra
+  course: aktt
+  date: "2027-02-01"
+  time: "23:59"
+  kind: abgabe
+  title: "Abgabe Infrastruktur (Erweiterung der OpenStack-Infrastruktur im Selbststudium)"
+  weight: "80 %"
+
+# --- Auditverfahren und Normen ----------------------------------------------------------------
+- id: audit-feedback
+  course: audit
+  date: "2026-11-03"
+  kind: info
+  title: "Feedback-Runde zur Team-Ausarbeitung beginnt (E-Mail oder Telefonkonferenz)"
+- id: audit-team
+  course: audit
+  date: "2026-12-18"
+  time: "19:00"
+  kind: gruppe
+  title: "Upload Kriterienkatalog des Teams + Präsentation der Bewertungsmodelle"
+- id: audit-analyse
+  course: audit
+  date: "2027-01-08"
+  kind: abgabe
+  title: "Einzelarbeit: Analyse eines Cloud Service (Paper + XLS + 5-min-Präsentation)"
+  note_fa: "در صورت نمره‌ی منفی: امتحان شفاهی از کل مطالب. تاریخ آپلود در Moodle هنوز مال سال قبل است."
+  confirm: true
+
+# --- Datenschutz und Lizenzrecht ----------------------------------------------------------------
+- id: dsr-einzel
+  course: dsr
+  date: "2026-10-23"
+  time: "23:59"
+  kind: abgabe
+  title: "Einzelarbeit (Datenanalyse): 3 Cloud-Services – welche personenbezogenen Daten, Zweck, Empfänger, was fehlt?"
+  weight: "30 %"
+  note_fa: "هر صفحه‌ای که می‌بینی را با URL و اسکرین‌شات با تاریخ ثبت کن. این کار باید مثبت باشد."
+- id: dsr-p2
+  course: dsr
+  date: "2026-11-07"
+  kind: praesenz
+  title: "Präsenz: Cybersecurity (NISG, TKG), Gewerblicher Rechtsschutz, Lizenzrecht, Haftung"
+- id: dsr-worldcafe
+  course: dsr
+  date: "2027-01-09"
+  kind: pruefung
+  title: "World Café + Prüfung (Gruppenvortrag max. 10 min, Einzelfragen möglich)"
+  weight: "60 %"
+
+# --- Decision-Making Methods ----------------------------------------------------------------------
+- id: dmm-s2
+  course: dmm
+  date: "2026-10-24"
+  kind: pruefung
+  title: "Session 2 + Online Quiz 2: Prospect Theory, loss aversion, framing, anchoring, present bias"
+  weight: "25 %"
+  note_fa: "لپ‌تاپ همراه داشته باش (Safe Exam Browser)."
+- id: dmm-s3
+  course: dmm
+  date: "2026-11-20"
+  kind: pruefung
+  title: "Session 3 + Online Quiz 3: social preferences, group decisions, nudging, defaults"
+  weight: "25 %"
+- id: dmm-s4
+  course: dmm
+  date: "2026-12-04"
+  kind: pruefung
+  title: "Session 4 + Online Quiz 4: choice overload, algorithmic decision-making, debiasing"
+  weight: "25 %"
+
+# --- Finanzielle Methoden und Kalkulation (English) ---------------------------------------------
+- id: fin-m34
+  course: fin
+  date: "2026-10-23"
+  kind: praesenz
+  title: "Cost Accounting (Modules 3+4): direct/indirect, fixed/variable, unit costs"
+- id: fin-gw1
+  course: fin
+  date: "2026-11-19"
+  kind: gruppe
+  title: "Groupwork 1 presentation (online via Teams, 10 min, 3–4 slides)"
+  weight: "15 %"
+- id: fin-m56
+  course: fin
+  date: "2026-11-20"
+  kind: praesenz
+  title: "Investing (Modules 5+6): payback period, DCF, time value of money"
+- id: fin-concept
+  course: fin
+  date: "2026-12-01"
+  kind: abgabe
+  title: "Essay concept (one-pager: CSP or CSC role, topic, approach)"
+  weight: "15 %"
+  confirm: true
+- id: fin-gw2
+  course: fin
+  date: "2026-12-05"
+  kind: gruppe
+  title: "Groupwork 2 presentation: cost case + business case of a BaaS cloud service (on site)"
+  weight: "15 %"
+- id: fin-m78
+  course: fin
+  date: "2027-01-09"
+  kind: praesenz
+  title: "FinOps and course wrap-up (Modules 7+8)"
+- id: fin-essay
+  course: fin
+  date: "2027-01-22"
+  kind: abgabe
+  title: "Essay (CSP or CSC) – improvement after feedback possible until 2027-02-05"
+  weight: "45 %"
+  confirm: true
+
+# --- Impact of Cloud Computing on Organisations -------------------------------------------------
+- id: impcc-ist
+  course: impcc
+  date: "2026-11-05"
+  time: "23:59"
+  kind: gruppe
+  title: "IST-Dokumentation – Beispielorganisation (Gruppe)"
+  weight: "10 %"
+- id: impcc-li1
+  course: impcc
+  date: "2026-11-05"
+  time: "23:59"
+  kind: abgabe
+  title: "LinkedIn Learning: Grundlagen Digitale Transformation (Zertifikat)"
+  weight: "15 %"
+- id: impcc-reflexion
+  course: impcc
+  date: "2026-11-05"
+  time: "23:59"
+  kind: abgabe
+  title: "Reflexion zum CDO-CIO Do-it Kit (400–700 Wörter)"
+  weight: "15 %"
+- id: impcc-p2
+  course: impcc
+  date: "2026-11-06"
+  kind: praesenz
+  title: "2. Lehrveranstaltung: Projekt-Canvas, Projektauftrag (IPMA), Umweltanalyse"
+- id: impcc-li2
+  course: impcc
+  date: "2026-12-17"
+  time: "23:59"
+  kind: abgabe
+  title: "LinkedIn Learning: Konfliktmanagement in Projekten"
+  weight: "5 %"
+- id: impcc-rollenspiel
+  course: impcc
+  date: "2026-12-17"
+  time: "23:59"
+  kind: abgabe
+  title: "Rollenspiel – fiktiver Konflikt im Projekt (Chat-Protokoll)"
+  weight: "5 %"
+- id: impcc-canvas
+  course: impcc
+  date: "2026-12-17"
+  time: "23:59"
+  kind: gruppe
+  title: "Projekt-Canvas (PDF)"
+  weight: "10 %"
+- id: impcc-auftrag
+  course: impcc
+  date: "2026-12-17"
+  time: "23:59"
+  kind: gruppe
+  title: "Projektauftrag (PDF)"
+  weight: "10 %"
+- id: impcc-umwelt
+  course: impcc
+  date: "2026-12-17"
+  time: "23:59"
+  kind: gruppe
+  title: "Projektumweltanalyse (PDF)"
+  weight: "10 %"
+- id: impcc-massnahmen
+  course: impcc
+  date: "2026-12-23"
+  time: "23:59"
+  kind: gruppe
+  title: "Maßnahmenkatalog aus dem Hebelworkshop (PDF)"
+  weight: "10 %"
+
+# --- Secure Microservices ------------------------------------------------------------------------
+- id: sms-pt-a1
+  course: sms
+  date: "2026-10-25"
+  time: "23:59"
+  kind: abgabe
+  title: "PT: Praktische Aufgabe 01 – Migration von Monolith zu Microservice"
+  weight: "Teil von 25 % (PT)"
+- id: sms-lv3
+  course: sms
+  date: "2026-11-06"
+  kind: praesenz
+  title: "ILV LV_3: (Security) Patterns, DevSecOps, Security Testing, Threat Modeling"
+- id: sms-pt2
+  course: sms
+  date: "2026-11-07"
+  kind: praesenz
+  title: "PT_02: Bedrohungsanalyse, Attack Trees, MITRE ATT&CK"
+- id: sms-pt-zw
+  course: sms
+  date: "2026-11-13"
+  time: "23:59"
+  kind: abgabe
+  title: "PT: Zwischenabgabe des Reports"
+- id: sms-a1
+  course: sms
+  date: "2026-12-04"
+  time: "23:59"
+  kind: gruppe
+  title: "ILV A1: Gruppenausarbeitung und Präsentation (Upload)"
+  weight: "40 % (ILV)"
+- id: sms-pt3
+  course: sms
+  date: "2026-12-04"
+  kind: praesenz
+  title: "PT_03: Bedrohungsanalysen, Anwendung von DAST"
+- id: sms-a3
+  course: sms
+  date: "2026-12-05"
+  kind: pruefung
+  title: "ILV LV_4: Gruppenpräsentation (A1) + Moodle-Prüfung (A3)"
+  weight: "40 % (ILV)"
+  note_fa: "در Moodle تاریخ «5. Dezember 2027» نوشته شده که به احتمال زیاد غلط تایپی است."
+  confirm: true
+- id: sms-a2
+  course: sms
+  date: "2027-01-10"
+  time: "23:59"
+  kind: gruppe
+  title: "ILV A2: Gruppenausarbeitung wissenschaftliches Paper"
+  weight: "20 % (ILV)"
+- id: sms-pt-report
+  course: sms
+  date: "2027-01-15"
+  time: "23:59"
+  kind: gruppe
+  title: "PT: Abgabe des Reports (A2) + Upload der Präsentation (A3)"
+  weight: "60 % + 15 % (PT)"
+- id: sms-pt4
+  course: sms
+  date: "2027-01-22"
+  kind: praesenz
+  title: "PT_04: Präsentation des Projekts"
+
+# --- Deutsch C1.1 ---------------------------------------------------------------------------------
+- id: dc11-ss3
+  course: dc11
+  date: "2026-10-18"
+  kind: abgabe
+  title: "Selbststudium 3: Verbalstil und Nominalstil"
+  note_fa: "تکلیف‌های شماره‌ی ۱ و ۲ (Selbststudium) را هم در Moodle چک کن."
+- id: dc11-e3
+  course: dc11
+  date: "2026-10-19"
+  kind: praesenz
+  title: "Einheit 3 (online): Verbalstil und Nominalstil, Funktionsverben, Konnektoren"
+- id: dc11-ss4
+  course: dc11
+  date: "2026-10-25"
+  kind: abgabe
+  title: "Selbststudium 4: Selbstreferenz in der Wissenschaft"
+- id: dc11-ss5
+  course: dc11
+  date: "2026-10-28"
+  kind: info
+  title: "Selbststudium 5 öffnet: Konnektoren und Referenzen"
+- id: dc11-ss6
+  course: dc11
+  date: "2026-11-03"
+  kind: info
+  title: "Selbststudium 6 öffnet: Direktes und indirektes Zitieren (wählbar als 3. Aufgabe)"
+- id: dc11-ss7
+  course: dc11
+  date: "2026-11-17"
+  kind: info
+  title: "Selbststudium 7 öffnet: Vertexten von Statistiken (wählbar als 3. Aufgabe)"
+- id: dc11-ss8
+  course: dc11
+  date: "2026-11-24"
+  kind: info
+  title: "Selbststudium 8 öffnet: Argumentieren und Diskutieren (wählbar als 3. Aufgabe)"
+- id: dc11-ss9
+  course: dc11
+  date: "2026-12-01"
+  kind: info
+  title: "Selbststudium 9 öffnet: Standpunkte und Thesen (wählbar als 3. Aufgabe)"
+- id: dc11-ss10
+  course: dc11
+  date: "2026-12-08"
+  kind: abgabe
+  title: "Selbststudium 10: Kurzreferat (ca. 8 Minuten)"
+  weight: "10 %"
+- id: dc11-ss11
+  course: dc11
+  date: "2026-12-14"
+  kind: abgabe
+  title: "Selbststudium 11: Zusammenfassung eines Textes"
+  weight: "10 %"
+- id: dc11-ss12
+  course: dc11
+  date: "2027-01-12"
+  kind: info
+  title: "Selbststudium 12 öffnet: Schreiben und Editieren mit KI (wählbar als 3. Aufgabe)"
+- id: dc11-tests
+  course: dc11
+  kind: pruefung
+  title: "Zwischentest (30 %) und Abschlusstest (20 %) in Moodle – Termine noch nicht veröffentlicht"
+  weight: "50 %"
+  note_fa: "برای قبولی: ۷۵٪ حضور و ۶۰٪ امتیاز لازم است. حضور خودش ۲۰٪ نمره است."

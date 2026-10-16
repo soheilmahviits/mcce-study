@@ -1,0 +1,37 @@
+---
+import { COURSES } from '../../data/courses';
+import { getLesson } from '../../lib/lessons';
+
+interface Props {
+	lesson: string;
+	/** realistic study time for the first pass, in minutes */
+	minutes?: number;
+}
+
+const { minutes } = Astro.props;
+const lesson = await getLesson(Astro.props.lesson);
+const course = COURSES[lesson.course];
+const n = (x: number) => x.toLocaleString('fa-IR');
+---
+
+<aside class="lesson-header">
+	<p>
+		<strong>درس:</strong> <span lang="de" dir="ltr">{course.title}</span>
+	</p>
+	<p>
+		<strong>منبع:</strong> <span lang="de" dir="ltr">{lesson.source}</span>
+	</p>
+	<p>
+		<strong>زبان امتحان:</strong>{' '}
+		{lesson.examLang === 'de' ? 'آلمانی' : 'انگلیسی'}
+		{minutes && (
+			<>
+				· <strong>زمان مطالعه‌ی اول:</strong> حدود {n(minutes)} دقیقه
+			</>
+		)}
+		· {n(lesson.terms.length)} اصطلاح · {n(lesson.questions.length)} سؤال
+	</p>
+	<p class="lesson-steps">
+		روش: پیش‌آزمون (حدس بزن) ← توضیح و «چرا؟» ← کار عملی ← آزمون تا همه درست شوند ← مرور فردا، ۳، ۷، ۱۴ و ۳۰ روز بعد.
+	</p>
+</aside>

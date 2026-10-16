@@ -1,0 +1,81 @@
+---
+import { getLesson, itemKey } from '../../lib/lessons';
+import QuizItem from './QuizItem.astro';
+
+interface Props {
+	lesson: string;
+}
+
+const lesson = await getLesson(Astro.props.lesson);
+const reviewKeys = [
+	...lesson.questions.map((q) => itemKey(lesson.lesson, q.id)),
+	...lesson.terms.flatMap((t) => [`${lesson.lesson}:term:${t.id}:de`, `${lesson.lesson}:term:${t.id}:fa`]),
+];
+const n = (x: number) => x.toLocaleString('fa-IR');
+---
+
+<section class="quiz" data-quiz data-review-keys={JSON.stringify(reviewKeys)} data-pagefind-ignore>
+	<p class="quiz-intro">
+		{n(lesson.questions.length)} سؤال. اول بدون نگاه به متن جواب بده؛ اگر مطمئن نیستی «حدس زدم» را تیک بزن تا جواب شانسی
+		حساب نشود. هر سؤالی که اینجا جواب بدهی خودکار وارد برنامه‌ی مرور می‌شود.
+	</p>
+	<p class="storage-banner" data-storage-banner hidden></p>
+	{lesson.questions.map((q) => <QuizItem lesson={lesson} q={q} />)}
+	<div class="quiz-summary" data-summary hidden>
+		<p data-score></p>
+		<button type="button" data-retry>تکرار سؤال‌های غلط</button>
+	</div>
+	<div class="quiz-footer">
+		<button type="button" data-enqueue>افزودن همه‌ی سؤال‌ها و اصطلاح‌های این درس به مرور</button>
+		<span data-enqueue-result></span>
+	</div>
+</section>
+
+<script>
+	import { wireItem, resetItem, examOf } from '../../scripts/items';
+	import { record, enqueue } from '../../scripts/store';
+
+	document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((quiz) => {
+		const items = [...quiz.querySelectorAll<HTMLElement>('.qi')];
+		const attempted = new Set<string>();
+		const summary = quiz.querySelector<HTMLElement>('[data-summary]')!;
+		const fa = (x: number) => x.toLocaleString('fa-IR');
+
+		const update = () => {
+			if (!items.every((el) => el.dataset.state)) return;
+			const wrong = items.filter((el) => el.dataset.state === 'wrong').length;
+			summary.hidden = false;
+			summary.querySelector('[data-score]')!.textContent =
+				wrong === 0
+					? `همه‌ی ${fa(items.length)} سؤال درست شد. 🎉 فردا در «مرور روزانه» دوباره می‌بینیشان.`
+					: `${fa(items.length - wrong)} از ${fa(items.length)} درست. ${fa(wrong)} سؤال غلط را تا وقتی درست شوند تکرار کن.`;
+			summary.querySelector<HTMLButtonElement>('[data-retry]')!.hidden = wrong === 0;
+		};
+
+		for (const el of items) {
+			wireItem(el, (item, grade) => {
+				const key = item.dataset.key!;
+				// Only the first attempt on this page load changes the schedule.
+				if (!attempted.has(key)) {
+					attempted.add(key);
+					record(key, grade, examOf(item));
+				}
+				update();
+			});
+		}
+
+		quiz.querySelector('[data-retry]')!.addEventListener('click', () => {
+			summary.hidden = true;
+			const wrong = items.filter((el) => el.dataset.state === 'wrong');
+			wrong.forEach(resetItem);
+			wrong[0]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		});
+
+		quiz.querySelector('[data-enqueue]')!.addEventListener('click', () => {
+			const keys: string[] = JSON.parse(quiz.dataset.reviewKeys!);
+			const added = enqueue(keys);
+			quiz.querySelector('[data-enqueue-result]')!.textContent =
+				added > 0 ? `${fa(added)} مورد برای فردا در صف مرور قرار گرفت.` : 'همه‌ی موارد از قبل در برنامه‌ی مرور هستند.';
+		});
+	});
+</script>

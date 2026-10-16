@@ -1,0 +1,24 @@
+{
+  "name": "mcce-study-site",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "node scripts/check-text.mjs",
+    "test": "node --test src/scripts/leitner.test.ts",
+    "build": "node scripts/check-text.mjs && node --test src/scripts/leitner.test.ts && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "0.4.4",
+    "@astrojs/starlight": "0.42.6",
+    "@fontsource-variable/vazirmatn": "5.3.0",
+    "astro": "7.3.8",
+    "sharp": "0.35.5"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.22.0"
+  }
+}

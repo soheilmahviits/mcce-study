@@ -1,0 +1,13 @@
+---
+interface Props {
+	slide?: number | string;
+	lang?: 'de' | 'en';
+}
+
+const { slide, lang = 'de' } = Astro.props;
+---
+
+<blockquote class="de-quote" lang={lang} dir="ltr">
+	<slot />
+	{slide && <cite>(Folie {slide})</cite>}
+</blockquote>

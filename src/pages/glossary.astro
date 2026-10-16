@@ -1,0 +1,69 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { COURSES } from '../data/courses';
+import { inline, registry } from '../lib/lessons';
+
+const { terms, lessons, pages } = await registry();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Sort by the German noun, ignoring the article, so "der Hypervisor" sorts under H.
+const sortKey = (de: string) => de.replace(/^(der|die|das)\s+/i, '').toLocaleLowerCase('de');
+const rows = [...terms.values()].sort((a, b) => sortKey(a.de).localeCompare(sortKey(b.de), 'de'));
+const notes = new Map(await Promise.all(rows.map(async (t) => [t.id, await inline(t.note_fa, { rtl: true })] as const)));
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'واژه‌نامه — Glossar',
+		description: 'همه‌ی اصطلاح‌های همه‌ی درس‌ها: آلمانی، انگلیسی، فارسی',
+		tableOfContents: false,
+	}}
+>
+	<p>
+		{rows.length.toLocaleString('fa-IR')} اصطلاح، مرتب بر اساس کلمه‌ی آلمانی (بدون der/die/das). برای پیدا کردن سریع، اصطلاح آلمانی یا انگلیسی را
+		جستجو کن؛ جستجوی فارسی ضعیف‌تر است.
+	</p>
+	<label class="glossary-filter">
+		فیلتر: <input type="search" data-filter dir="auto" placeholder="مثلاً Hypervisor یا مجازی" />
+	</label>
+	<div class="term-table">
+		<table data-glossary>
+			<thead>
+				<tr>
+					<th>Deutsch</th>
+					<th>English</th>
+					<th>فارسی</th>
+					<th>درس</th>
+				</tr>
+			</thead>
+			<tbody>
+				{
+					rows.map((t) => {
+						const l = lessons.get(t.lesson)!;
+						return (
+							<tr>
+								<td lang="de" dir="ltr">{t.de}</td>
+								<td lang="en" dir="ltr">{t.en}</td>
+								<td>
+									{t.fa}
+									{notes.get(t.id) && <small class="term-note" set:html={notes.get(t.id)} />}
+								</td>
+								<td>
+									<a href={`${base}/${pages.get(t.lesson)}/#term-${t.id}`}>{COURSES[l.course].short}</a>
+								</td>
+							</tr>
+						);
+					})
+				}
+			</tbody>
+		</table>
+	</div>
+</StarlightPage>
+
+<script>
+	const input = document.querySelector<HTMLInputElement>('[data-filter]')!;
+	const rows = [...document.querySelectorAll<HTMLTableRowElement>('[data-glossary] tbody tr')];
+	input.addEventListener('input', () => {
+		const q = input.value.trim().toLocaleLowerCase();
+		for (const r of rows) r.hidden = q !== '' && !r.textContent!.toLocaleLowerCase().includes(q);
+	});
+</script>

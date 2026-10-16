@@ -1,0 +1,59 @@
+---
+import { COURSES } from '../../data/courses';
+import { headword, inline, type GlobalTerm, type LessonData } from '../../lib/lessons';
+
+interface Props {
+	lesson: LessonData;
+	term: GlobalTerm;
+	/** de: German shown, recall meaning; fa: Persian shown, recall the German term with article */
+	direction: 'de' | 'fa';
+	href?: string;
+}
+
+const { lesson, term, direction, href } = Astro.props;
+const course = COURSES[lesson.course];
+const key = `${lesson.lesson}:term:${term.id}:${direction}`;
+const note = await inline(term.note_fa, { rtl: true });
+---
+
+<article
+	class="qi qi-card"
+	data-key={key}
+	data-type="card"
+	data-lesson={lesson.lesson}
+	data-course={lesson.course}
+	data-exam={course.examDate ?? ''}
+	data-group=""
+	hidden
+>
+	<p class="qi-meta">
+		<span class="qi-badge">{direction === 'de' ? 'اصطلاح ← معنی' : 'معنی ← اصطلاح آلمانی'}</span>
+		<span class="qi-course">{course.short}</span>
+	</p>
+	{
+		direction === 'de' ? (
+			<p class="qi-q" lang="de" dir="ltr">{headword(term.de)}</p>
+		) : (
+			<p class="qi-q">
+				{term.fa}
+				<small> — اصطلاح آلمانی با حرف تعریف (der/die/das) چیست؟</small>
+			</p>
+		)
+	}
+	<div class="qi-actions">
+		<button type="button" data-reveal>نمایش</button>
+	</div>
+	<div class="qi-feedback" hidden>
+		<p class="qi-model">
+			<span lang="de" dir="ltr">{term.de}</span> · <span lang="en" dir="ltr">{term.en}</span> · <span>{term.fa}</span>
+		</p>
+		{note && <p class="qi-explain" set:html={note} />}
+		<div class="qi-actions">
+			<button type="button" data-grade="1">نمی‌دانستم</button>
+			<button type="button" data-grade="2">مطمئن نبودم</button>
+			<button type="button" data-grade="3">بلد بودم</button>
+		</div>
+		<p class="qi-verdict" data-verdict></p>
+		<p class="qi-ref">{href && <a href={`${href}#term-${term.id}`}>بازگشت به درس</a>}</p>
+	</div>
+</article>

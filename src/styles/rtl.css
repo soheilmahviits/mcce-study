@@ -1,0 +1,398 @@
+/* Persian typography, LTR islands for German/English/code, and the quiz/review/plan UI. */
+
+:root {
+	--sl-font: 'Vazirmatn Variable', system-ui, sans-serif;
+	--ok: #1a7f37;
+	--bad: #c62828;
+	--warn: #b26a00;
+	--chip-bg: color-mix(in srgb, var(--sl-color-accent) 12%, transparent);
+	--card-bg: var(--sl-color-gray-6);
+}
+
+.sl-markdown-content {
+	line-height: 1.9;
+}
+/* Numbered lists count in Persian digits, like the rest of the prose. */
+.sl-markdown-content ol {
+	list-style-type: persian;
+}
+
+/* Code always reads left to right, also inside an RTL page. */
+pre,
+.expressive-code {
+	direction: ltr;
+	text-align: left;
+}
+:not(pre) > code {
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
+[lang='de'],
+[lang='en'] {
+	font-feature-settings: normal;
+}
+
+/* Term chips: Persian first, German and English in their own LTR runs. */
+.term {
+	background: var(--chip-bg);
+	border-radius: 0.35em;
+	padding: 0 0.3em;
+	white-space: normal;
+}
+.term-fa {
+	font-weight: 600;
+}
+.term span[lang] {
+	unicode-bidi: isolate;
+	white-space: nowrap;
+}
+
+/* Component rules like display:flex must not override the hidden attribute. */
+.quiz [hidden],
+.review [hidden],
+.plan [hidden],
+.dash [hidden],
+.qi[hidden],
+.storage-banner[hidden] {
+	display: none !important;
+}
+
+.term-note {
+	display: block;
+	opacity: 0.8;
+}
+
+.de-quote {
+	text-align: left;
+	border-inline-start: none;
+	border-left: 3px solid var(--sl-color-accent);
+	padding-left: 1rem;
+	padding-right: 0;
+	font-style: normal;
+}
+.de-quote cite {
+	display: block;
+	font-size: var(--sl-text-sm);
+	opacity: 0.7;
+	font-style: normal;
+}
+
+.explain {
+	border: 1px dashed var(--sl-color-gray-4);
+	border-radius: 0.5rem;
+	padding: 0.75rem 1rem;
+}
+.explain textarea,
+.qi textarea {
+	width: 100%;
+	font: inherit;
+	padding: 0.5rem;
+	border-radius: 0.4rem;
+	border: 1px solid var(--sl-color-gray-4);
+	background: var(--sl-color-black);
+	color: var(--sl-color-white);
+}
+
+.lesson-header {
+	background: var(--card-bg);
+	border-radius: 0.6rem;
+	padding: 0.75rem 1rem;
+	font-size: var(--sl-text-sm);
+}
+.lesson-header p {
+	margin: 0.2rem 0;
+}
+
+.term-table {
+	overflow-x: auto;
+}
+.term-table td[dir='ltr'] {
+	text-align: left;
+}
+
+/* ---- Quiz items -------------------------------------------------------------- */
+.quiz,
+.review {
+	display: grid;
+	gap: 1rem;
+}
+.qi {
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.75rem;
+	padding: 0.9rem 1rem;
+	background: var(--card-bg);
+}
+.qi[hidden] {
+	display: none;
+}
+.qi[data-state='right'] {
+	border-color: var(--ok);
+}
+.qi[data-state='wrong'] {
+	border-color: var(--bad);
+}
+.qi-meta {
+	display: flex;
+	gap: 0.5rem;
+	font-size: var(--sl-text-xs);
+	opacity: 0.8;
+	margin: 0;
+}
+.qi-badge,
+.qi-course,
+.plan-badge {
+	border: 1px solid var(--sl-color-gray-4);
+	border-radius: 1em;
+	padding: 0 0.6em;
+	font-size: var(--sl-text-xs);
+	white-space: nowrap;
+}
+.qi-q {
+	font-size: var(--sl-text-lg);
+	font-weight: 600;
+	text-align: left;
+}
+.qi-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+	margin-top: 0.5rem;
+}
+.qi button,
+.quiz button,
+.review button,
+.dash-button {
+	font: inherit;
+	cursor: pointer;
+	border-radius: 0.5rem;
+	border: 1px solid var(--sl-color-gray-4);
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-white);
+	padding: 0.35rem 0.9rem;
+}
+.qi button:hover:not(:disabled),
+.quiz button:hover:not(:disabled),
+.review button:hover:not(:disabled) {
+	border-color: var(--sl-color-accent);
+}
+button:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+.qi-guess {
+	font-size: var(--sl-text-sm);
+	margin-inline-start: auto;
+}
+.qi-hint {
+	font-size: var(--sl-text-sm);
+	opacity: 0.8;
+	margin-bottom: 0.25rem;
+}
+.qi-fix input {
+	font: inherit;
+	width: 100%;
+	margin-block: 0.4rem;
+	padding: 0.3rem 0.5rem;
+	border-radius: 0.4rem;
+	border: 1px solid var(--sl-color-gray-4);
+	background: var(--sl-color-black);
+	color: var(--sl-color-white);
+}
+.qi-feedback {
+	margin-top: 0.75rem;
+	border-top: 1px solid var(--sl-color-gray-5);
+	padding-top: 0.5rem;
+}
+.qi-verdict {
+	font-weight: 700;
+}
+.qi[data-state='right'] .qi-verdict {
+	color: var(--ok);
+}
+.qi[data-state='wrong'] .qi-verdict {
+	color: var(--bad);
+}
+.qi-correct,
+.qi-model {
+	text-align: left;
+	font-weight: 600;
+}
+.qi-tempting {
+	color: var(--warn);
+}
+.qi-ref {
+	font-size: var(--sl-text-xs);
+	opacity: 0.8;
+	display: flex;
+	gap: 1rem;
+}
+.qi-check {
+	border: none;
+	padding: 0;
+	display: grid;
+	gap: 0.25rem;
+	text-align: left;
+}
+.qi-check legend {
+	text-align: right;
+	direction: rtl;
+	font-weight: 600;
+	margin-bottom: 0.25rem;
+}
+.quiz-footer,
+.quiz-summary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	align-items: center;
+}
+
+.storage-banner {
+	background: color-mix(in srgb, var(--warn) 18%, transparent);
+	border: 1px solid var(--warn);
+	border-radius: 0.5rem;
+	padding: 0.5rem 0.75rem;
+}
+
+.review-nav {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.file-label {
+	cursor: pointer;
+	margin-inline-start: 1rem;
+}
+
+/* ---- Semester plan ----------------------------------------------------------- */
+.plan-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	font-size: var(--sl-text-sm);
+}
+.plan ul {
+	list-style: none;
+	padding: 0;
+}
+.plan-item {
+	display: flex;
+	gap: 0.75rem;
+	align-items: flex-start;
+	border-inline-start: 4px solid var(--sl-color-gray-4);
+	padding: 0.4rem 0.75rem;
+	margin-block: 0.4rem;
+	background: var(--card-bg);
+	border-radius: 0.4rem;
+}
+.plan-item[hidden],
+.plan-month[hidden] {
+	display: none;
+}
+.plan-item.kind-pruefung {
+	border-inline-start-color: var(--bad);
+}
+.plan-item.kind-abgabe,
+.plan-item.kind-gruppe {
+	border-inline-start-color: var(--warn);
+}
+.plan-item.kind-praesenz {
+	border-inline-start-color: var(--sl-color-accent);
+}
+.plan-item.soon {
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--bad) 55%, transparent);
+}
+.plan-item.done,
+.plan-item.past {
+	opacity: 0.55;
+}
+.plan-item.done .plan-title {
+	text-decoration: line-through;
+}
+.plan-body p {
+	margin: 0.1rem 0;
+}
+.plan-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+	font-size: var(--sl-text-sm);
+}
+.plan-date {
+	font-weight: 700;
+}
+.plan-left {
+	font-weight: 700;
+	color: var(--bad);
+}
+.plan-title {
+	text-align: left;
+}
+.plan-note {
+	font-size: var(--sl-text-sm);
+}
+.plan-confirm {
+	font-size: var(--sl-text-sm);
+	color: var(--warn);
+}
+.plan-check input {
+	width: 1.2rem;
+	height: 1.2rem;
+	margin-top: 0.3rem;
+}
+
+/* ---- Dashboard ---------------------------------------------------------------- */
+.dash-due {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	align-items: center;
+	background: var(--card-bg);
+	border-radius: 0.6rem;
+	padding: 0.75rem 1rem;
+	font-size: var(--sl-text-lg);
+}
+.dash-due p {
+	margin: 0;
+}
+.dash-button {
+	text-decoration: none;
+	background: var(--sl-color-accent);
+	color: var(--sl-color-black);
+	border-color: var(--sl-color-accent);
+}
+.dash-next li.soon {
+	color: var(--bad);
+}
+.dash-next span[dir='ltr'] {
+	display: inline-block;
+	text-align: left;
+}
+.dash-lessons {
+	list-style: none;
+	padding: 0;
+}
+.dash-lessons li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	align-items: center;
+}
+.dash-lessons meter {
+	width: 8rem;
+}
+.dash-export {
+	color: var(--warn);
+}
+
+.glossary-filter input {
+	font: inherit;
+	padding: 0.3rem 0.5rem;
+	border-radius: 0.4rem;
+	border: 1px solid var(--sl-color-gray-4);
+	background: var(--sl-color-black);
+	color: var(--sl-color-white);
+}

@@ -1,0 +1,340 @@
+lesson: virt-ilv-02b
+course: virt
+title: "Modul 2b – Einführung in Virtualisierung: Einsatzgebiete, Cloud-Architekturen und Marktüberblick"
+source: "ILV - Modul 2 - Einführung in Virtualisierung.pdf, Folien 47–88"
+examLang: de
+
+terms:
+  - id: serverkonsolidierung
+    de: "die Serverkonsolidierung, -en"
+    en: "server consolidation"
+    fa: "تجمیع سرورها"
+    note_fa: "چند سرور کم‌بار به‌صورت ماشین مجازی روی یک سخت‌افزار مشترک جمع می‌شوند."
+    slide: 48
+  - id: applikationsisolation
+    de: "die Applikationsisolation, -en"
+    en: "application isolation"
+    fa: "جداسازی برنامه‌ها"
+    note_fa: "هر برنامه یا هر مشتری در ماشین مجازی خودش اجرا می‌شود؛ پایه‌ی ابر چندمستأجری."
+    slide: 49
+  - id: live-migration
+    de: "die Live-Migration, -en"
+    en: "live migration"
+    fa: "مهاجرت زنده"
+    note_fa: "جابه‌جایی ماشین مجازیِ در حال اجرا از یک میزبان به میزبان دیگر بدون قطع سرویس."
+    slide: 50
+  - id: virtual-appliance
+    de: "die Virtual Appliance, -s"
+    en: "virtual appliance"
+    fa: "اپلاینس مجازی"
+    note_fa: "ماشین مجازی ازپیش‌پیکربندی‌شده که یک نرم‌افزار آماده، مثلاً فایروال، را تحویل می‌دهد."
+    slide: 51
+  - id: region
+    de: "die Region, -en"
+    en: "region"
+    fa: "ریجن (منطقه‌ی ابری)"
+    note_fa: "مجموعه‌ای از دیتاسنترها در یک مکان جغرافیایی مشخص؛ مثلاً West Europe در هلند."
+    slide: 56
+  - id: availability-zone
+    de: "die Verfügbarkeitszone, -n"
+    en: "availability zone (AZ)"
+    fa: "ناحیه‌ی دسترس‌پذیری"
+    note_fa: "بخش فیزیکی مستقل داخل یک ریجن، با برق، سرمایش و شبکه‌ی جدا؛ شامل یک یا چند دیتاسنتر. در اسلاید: Availability Zone."
+    slide: 56
+  - id: hochverfuegbarkeit
+    de: "die Hochverfügbarkeit, –"
+    en: "high availability (HA)"
+    fa: "دسترس‌پذیری بالا"
+    note_fa: "فرض: خطای مهمی برای بار کاری رخ نمی‌دهد، چون اجزا افزونگی دارند، یعنی برای هر جزء حیاتی یک جزء جایگزین آماده هست."
+    slide: 57
+  - id: resilienz
+    de: "die Resilienz, –"
+    en: "resilience"
+    fa: "تاب‌آوری"
+    note_fa: "فرض: خطا حتماً رخ می‌دهد؛ معماری خوب باعث بازیابی سریع می‌شود."
+    slide: 57
+  - id: lastverteilung
+    de: "die Lastverteilung, -en"
+    en: "load balancing"
+    fa: "توزیع بار"
+    note_fa: "پخش درخواست‌ها بین چند نمونه‌ی سرویس با یک متعادل‌کننده‌ی بار."
+    slide: 59
+  - id: automatic-scaling-listener
+    de: "der Automatic Scaling Listener, -"
+    en: "automated scaling listener"
+    fa: "شنونده‌ی مقیاس‌دهی خودکار"
+    note_fa: "مؤلفه‌ای که بار و درخواست‌ها را پایش می‌کند و در صورت نیاز مقیاس‌دهی را آغاز می‌کند."
+    slide: 60
+  - id: replikation
+    de: "die Replikation, -en"
+    en: "replication"
+    fa: "تکثیر (رپلیکیشن)"
+    note_fa: "ایجاد نسخه‌ی تکراری از یک منبع؛ در اسلایدهای ۶۱ و ۶۲ (Ressourcen-Replikation) یعنی ساختن سرور یا نمونه‌ی مجازی تازه برای مقیاس‌دهی، و در فهرست اسلاید ۸۷ معمولاً یعنی نگه‌داشتن نسخه‌ی دوم و همگام از ماشین مجازی یا داده در جای دیگر برای بازیابی."
+    slide: 61
+  - id: scale-out
+    de: "die horizontale Skalierung, -en"
+    en: "horizontal scaling / scale-out"
+    fa: "مقیاس‌دهی افقی"
+    note_fa: "افزودن نمونه‌ها یا سرورهای مجازی بیشتر؛ در اسلاید ۵۸: مقیاس‌دهی پویا (Dynamische Skalierung, Scale-Out)."
+    slide: 58
+  - id: scale-up
+    de: "die vertikale Skalierung, -en"
+    en: "vertical scaling / scale-up"
+    fa: "مقیاس‌دهی عمودی"
+    note_fa: "افزودن پردازنده، حافظه و منابع بیشتر به همان سرور؛ در اسلاید ۵۸: مقیاس‌دهی کشسان (Elastische Skalierung, Scale-Up)."
+    slide: 58
+  - id: elastische-ressourcenkapazitaet
+    de: "die elastische Ressourcenkapazität, -en"
+    en: "elastic resource capacity"
+    fa: "ظرفیت منابع کشسان"
+    note_fa: "هایپروایزر به فرمان موتور اتوماسیون، پردازنده و حافظه‌ی یک سرور مجازی را بر اساس بار تغییر می‌دهد."
+    slide: 65
+  - id: green-blue-deployment
+    de: "das Green-Blue-Deployment, -s"
+    en: "blue-green deployment"
+    fa: "استقرار سبز-آبی"
+    note_fa: "نسخه‌های مختلف یک سرویس هم‌زمان پشت یک متعادل‌کننده‌ی بار؛ ترافیک بین آنها سوئیچ می‌شود و بازگشت سریع ممکن است."
+    slide: 70
+  - id: cloud-bursting
+    de: "das Cloud Bursting, –"
+    en: "cloud bursting"
+    fa: "سرریز به ابر"
+    note_fa: "در اوج بار، درخواست‌های اضافه از زیرساخت داخلی به ابر فرستاده می‌شوند و داده‌ها همگام می‌مانند."
+    slide: 71
+  - id: hypervisor-clustering
+    de: "das Hypervisor-Clustering, –"
+    en: "hypervisor clustering"
+    fa: "خوشه‌سازی هایپروایزرها"
+    note_fa: "چند میزبان با هایپروایزر یک خوشه می‌سازند تا ماشین‌های مجازی بدون وقفه بینشان جابه‌جا شوند."
+    slide: 72
+  - id: virtual-infrastructure-manager
+    de: "der Virtual Infrastructure Manager (VIM), -"
+    en: "virtual infrastructure manager (VIM)"
+    fa: "مدیر زیرساخت مجازی"
+    note_fa: "نرم‌افزار مرکزی که میزبان‌ها و هایپروایزرهای یک خوشه را مدیریت و مهاجرت‌ها را هماهنگ می‌کند."
+    slide: 72
+  - id: infrastructure-as-code
+    de: "die Infrastructure as Code (IaC), –"
+    en: "infrastructure as code (IaC)"
+    fa: "زیرساخت به‌عنوان کد"
+    note_fa: "تعریف زیرساخت در فایل‌های متنی که در کنترل نسخه (مثلاً Git) نگه داشته می‌شوند و هر بار همان زیرساخت را می‌سازند؛ در بخش عملی درس با Bicep."
+    slide: 55
+  - id: snapshot
+    de: "der Snapshot, -s"
+    en: "snapshot"
+    fa: "اسنپ‌شات (عکس لحظه‌ای)"
+    note_fa: "ثبت وضعیت ماشین مجازی در یک لحظه برای بازگشت سریع؛ جایگزین پشتیبان‌گیری مستقل نیست."
+    slide: 87
+
+questions:
+  - id: tf-01
+    type: tf
+    q: "Durch Serverkonsolidierung sinken der Hardware- und Administrationsaufwand sowie die Kosten, wenn Ressourcen bisher nur wenig genutzt wurden."
+    answer: true
+    explain_fa: "در [[serverkonsolidierung]] چند سرور فیزیکی کم‌بار به ماشین‌های مجازی روی یک سخت‌افزار تبدیل می‌شوند. اگر ده سرور هر کدام فقط ده درصد بار داشته باشند، روی دو میزبان جا می‌گیرند: برق، فضا، سخت‌افزار و کار مدیریتی کمتر."
+    slide: 48
+
+  - id: tf-02
+    type: tf
+    q: "Moderne Virtualisierungslösungen können eine Applikation samt Laufzeitumgebung nur dann auf ein anderes System migrieren, wenn die VM vorher heruntergefahren wurde."
+    answer: false
+    correction: "Moderne Lösungen unterstützen die Applikationsmigration im laufenden Betrieb (Live-Migration); diese Fähigkeit ist Voraussetzung für Replizierung, Skalierung und Multiplizierung."
+    explain_fa: "در [[live-migration]] حافظه و وضعیت ماشین مجازیِ در حال اجرا به میزبان دیگر کپی می‌شود و در پایان فقط یک مکث بسیار کوتاه رخ می‌دهد که کاربر متوجه آن نمی‌شود. اسلاید ۵۰ این قابلیت را پیش‌نیاز تکثیر، مقیاس‌دهی و چندبرابرکردن می‌داند."
+    why_tempting_fa: "در روش‌های قدیمی و در مهاجرت سرد واقعاً ماشین خاموش می‌شود؛ اما اسلاید ۵۰ صریحاً از مهاجرت در حال اجرا صحبت می‌کند."
+    group: migration
+    slide: 50
+
+  - id: tf-03
+    type: tf
+    q: "Bei der Softwaredistribution mithilfe einer VMM-Lösung wird Software auf einem Mastersystem entwickelt, konfiguriert und anschließend als virtuelle Maschine verteilt; diese Art der Distribution ist besonders bei Virtual Appliances beliebt."
+    answer: true
+    explain_fa: "به‌جای نصب دستی روی هر سرور، یک [[virtuelle-maschine]] کامل و آماده کپی می‌شود. هر [[virtual-appliance]]، مثلاً یک فایروال مجازی در Azure Marketplace، دقیقاً همین است. اسلاید ۵۱ اشاره می‌کند که [[container]] هم ایده‌ی مشابهی را دنبال می‌کند."
+    slide: 51
+
+  - id: tf-05
+    type: tf
+    q: "Availability Zones sind physisch unabhängige Standorte mit unabhängiger und redundanter Stromversorgung, Kühlung und Netzwerkanbindung."
+    answer: true
+    explain_fa: "هدف [[availability-zone]] تحمل خطای محلی است: اگر برق یا سرمایش یک ناحیه از کار بیفتد، ناحیه‌های دیگر کار می‌کنند. برای همین در Azure ماشین‌های مجازی یک سرویس مهم را در چند ناحیه پخش می‌کنند."
+    group: region-az
+    slide: 56
+
+  - id: tf-04
+    type: tf
+    q: "Eine Availability Zone umfasst mehrere Regionen, die jeweils aus einem oder mehreren Rechenzentren bestehen."
+    answer: false
+    correction: "Eine Region ist ein Verbund von Rechenzentren in einem bestimmten geografischen Gebiet; Availability Zones sind physisch unabhängige Zonen innerhalb einer Region und bestehen aus einem oder mehreren Rechenzentren."
+    explain_fa: "سلسله‌مراتب از بزرگ به کوچک: ابر، مثلاً Azure؛ سپس [[region]]، مثلاً West Europe در هلند؛ سپس [[availability-zone]]، یعنی AZ1 تا AZ3؛ و در نهایت دیتاسنتر. پس ناحیه‌ها داخل ریجن هستند."
+    why_tempting_fa: "واژه‌ی «Zone» بزرگ به نظر می‌رسد و در زبان روزمره «منطقه» و «ناحیه» تقریباً هم‌معنی‌اند؛ ترتیب را با جمله‌ی «ریجن شامل چند ناحیه است» به خاطر بسپار."
+    group: region-az
+    slide: 56
+
+  - id: tf-06
+    type: tf
+    q: "Bei der Resilienz gilt als Normalzustand, dass keine für den Workload relevanten Fehler auftreten."
+    answer: false
+    correction: "Bei der Hochverfügbarkeit gilt als Normalzustand, dass keine für den Workload relevanten Fehler auftreten (erreicht z. B. durch redundante Komponenten); bei der Resilienz gilt als Normalzustand, dass relevante Fehler auftreten werden; eine gute Architektur sorgt dafür, dass sich das System schnell erholt (Recovery)."
+    explain_fa: "[[hochverfuegbarkeit]] با افزونگی کاری می‌کند که خرابی یک جزء به بار کاری نرسد؛ [[resilienz]] می‌پذیرد که خطا رخ می‌دهد و معماری را طوری می‌سازد که سریع بازیابی شود. ایده‌ی اسلاید ۵۷ این است که برنامه می‌تواند از زیرساخت زیر خودش پایدارتر باشد."
+    why_tempting_fa: "«تاب‌آوری» حس «مقاوم و بی‌خطا» می‌دهد؛ اما اینجا یعنی «با خطا کنار آمدن»، نه «بی‌خطا بودن»."
+    group: ha-resilienz
+    slide: 57
+
+  - id: tf-17
+    type: tf
+    q: "Bei der statischen Lastverteilung herkömmlicher IT-Systeme verteilt ein Load Balancer die Anfragen auf eine feste Anzahl von Service-Instanzen auf vorab bereitgestellten virtuellen Servern."
+    answer: true
+    explain_fa: "در اسلاید ۵۹ یک [[lastverteilung]] ساده دیده می‌شود: متعادل‌کننده‌ی بار درخواست‌ها را بین دو نمونه‌ی ثابت سرویس A روی سرورهای مجازی S و T پخش می‌کند. هیچ شنونده‌ی مقیاس‌دهی‌ای در کار نیست، پس اگر بار بیشتر شود تعداد نمونه‌ها خودبه‌خود زیاد نمی‌شود؛ همین تفاوتِ «ایستا» با مقیاس‌دهی پویای اسلاید ۶۰ است."
+    group: skalierung
+    slide: 59
+
+  - id: tf-07
+    type: tf
+    q: "Ein Automatic Scaling Listener überwacht die eingehende Last und fordert bei steigender Last automatisch zusätzliche Service-Instanzen an."
+    answer: true
+    explain_fa: "[[automatic-scaling-listener]] جلوی سرویس می‌نشیند، تعداد درخواست‌ها یا میزان بار را می‌سنجد و در صورت عبور از آستانه، نمونه‌ی جدید می‌سازد یا از [[replikation]] منابع کمک می‌گیرد. در Azure معادل آن قوانین مقیاس‌دهی خودکار در Virtual Machine Scale Sets است."
+    group: skalierung
+    slide: 60
+
+  - id: tf-08
+    type: tf
+    q: "Bei der elastischen Ressourcenkapazität erzeugt die Intelligent Automation Engine bei steigender Last zusätzliche virtuelle Server, auf die der Automatic Scaling Listener die Anfragen verteilt."
+    answer: false
+    correction: "Bei der elastischen Ressourcenkapazität bleibt es beim selben virtuellen Server: Die Intelligent Automation Engine weist den Hypervisor an, diesem Server dynamisch mehr CPU, RAM usw. aus dem Ressourcen-Pool zuzuteilen (Scale-Up); zusätzliche Instanzen bzw. Server entstehen bei der dynamischen Skalierung (Scale-Out)."
+    explain_fa: "در اسلایدهای ۶۵ تا ۶۹ موتور اتوماسیون با اسکریپت به [[hypervisor]] می‌گوید از استخر پردازنده و حافظه منابع بیشتری به همان سرور مجازی بدهد؛ روی اسلاید ۶۹ هم کنار سرور مجازی عبارت «Scale up!» آمده است. اسلاید ۵۸ هم صریحاً مقیاس‌دهی پویا را [[scale-out]] و مقیاس‌دهی کشسان را [[scale-up]] می‌نامد."
+    why_tempting_fa: "در ادبیات ابر «کشسانی» (Elasticity) معمولاً با «افزودن سرور» گره خورده است، و برچسب «Horizontale Skalierung» روی اسلاید ۶۹ هم گیج‌کننده است؛ ملاک، تعریف اسلاید ۵۸ و خود نمودار است."
+    group: skalierung
+    slide: 69
+
+  - id: tf-09
+    type: tf
+    q: "Beim Cloud Bursting leitet der Automatic Scaling Listener in Lastspitzen die zusätzlichen Anfragen aus der On-Premises-Umgebung an eine Service-Instanz in der Cloud um; die Datenbanken werden synchronisiert."
+    answer: true
+    explain_fa: "در [[cloud-bursting]] بار عادی روی زیرساخت داخلی می‌ماند و فقط اوج بار به ابر سرریز می‌شود. نمودار اسلاید ۷۱ نشان می‌دهد که [[automatic-scaling-listener]] درخواست‌های اضافه را با پیکان قرمز به نسخه‌ی ابری سرویس می‌فرستد و پایگاه‌های داده همگام می‌مانند؛ یک سناریوی ابر ترکیبی."
+    group: cloud-verteilung
+    slide: 71
+
+  - id: tf-13
+    type: tf
+    q: "Beim Green-Blue Deployment wird die neue Version direkt auf dem bestehenden virtuellen Server installiert, sodass zu jedem Zeitpunkt nur eine Instanz von Service A existiert."
+    answer: false
+    correction: "Beim Green-Blue Deployment laufen Instanzen von Service A parallel auf getrennten virtuellen Servern hinter einem Service Load Balancer; dieser leitet den Datenverkehr auf die neue Umgebung um, sodass bei Problemen schnell zurückgeschaltet werden kann."
+    explain_fa: "نمودار اسلاید ۷۰ سه سرور مجازی جدا با رنگ‌های مختلف نشان می‌دهد که هر کدام یک نمونه از سرویس A دارند و یک متعادل‌کننده‌ی بار جلوی همه است. چون نسخه‌ی قدیم و جدید هم‌زمان وجود دارند، می‌توان ترافیک را بدون قطعی به نسخه‌ی جدید برد و اگر خطا داشت، با یک سوئیچ برگشت؛ نصب درجا روی همان سرور این امکان را از بین می‌برد."
+    why_tempting_fa: "در به‌روزرسانی سنتی نرم‌افزار روی همان سرور نصب می‌شود و این روش آشناتر است؛ اما ایده‌ی [[green-blue-deployment]] دقیقاً داشتن محیط‌های موازی است تا برگشت سریع ممکن باشد."
+    slide: 70
+
+  - id: tf-10
+    type: tf
+    q: "Bei der unterbrechungsfreien Service-Relokation mittels Hypervisor-Clustering startet der Automatic Scaling Listener die Live-Migration, indem er den Hypervisor von Host A direkt anweist, die VM zu Host B zu verschieben."
+    answer: false
+    correction: "Der Automatic Scaling Listener meldet den Bedarf an den Virtual Infrastructure Manager; dieser verwaltet die Hypervisoren beider Hosts und steuert die Live-Migration der VM im laufenden Betrieb von Host A zu Host B. Anschließend leitet der Listener die Anfragen an die Instanz auf Host B weiter."
+    explain_fa: "در اسلاید ۷۳ پیکان [[automatic-scaling-listener]] به [[virtual-infrastructure-manager]] می‌رود، نه به هایپروایزر. فقط مدیر زیرساخت به هر دو هایپروایزر وصل است و هر دو میزبان را می‌شناسد؛ پس هماهنگ‌کردن [[live-migration]] در اسلاید ۷۴ هم کار آن است. شنونده دو کار دارد: اعلام نیاز در ابتدا و هدایت ترافیک به نسخه‌ی روی میزبان B در پایان (اسلاید ۷۷)."
+    why_tempting_fa: "در مقیاس‌دهی پویا (اسلاید ۶۱) شنونده خودش سازوکار تکثیر منابع را فعال می‌کند، پس طبیعی به نظر می‌رسد که اینجا هم مستقیم به هایپروایزر فرمان بدهد؛ اما در خوشه‌ی هایپروایزرها این نقش مدیر زیرساخت مجازی است."
+    group: migration
+    slide: 73
+
+  - id: tf-14
+    type: tf
+    q: "Beim Data Center & Cloud Balancing läuft Service A im Normalbetrieb nur in einem Rechenzentrum; weitere Clouds übernehmen Anfragen erst bei Lastspitzen."
+    answer: false
+    correction: "Beim Data Center & Cloud Balancing verteilt ein Automatic Scaling Listener die Anfragen laufend auf gleichwertige Instanzen von Service A in mehreren Rechenzentren bzw. Clouds, die über ein Cross-Cloud Failover System verbunden sind. Nur Lastspitzen in die Cloud auszulagern ist Cloud Bursting."
+    explain_fa: "در اسلاید ۷۹ هر سه نمونه‌ی سرویس A هم‌زمان از شنونده درخواست می‌گیرند و هم‌ارزند؛ سامانه‌ی Failover بین ابرها باعث می‌شود اگر یک محل از کار افتاد، بقیه ادامه دهند. پس هدف هم پخش دائمی بار و هم تحمل خرابی کل یک دیتاسنتر یا ابر است، نه فقط پوشش اوج بار."
+    why_tempting_fa: "این توصیف دقیقاً [[cloud-bursting]] اسلاید ۷۱ است؛ چون در هر دو الگو سرویس در بیش از یک محل اجرا می‌شود، به‌راحتی با هم قاطی می‌شوند."
+    group: cloud-verteilung
+    slide: 79
+
+  - id: tf-11
+    type: tf
+    q: "Laut Folien sind Monitoring, eine Cloud-Management-Schnittstelle wie der Azure Resource Manager und Workflow-Automatisierung, etwa mit Infrastructure as Code, Voraussetzungen für Automatisierung in Virtualisierungs- und Cloud-Architekturen."
+    answer: true
+    explain_fa: "اسلاید ۵۵ می‌گوید مجازی‌سازی و ابر یعنی خودکارسازی. برای خودکارسازی دست‌کم این سه چیز لازم است (فهرست اسلاید با «[…]» باز می‌ماند): داده از پایش، یک رابط مدیریت ابر مثل Azure Resource Manager و خودکارسازی گردش کار، مثلاً با [[infrastructure-as-code]] که در بخش عملی درس با فایل‌های Bicep انجام می‌شود."
+    slide: 55
+
+  - id: tf-12
+    type: tf
+    q: "Laut Marktüberblick lief jeweils im ersten Halbjahr 2018 und 2019 die Mehrheit der Server weltweit mit VMware virtualisiert."
+    answer: false
+    correction: "Mit 57,2 % (2018) bzw. 55,6 % (2019) lief die Mehrheit der Server rein physisch („Physical only“); VMware war mit rund 20 % der größte Virtualisierungsanbieter."
+    explain_fa: "طبق نمودار اسلاید ۸۴ بیش از نیمی از سرورها اصلاً مجازی نبودند. در میان راهکارهای مجازی‌سازی، VMware اول بود و حدود ۲۰ درصد از کل سرورها را داشت؛ دسته‌ی «Other» حدود ۹ تا ۱۰ درصد داشت و از محصولات نام‌برده Hyper-V با حدود ۶ تا ۷ درصد، KVM با حدود ۵ تا ۶ درصد و Xen با ۲ درصد بعد از آن بودند (همه از کل سرورها)."
+    why_tempting_fa: "در دنیای ابر همه‌چیز مجازی به نظر می‌رسد و VMware نام آشنایی است؛ اما آمار آن سال‌ها نشان می‌دهد هنوز بیشتر سرورها فیزیکی بودند."
+    slide: 84
+
+  - id: tf-16
+    type: tf
+    q: "Laut der Umfrage im Marktüberblick wurden niedrige Gesamtbetriebskosten am häufigsten als kritisches Kriterium bei der Auswahl einer Server-Virtualisierungslösung genannt."
+    answer: false
+    correction: "Am häufigsten als kritisch bewertet wurde ein durchgehend stabiler und zuverlässiger Betrieb (86 %), gefolgt von robusten Disaster-Recovery-Fähigkeiten (63 %) und Sicherheitsfunktionen (40 %); niedrige Gesamtbetriebskosten nannten nur 28 % als kritisch."
+    explain_fa: "طبق اسلاید ۸۵ پایداری و قابلیت اطمینان با ۸۶ درصد اول است. دلیلش این است که پس از [[serverkonsolidierung]] ده‌ها ماشین مجازی روی یک لایه‌ی مجازی‌سازی اجرا می‌شوند؛ ناپایداری این لایه همه را هم‌زمان از کار می‌اندازد و هزینه‌ی چنین توقفی از صرفه‌جویی در لایسنس بیشتر است."
+    why_tempting_fa: "مجازی‌سازی معمولاً با «صرفه‌جویی در هزینه» معرفی می‌شود (اسلاید ۴۸)، پس طبیعی است فکر کنی هزینه مهم‌ترین معیار است؛ اما برای تصمیم‌گیرندگان، خطر توقف هم‌زمان همه‌ی سرویس‌ها سنگین‌تر است."
+    slide: 85
+
+  - id: tf-15
+    type: tf
+    q: "Ein Snapshot bzw. Checkpoint einer VM in Hyper-V oder VMware ermöglicht eine schnelle Rückkehr zu einem früheren Zustand, ersetzt aber kein Backup, weil er von der ursprünglichen virtuellen Festplatte abhängt."
+    answer: true
+    explain_fa: "[[snapshot]] در Hyper-V یا VMware فقط تغییرات بعد از یک لحظه را در یک دیسک تفاضلی ثبت می‌کند و بدون دیسک اصلی قابل استفاده نیست. اگر دیسک اصلی یا ذخیره‌ساز آن خراب شود، اسنپ‌شات هم بی‌فایده می‌شود؛ پشتیبان یک نسخه‌ی مستقل در جای دیگر است و دقیقاً برای همین حالت ساخته می‌شود. فرق این دو در تمرین عملی Azure Backup هم پرسیده می‌شود، اما اسنپ‌شات دیسک در Azure سازوکار دیگری دارد؛ پس این استدلال را فقط برای Hyper-V و VMware به کار ببر."
+    slide: 87
+
+  - id: rc-01
+    type: recall
+    q: "Nennen Sie vier Einsatzgebiete von Virtualisierung und beschreiben Sie eines davon genauer."
+    model: "Einsatzgebiete sind u. a. Serverkonsolidierung, Applikationsisolation, Applikationsmigration, Softwaredistribution, Testumgebungen, Systemüberwachung (z. B. Firewalls oder IDS/IPS als VM), Malware-Analyse sowie Cloud Computing bzw. software-definierte Technologien. Beispiel Serverkonsolidierung: Mehrere wenig ausgelastete physische Server werden als VMs auf gemeinsamer Hardware betrieben; dadurch sinken Hardware- und Administrationsaufwand sowie die Kosten."
+    checklist:
+      - "mindestens vier korrekte Einsatzgebiete genannt (z. B. Serverkonsolidierung, Applikationsisolation, Applikationsmigration, Softwaredistribution, Testumgebungen, Systemüberwachung, Malware-Analyse, Cloud Computing)"
+      - "gewähltes Einsatzgebiet: Ausgangssituation bzw. Zweck genannt (z. B. wenig ausgelastete Server)"
+      - "gewähltes Einsatzgebiet: Umsetzung mit VMs beschrieben (z. B. mehrere VMs auf gemeinsamer Hardware)"
+      - "gewähltes Einsatzgebiet: Nutzen genannt (z. B. weniger Hardware- und Administrationsaufwand, geringere Kosten)"
+    explain_fa: "برای حفظ کردن، کاربردها را به سه گروه تقسیم کن: صرفه‌جویی ([[serverkonsolidierung]] و محیط آزمون)، جداسازی ([[applikationsisolation]]، تحلیل بدافزار و پایش امنیتی) و جابه‌جایی و کپی (مهاجرت برنامه، که امروز به‌صورت [[live-migration]] در حال اجرا انجام می‌شود، و توزیع نرم‌افزار). مورد آخر اسلاید ۵۳ هم یادت باشد: رایانش ابری روی مجازی‌سازی ساخته شده است."
+    slide: 48
+
+  - id: rc-02
+    type: recall
+    q: "Erklären Sie den Unterschied zwischen Hochverfügbarkeit und Resilienz."
+    model: "Bei der Hochverfügbarkeit gilt als Normalzustand, dass keine für den Workload relevanten Fehler auftreten; erreicht wird das z. B. durch redundante Komponenten. Bei der Resilienz gilt als Normalzustand, dass relevante Fehler auftreten werden; die Architektur ist so gestaltet, dass sich das System schnell erholt (Recovery). Dadurch kann eine Anwendung stabiler sein als die Infrastruktur, auf der sie läuft."
+    checklist:
+      - "Hochverfügbarkeit: Annahme, dass keine relevanten Fehler auftreten"
+      - "Hochverfügbarkeit: Mittel sind redundante Komponenten"
+      - "Resilienz: Annahme, dass Fehler auftreten werden"
+      - "Resilienz: schnelle Recovery durch gute Architektur"
+    explain_fa: "[[hochverfuegbarkeit]] مثل هواپیمایی با دو موتور است: اگر یکی خاموش شود، دیگری پرواز را ادامه می‌دهد و مسافر چیزی حس نمی‌کند؛ [[resilienz]] مثل تیم پیت‌استاپ است که می‌داند لاستیک می‌ترکد و آن را در چند ثانیه عوض می‌کند. در ابر هر دو با هم استفاده می‌شوند."
+    slide: 57
+
+  - id: rc-03
+    type: recall
+    q: "Vergleichen Sie die dynamische Skalierung mit der elastischen Ressourcenkapazität. Welches Muster entspricht Scale-Out, welches Scale-Up?"
+    model: "Bei der dynamischen Skalierung erkennt ein Automatic Scaling Listener steigende Last und erzeugt zusätzliche Service-Instanzen; reicht ein virtueller Server nicht aus, stellt die Ressourcen-Replikation einen weiteren virtuellen Server bereit, auf dem weitere Service-Instanzen laufen. Bei der elastischen Ressourcenkapazität bleibt es beim selben virtuellen Server: Der Automatic Scaling Listener meldet steigende Last an eine Intelligent Automation Engine, die den Hypervisor per Skript anweist, dem Server dynamisch mehr CPU, RAM, Storage oder Netzwerkkapazität aus dem Ressourcen-Pool zuzuteilen. Dynamische Skalierung ist also Scale-Out (mehr Instanzen), elastische Ressourcenkapazität Scale-Up (größere Instanz)."
+    checklist:
+      - "Zuordnung: dynamische Skalierung = Scale-Out, elastische Ressourcenkapazität = Scale-Up"
+      - "Scale-Out: zusätzliche Instanzen bzw. weitere virtuelle Server"
+      - "Scale-Out: Automatic Scaling Listener und Ressourcen-Replikation"
+      - "Scale-Up: mehr CPU/RAM für denselben virtuellen Server"
+      - "Scale-Up: Intelligent Automation Engine steuert den Hypervisor"
+      - "beide werden vom Listener lastabhängig und automatisch ausgelöst"
+    explain_fa: "پرسش کلیدی: «تعداد بیشتر یا اندازه‌ی بزرگ‌تر؟» [[scale-out]] تعداد نمونه‌ها را زیاد می‌کند و [[scale-up]] همان نمونه را بزرگ‌تر می‌کند. در Azure اولی یعنی افزودن نمونه در Scale Set و دومی یعنی تغییر اندازه‌ی ماشین مجازی. به برچسب‌های افقی و عمودی روی اسلایدهای ۶۴ و ۶۹ تکیه نکن؛ بخش سؤالات باز را ببین."
+    slide: 58
+
+  - id: rc-04
+    type: recall
+    q: "Beschreiben Sie den Ablauf der unterbrechungsfreien Service-Relokation mittels Hypervisor-Clustering."
+    model: "Ein Service läuft in VM A auf dem Hypervisor von Host A. Host A und Host B bilden einen Cluster; die Hypervisoren beider Hosts werden von einem Virtual Infrastructure Manager verwaltet. Erkennt der Automatic Scaling Listener z. B. eine Überlast, meldet er dies dem Virtual Infrastructure Manager (eine Verlagerung kann auch wegen Wartung von Host A nötig sein). Der Virtual Infrastructure Manager veranlasst die Live-Migration der VM im laufenden Betrieb vom Hypervisor auf Host A zum Hypervisor auf Host B. Der Automatic Scaling Listener leitet die Anfragen anschließend an die Instanz auf Host B weiter; danach wird die alte Instanz auf Host A entfernt. Für die Nutzer:innen entsteht während des gesamten Vorgangs keine Unterbrechung."
+    checklist:
+      - "Virtual Infrastructure Manager verwaltet die Hypervisoren beider Hosts"
+      - "Listener meldet den Bedarf (z. B. Überlast) an den Virtual Infrastructure Manager"
+      - "Live-Migration der VM im laufenden Betrieb von Host A zu Host B"
+      - "Listener leitet Anfragen auf die Instanz auf Host B um"
+      - "alte Instanz auf Host A wird entfernt, keine Unterbrechung"
+    explain_fa: "این همان [[hypervisor-clustering]] است که در اسلایدهای ۷۲ تا ۷۸ گام‌به‌گام نشان داده شده. نکته‌ی امتحانی: سه بازیگر را نام ببر، یعنی [[virtual-infrastructure-manager]]، دو هایپروایزر روی دو میزبان و [[automatic-scaling-listener]]، و ترتیب را بگو: اعلام نیاز به مدیر زیرساخت، مهاجرت زنده، تغییر مسیر ترافیک، حذف نسخه‌ی قدیمی."
+    slide: 72
+
+  - id: rc-05
+    type: recall
+    q: "Nennen Sie die Architekturmuster, die in den Folien unter Hochverfügbarkeit aufgeführt werden."
+    model: "Laut Folien gehören dazu: statische Lastverteilung, dynamische Skalierung (Scale-Out), elastische Skalierung (Scale-Up), Green-Blue Deployment, Cloud Bursting, unterbrechungsfreie Service-Relokation (Hypervisor-Clustering) und Global Load-Balancing (Data Center & Cloud Balancing). Alle Muster sollen einen Service trotz Lastschwankungen, Updates oder Ausfällen verfügbar halten."
+    checklist:
+      - "statische Lastverteilung"
+      - "dynamische Skalierung (Scale-Out) und elastische Skalierung (Scale-Up)"
+      - "Green-Blue Deployment"
+      - "Cloud Bursting"
+      - "unterbrechungsfreie Service-Relokation (Hypervisor-Clustering)"
+      - "Global Load-Balancing bzw. Data Center & Cloud Balancing"
+    explain_fa: "فهرست اسلاید ۵۸ نقشه‌ی اسلایدهای ۵۹ تا ۷۹ است و به همان ترتیب نمودارها آمده است. برای هر الگو یک عبارت کوتاه به خاطر بسپار: پخش بار بین تعداد ثابتی نمونه ([[lastverteilung]])، افزودن نمونه ([[scale-out]])، بزرگ‌کردن همان سرور ([[scale-up]])، تعویض نسخه بدون قطعی ([[green-blue-deployment]])، سرریز اوج بار از محیط داخلی به ابر ([[cloud-bursting]])، جابه‌جایی زنده بین میزبان‌ها ([[hypervisor-clustering]]) و پخش دائمی بین چند دیتاسنتر یا ابر. هر کدام جلوی یک علت قطعی را می‌گیرد: بار زیاد، به‌روزرسانی، نگه‌داری میزبان یا از کار افتادن کل یک محل."
+    slide: 58

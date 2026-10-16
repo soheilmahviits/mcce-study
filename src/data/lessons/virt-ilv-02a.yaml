@@ -1,0 +1,365 @@
+lesson: virt-ilv-02a
+course: virt
+title: "Modul 2a – Einführung in Virtualisierung: Emulation, Grundlagen und Hypervisor"
+source: "ILV - Modul 2 - Einführung in Virtualisierung.pdf, Folien 1–46"
+examLang: de
+
+terms:
+  - id: emulation
+    de: "die Emulation, -en"
+    en: "emulation"
+    fa: "امولاسیون"
+    note_fa: "بازسازی رفتار یک سیستم یا قطعه‌ی سخت‌افزاری روی سیستمی دیگر، معمولاً با نرم‌افزار؛ هدف اصلی: سازگاری."
+    slide: 4
+  - id: simulation
+    de: "die Simulation, -en"
+    en: "simulation"
+    fa: "شبیه‌سازی"
+    note_fa: "بازسازی کامل یک سیستم همراه با منطق درونی همه‌ی اجزا، مثل شبیه‌ساز پرواز."
+    slide: 17
+  - id: virtualisierung
+    de: "die Virtualisierung, -en"
+    en: "virtualization"
+    fa: "مجازی‌سازی"
+    note_fa: "پنهان‌کردن سخت‌افزار فیزیکی به‌گونه‌ای که چند سیستم‌عامل به‌طور شفاف از آن استفاده کنند و آن را بین خود تقسیم کنند."
+    slide: 8
+  - id: virtuelle-maschine
+    de: "die virtuelle Maschine, -n"
+    en: "virtual machine (VM)"
+    fa: "ماشین مجازی"
+    note_fa: "رایانه‌ای کامل اما نرم‌افزاری؛ سیستم‌عامل داخل آن تفاوتی با سخت‌افزار واقعی حس نمی‌کند."
+    slide: 16
+  - id: hypervisor
+    de: "der Hypervisor, -en"
+    en: "hypervisor / virtual machine monitor (VMM)"
+    fa: "هایپروایزر"
+    note_fa: "هم‌معنی با VMM؛ لایه‌ای که ماشین‌های مجازی را می‌سازد و منابع را بین آنها تقسیم و کنترل می‌کند."
+    slide: 16
+  - id: gastbetriebssystem
+    de: "das Gastbetriebssystem, -e"
+    en: "guest operating system (guest OS)"
+    fa: "سیستم‌عامل مهمان"
+    note_fa: "سیستم‌عاملی که داخل ماشین مجازی اجرا می‌شود."
+    slide: 39
+  - id: host-betriebssystem
+    de: "das Gastgeber-Betriebssystem, -e"
+    en: "host operating system (host OS)"
+    fa: "سیستم‌عامل میزبان"
+    note_fa: "سیستم‌عاملی که مستقیم روی سخت‌افزار نصب است؛ در آلمانی رایج‌تر: das Host-Betriebssystem. Gastgeber یعنی میزبان و نباید با Gast یعنی مهمان اشتباه شود."
+    slide: 43
+  - id: container
+    de: "der Container, -"
+    en: "container"
+    fa: "کانتینر"
+    note_fa: "محیط اجرای ایزوله با cgroups و namespaces که کرنل میزبان را به اشتراک می‌گذارد؛ طبق اسلایدها مجازی‌سازی نیست."
+    slide: 17
+  - id: cloud-computing
+    de: "das Cloud Computing, –"
+    en: "cloud computing"
+    fa: "رایانش ابری"
+    note_fa: "نه یک محصول و نه یک فناوری خاص؛ ترکیبی از فناوری‌های معمول با ویژگی‌ها، مدل‌های سرویس و مدل‌های استقرار مشخص."
+    slide: 18
+  - id: iaas
+    de: "das Infrastructure as a Service (IaaS), –"
+    en: "infrastructure as a service (IaaS)"
+    fa: "زیرساخت به‌عنوان سرویس"
+    note_fa: "ارائه‌دهنده شبکه، ذخیره‌سازی، سرور و لایه‌ی مجازی‌سازی را مدیریت می‌کند؛ از سیستم‌عامل به بالا با مشتری است."
+    slide: 21
+  - id: vollvirtualisierung
+    de: "die Vollvirtualisierung, -en"
+    en: "full virtualization"
+    fa: "مجازی‌سازی کامل"
+    note_fa: "سیستم‌عامل مهمان بدون تغییر اجرا می‌شود و گمان می‌کند روی سخت‌افزار واقعی است."
+    slide: 42
+  - id: paravirtualisierung
+    de: "die Paravirtualisierung, -en"
+    en: "paravirtualization"
+    fa: "پارامجازی‌سازی"
+    note_fa: "سیستم‌عامل مهمان تغییر داده می‌شود و هایپروایزر را با فراخوانی‌های ویژه صدا می‌زند؛ مثال اسلاید: Xen."
+    slide: 40
+  - id: typ-1-hypervisor
+    de: "der Typ-1-Hypervisor, -en"
+    en: "type 1 (bare-metal) hypervisor"
+    fa: "هایپروایزر نوع ۱"
+    note_fa: "مستقیم روی سخت‌افزار اجرا می‌شود و خودش نقش سیستم‌عامل را دارد؛ مثال: VMware ESX و Hyper-V."
+    slide: 42
+  - id: typ-2-hypervisor
+    de: "der Typ-2-Hypervisor, -en"
+    en: "type 2 (hosted) hypervisor"
+    fa: "هایپروایزر نوع ۲"
+    note_fa: "مثل یک برنامه روی سیستم‌عامل میزبان اجرا می‌شود؛ مثال: VMware Workstation."
+    slide: 43
+  - id: kernel-mode
+    de: "der Kernel-Modus, -"
+    en: "kernel mode"
+    fa: "حالت هسته"
+    note_fa: "حالت بدون محدودیت پردازنده (در اسلاید: uneingeschränkter Modus)؛ نقطه‌ی مقابلش حالت کاربر (User Mode) است که محدود است."
+    slide: 36
+  - id: privilegierte-instruktion
+    de: "die privilegierte Instruktion, -en"
+    en: "privileged instruction"
+    fa: "دستور ممتاز"
+    note_fa: "دستوری که اگر در حالت کاربر اجرا شود، تله (Trap) ایجاد می‌کند."
+    slide: 36
+  - id: sensitive-instruktion
+    de: "die sensitive Instruktion, -en"
+    en: "sensitive instruction"
+    fa: "دستور حساس"
+    note_fa: "دستوری که وضعیت سیستم را بیرون از محدوده‌ی ایزوله‌ی فراخواننده تغییر می‌دهد؛ مثال اسلاید: `MOV eax, CR0` (دسترسی به رجیستر کنترلی CR0)."
+    slide: 36
+  - id: trap-and-emulate
+    de: "das Trap-and-Emulate-Verfahren, -"
+    en: "trap-and-emulate"
+    fa: "روش تله و امولاسیون"
+    note_fa: "دستور ممتاز مهمان تله می‌سازد، هایپروایزر آن را می‌گیرد، اجرایش را با امولاسیون انجام می‌دهد و کنترل را به مهمان برمی‌گرداند."
+    slide: 37
+  - id: binary-translation
+    de: "die Binärübersetzung, -en"
+    en: "binary translation"
+    fa: "ترجمه‌ی دودویی"
+    note_fa: "در اسلاید با نام انگلیسی Binary Translation آمده است. هایپروایزر کد ماشین مهمان را هنگام اجرا بازنویسی می‌کند تا دستورهای مشکل‌دار را دور بزند؛ مثال: VMware Workstation روی x86."
+    slide: 37
+  - id: hardware-virtualisierung
+    de: "die hardwaregestützte Virtualisierung, -en"
+    en: "hardware-assisted virtualization"
+    fa: "پشتیبانی سخت‌افزاری از مجازی‌سازی"
+    note_fa: "افزونه‌های پردازنده، یعنی Intel VT-x و AMD-V، که مجازی‌سازی کامل را با سربار حدود ۳ تا ۵ درصد ممکن می‌کنند. در اسلاید ۴۲ با واژه‌ی Virtualisierungstechnologie آمده است."
+    slide: 37
+
+questions:
+  - id: tf-01
+    type: tf
+    q: "Der Hauptzweck der Emulation ist es, Kompatibilität zwischen verschiedenen Computersystemen, etwa unterschiedlichen Rechnerarchitekturen, zu ermöglichen."
+    answer: true
+    explain_fa: "طبق اسلاید ۴، [[emulation]] رفتار یک سیستم یا قطعه را روی سیستم دیگری بازسازی می‌کند تا سیستم‌هایی که به‌طور طبیعی با هم سازگار نیستند، مثلاً معماری ARM و x86، با هم کار کنند. نمونه: اجرای بازی‌های کنسول قدیمی روی لپ‌تاپ امروزی."
+    slide: 4
+
+  - id: tf-02
+    type: tf
+    q: "Bei der Emulation wird die Hardware in Software nachgebildet, und zwar einschließlich der inneren Logik aller Systemkomponenten."
+    answer: false
+    correction: "Bei der Simulation wird ein vollständiges System inklusive der inneren Logik aller Komponenten nachgebildet (z. B. Flugsimulator); die Emulation bildet die Hardware in Software ab, ohne die innere Logik der Systemkomponenten nachzustellen."
+    explain_fa: "[[simulation]] همه‌چیز را تا منطق درونی اجزا بازسازی می‌کند و برای بازنمایی یک محیط سخت‌افزاری به کار می‌رود. [[emulation]] فقط رفتار بیرونی سخت‌افزار را تقلید می‌کند تا برنامه همان حالت‌ها را ببیند و برای جایگزین‌کردن سخت‌افزار به کار می‌رود."
+    why_tempting_fa: "در فارسی هر دو را «شبیه‌سازی» می‌گوییم و امولاتورها خیلی دقیق به نظر می‌رسند؛ اما دقت در رفتار بیرونی با بازسازی منطق درونی فرق دارد."
+    group: emulation-simulation
+    slide: 17
+
+  - id: tf-03
+    type: tf
+    q: "Ein Nachteil der Emulation ist der höhere Ressourceneinsatz der Hardware, insbesondere der CPU."
+    answer: true
+    explain_fa: "هر دستور سیستم مهمان باید با نرم‌افزار ترجمه یا تفسیر شود، پس پردازنده‌ی میزبان کار بسیار بیشتری انجام می‌دهد. برای همین اسلاید ۴۶ امولاسیون را از نظر سربار «بدترین حالت» می‌نامد. معایب دیگر: کارایی کمتر و پیچیدگی بیشتر."
+    group: emulation-simulation
+    slide: 6
+
+  - id: tf-04
+    type: tf
+    q: "Bei der Virtualisierung wird eine reale Ressource durch eine scheinbar vorhandene ersetzt, die für Nutzer:innen nicht von der realen unterscheidbar ist."
+    answer: true
+    explain_fa: "این هسته‌ی تعریف [[virtualisierung]] در اسلاید ۹ است: سیستم‌عامل داخل [[virtuelle-maschine]] یک پردازنده و حافظه‌ی «ظاهری» می‌بیند و نمی‌تواند آن را از منبع واقعی تشخیص دهد. اسلاید همین را «شفاف» می‌نامد: برنامه لازم نیست بداند منبع مجازی است."
+    slide: 9
+
+  - id: tf-05
+    type: tf
+    q: "Container werden durch Cgroups und Namespaces isoliert; dabei läuft jeder Container mit einem eigenen, vom Host getrennten Kernel."
+    answer: false
+    correction: "Container werden durch Cgroups und Namespaces isoliert, teilen sich aber den Kernel des Host-Systems; laut Folie 17 zählen sie nicht zur Virtualisierung."
+    explain_fa: "[[container]] فقط یک محیط اجرای ایزوله است: cgroups مصرف منابع را محدود می‌کند و namespaces دید فرایند را جدا می‌کند، اما همه‌ی کانتینرها روی همان کرنل میزبان اجرا می‌شوند. در مقابل، هر [[virtuelle-maschine]] سیستم‌عامل و کرنل خودش را دارد."
+    why_tempting_fa: "نیمه‌ی اول جمله درست است و کانتینر از درون هم شبیه یک سیستم لینوکسی کامل است، با فایل‌سیستم، شبکه و فرایندهای جدا؛ پس آدم فکر می‌کند کرنل جدا هم دارد."
+    group: container-vm
+    slide: 17
+
+  - id: tf-06
+    type: tf
+    q: "Beim Servicemodell IaaS verwaltet der Cloud-Service-Provider Networking, Storage, Server, Virtualisierung und das Betriebssystem der virtuellen Maschinen."
+    answer: false
+    correction: "Bei IaaS verwaltet der Provider Networking, Storage, Server und Virtualisierung; Betriebssystem, Middleware, Runtime, Daten und Applikation verwalten die Verbraucher:innen."
+    explain_fa: "در نمودار اسلاید ۱۸، ستون [[iaas]] فقط چهار لایه‌ی پایینی را به ارائه‌دهنده می‌دهد. وقتی در Azure یک ماشین مجازی می‌سازی، به‌روزرسانی و وصله‌ی سیستم‌عامل آن با خودت است؛ از PaaS به بعد سیستم‌عامل هم به ارائه‌دهنده منتقل می‌شود."
+    why_tempting_fa: "هنگام ساخت ماشین مجازی، ایمیج سیستم‌عامل را از ارائه‌دهنده انتخاب می‌کنی، پس به نظر می‌رسد نگه‌داری‌اش هم با اوست؛ اما ارائه‌دهنده فقط ایمیج را تحویل می‌دهد."
+    group: servicemodelle
+    slide: 18
+
+  - id: tf-07
+    type: tf
+    q: "Laut Folien wurde Virtualisierung ursprünglich für Großrechner entwickelt; breit übernommen wurde die Technologie erst in den frühen 2000er-Jahren."
+    answer: true
+    explain_fa: "ریشه‌های [[virtualisierung]] به دهه‌ی ۱۹۶۰ برمی‌گردد، مثلاً پروژه‌ای که چند ماشین مجازی را روی یک رایانه‌ی بزرگ IBM اجرا می‌کرد. پذیرش گسترده بعد از ۱۹۹۹ آمد، وقتی برای نخستین بار یک رایانه‌ی کامل x86 روی x86 مجازی شد و سپس ESX، Xen و Hyper-V عرضه شدند."
+    slide: 27
+
+  - id: tf-08
+    type: tf
+    q: "Die Folien nennen den vollständigen Einblick des Hypervisors in CPU und Speicher der VMs als Vorteil der Virtualisierung."
+    answer: false
+    correction: "Der vollständige Einblick des Virtualisierungshosts in CPU und Speicher ist ein Nachteil der Virtualisierung (Stichwort: Confidential Computing)."
+    explain_fa: "هر کسی که [[hypervisor]] را در اختیار دارد، چه مدیر ممتاز و چه مهاجم، به‌طور بالقوه حافظه و داده‌ی همه‌ی ماشین‌های مجازی را می‌بیند. در ابر عمومی این یعنی باید به ارائه‌دهنده اعتماد کنی؛ فناوری محاسبات محرمانه برای کم‌کردن همین ریسک آمده است."
+    why_tempting_fa: "دید کامل برای پایش و عیب‌یابی مفید به نظر می‌رسد، اما از نگاه امنیت و حریم خصوصی داده یک ریسک است."
+    slide: 33
+
+  - id: tf-09
+    type: tf
+    q: "Nach dem Effizienzkriterium von Popek und Goldberg muss die große Mehrheit der VM-Befehle ohne Eingriff des VMM direkt auf der realen CPU laufen."
+    answer: true
+    explain_fa: "این همان ویژگی «کارایی» است و فرق اصلی [[virtualisierung]] با [[emulation]] را نشان می‌دهد: در امولاسیون هر دستور ترجمه می‌شود، اما در مجازی‌سازی بیشتر دستورها مستقیم روی پردازنده‌ی واقعی اجرا می‌شوند و [[hypervisor]] فقط در موارد خاص دخالت می‌کند."
+    group: popek-goldberg
+    slide: 35
+
+  - id: tf-10
+    type: tf
+    q: "Nach Popek und Goldberg ist ein Prozessor virtualisierbar, wenn alle privilegierten Befehle auch sensitive Befehle sind."
+    answer: false
+    correction: "Ein Prozessor ist virtualisierbar, wenn alle sensitiven Befehle auch privilegiert sind, also im User Mode einen Trap auslösen."
+    explain_fa: "هایپروایزر فقط دستورهایی را می‌تواند بگیرد که تله می‌سازند، یعنی [[privilegierte-instruktion]]. پس هر [[sensitive-instruktion]] باید ممتاز هم باشد؛ وگرنه دستور حساس بی‌صدا در حالت کاربر اجرا می‌شود و هایپروایزر از آن خبردار نمی‌شود. x86 قدیمی دقیقاً چنین دستورهایی داشت."
+    why_tempting_fa: "هر دو مجموعه به دستورهای «خطرناک» مربوط‌اند و جهت زیرمجموعه به‌راحتی جابه‌جا می‌شود؛ اسلاید ۳۶ هم عبارت «همه‌ی دستورهای ممتاز» را در شرط دیگری به کار می‌برد. جمله‌ی کلیدی اسلاید را حفظ کن: همه‌ی دستورهای حساس باید ممتاز باشند."
+    group: popek-goldberg
+    slide: 36
+
+  - id: tf-11
+    type: tf
+    q: "Für die Paravirtualisierung muss das Gastbetriebssystem angepasst werden; Aufrufe an den Hypervisor erfolgen über spezielle System Calls."
+    answer: true
+    explain_fa: "در [[paravirtualisierung]]، [[gastbetriebssystem]] می‌داند که مجازی است و به‌جای اجرای دستورهای مشکل‌دار، مستقیماً از [[hypervisor]] خدمت می‌خواهد. مزیت: کارایی بالا؛ عیب: کرنل مهمان باید تغییر کند. مثال اسلاید: Xen."
+    slide: 40
+
+  - id: tf-12
+    type: tf
+    q: "VMware Workstation ist ein Typ-1-Hypervisor, der direkt auf der Hardware läuft und dafür kein Host-Betriebssystem benötigt."
+    answer: false
+    correction: "VMware Workstation ist ein Typ-2-VMM, der als Applikation auf einem Gastgeber-Betriebssystem läuft; Beispiele für Typ 1 sind VMware ESX und Hyper-V."
+    explain_fa: "[[typ-1-hypervisor]] مستقیم روی سخت‌افزار نصب می‌شود و خودش سیستم‌عاملی کوچک برای مدیریت منابع است، مثل ESX و Hyper-V. [[typ-2-hypervisor]] مثل هر برنامه‌ی دیگری روی ویندوز یا لینوکس نصب می‌شود و برای دسترسی به سخت‌افزار از درایورهای ویژه با سطح دسترسی کرنل استفاده می‌کند."
+    why_tempting_fa: "نام VMware هم روی ESX (نوع ۱) دیده می‌شود و هم روی Workstation (نوع ۲)؛ نام سازنده نوع را تعیین نمی‌کند، بلکه جایی که هایپروایزر اجرا می‌شود."
+    group: hypervisor-typen
+    slide: 43
+
+  - id: tf-13
+    type: tf
+    q: "Die Java Virtual Machine interpretiert Bytecode und simuliert damit einen Java-Prozessor; sie ist ein Beispiel für einen virtuellen Prozessor."
+    answer: true
+    explain_fa: "طبق اسلاید ۱۲، کامپایلر جاوا کد را به بایت‌کد تبدیل می‌کند؛ بایت‌کد مجموعه‌دستورِ یک «پردازنده‌ی جاوا» است که پردازنده‌ی واقعی آن را مستقیم اجرا نمی‌کند. JVM این مجموعه‌دستور را تفسیر می‌کند یا حین اجرا به کد ماشین ترجمه می‌کند، پس نقش یک پردازنده‌ی نرم‌افزاری را دارد و همان برنامه روی هر سکویی اجرا می‌شود. این با [[virtuelle-maschine]] به معنای رایانه‌ی کامل روی یک [[hypervisor]] فرق دارد."
+    slide: 12
+
+  - id: tf-14
+    type: tf
+    q: "Ohne Translation Lookaside Buffer kann die MMU die virtuellen Speicheradressen eines Prozesses nicht in physische Adressen umrechnen."
+    answer: false
+    correction: "Der TLB ist ein Cache für die Umrechnung virtueller in physische Adressen; er ist nicht notwendig, bringt aber einen hohen Performance-Gewinn."
+    explain_fa: "MMU ترجمه‌ی آدرس را همیشه می‌تواند با خواندن جدول‌های صفحه از حافظه انجام دهد؛ TLB فقط ترجمه‌های اخیر را نگه می‌دارد تا این دسترسی‌های اضافه به حافظه تکرار نشوند. پس برای درستی کار لازم نیست، اما بدون آن هر دسترسی به حافظه چند برابر کندتر می‌شود."
+    why_tempting_fa: "TLB تقریباً در همه‌ی پردازنده‌های امروزی هست و نامش همیشه کنار MMU می‌آید؛ برای همین آدم فکر می‌کند بخش ضروری ترجمه‌ی آدرس است. اما «همیشه وجود دارد» با «ضروری است» فرق دارد."
+    slide: 13
+
+  - id: tf-15
+    type: tf
+    q: "Nach dem CAP-Theorem bleiben die Daten eines verteilten Systems bei einer Partitionierung zugleich konsistent und verfügbar."
+    answer: false
+    correction: "Bei einer Partitionierung können die Informationen entweder konsistent oder verfügbar sein; ein System kann nur AP, CA oder CP erreichen."
+    explain_fa: "وقتی ارتباط بین گره‌ها قطع شود، گرهی که درخواست نوشتن می‌گیرد دو راه دارد: یا آن را بپذیرد و داده‌اش با گره‌های دیگر ناسازگار شود (دسترس‌پذیر ولی ناسازگار، AP)، یا آن را رد کند تا داده سازگار بماند (سازگار ولی نادسترس‌پذیر، CP). هر دو با هم ممکن نیست؛ ترکیب CA فقط تا وقتی معنا دارد که تقسیم شبکه رخ ندهد."
+    why_tempting_fa: "در حالت عادی و بدون خرابی، سیستم‌های توزیع‌شده هم سازگارند و هم دسترس‌پذیر؛ برای همین فراموش می‌شود که قضیه‌ی CAP درباره‌ی لحظه‌ی قطع ارتباط بین گره‌هاست."
+    slide: 24
+
+  - id: tf-16
+    type: tf
+    q: "In der Praxis lassen sich auch x86-Prozessoren, welche die Bedingung von Popek und Goldberg nicht erfüllen, per Binary Translation virtualisieren."
+    answer: true
+    explain_fa: "x86 قدیمی شرط پوپک و گلدبرگ را نداشت، چون بعضی دستورها [[sensitive-instruktion]] بودند اما ممتاز نبودند و تله نمی‌ساختند. [[binary-translation]] این مشکل را در نرم‌افزار حل می‌کند: هایپروایزر کد کرنل مهمان را هنگام اجرا بررسی می‌کند و همین دستورهای بحرانی را با فراخوانی‌های امن جایگزین می‌کند؛ مثال اسلاید: VMware Workstation روی x86. اسلاید ۳۷ این روش را کنار [[trap-and-emulate]] و [[hardware-virtualisierung]] به‌عنوان راه‌های عملی نام می‌برد."
+    group: popek-goldberg
+    slide: 37
+
+  - id: tf-17
+    type: tf
+    q: "Laut Folien führten frühere VMMs den Kernel des Gastbetriebssystems häufig in Ring 1 aus, um privilegierte Instruktionen abzufangen."
+    answer: true
+    explain_fa: "اگر کرنل [[gastbetriebssystem]] هم در حلقه‌ی ۰ اجرا می‌شد، دستورهای ممتازش مستقیم به سخت‌افزار می‌رسید و [[hypervisor]] کنترل منابع را از دست می‌داد؛ اسلاید ۳۸ این را ناامن می‌نامد. در حلقه‌ی ۱ هر [[privilegierte-instruktion]] تله می‌سازد و هایپروایزر آن را می‌گیرد، با امولاسیون اجرا می‌کند و کنترل را برمی‌گرداند ([[trap-and-emulate]]). مهمان فقط «توهم» حالت هسته را دارد: بیت مجازی KM* برابر ۱ است، اما بیت واقعی KM برابر ۰."
+    group: popek-goldberg
+    slide: 38
+
+  - id: tf-18
+    type: tf
+    q: "Laut Folien erreicht Vollvirtualisierung auch ohne Intel VT-x / AMD-V eine hohe Effizienz mit etwa 3–5 % Overhead."
+    answer: false
+    correction: "Laut Folien ist Vollvirtualisierung nur mit Intel VT-x / AMD-V sehr effizient (ca. 3–5 % Overhead); den Worst Case beim Overhead stellt die Emulation dar."
+    explain_fa: "بدون پشتیبانی سخت‌افزاری، [[vollvirtualisierung]] روی x86 باید دستورهای بحرانی را با [[binary-translation]] یا تله‌های فراوان در نرم‌افزار مدیریت کند و هر تله یا بازنویسی هزینه دارد. [[hardware-virtualisierung]] حالت ویژه‌ای برای مهمان در خود پردازنده می‌سازد، پس بیشتر دستورها مستقیم اجرا می‌شوند و سربار به حدود ۳ تا ۵ درصد می‌رسد. اسلاید ۴۶ صریحاً می‌گوید این کارایی فقط با VT-x یا AMD-V به دست می‌آید."
+    why_tempting_fa: "عدد ۳ تا ۵ درصد در ذهن می‌ماند، اما شرطش فراموش می‌شود؛ این عدد مخصوص مجازی‌سازی کامل با پشتیبانی سخت‌افزاری است، نه هر مجازی‌سازی کامل."
+    slide: 46
+
+  - id: rc-01
+    type: recall
+    q: "Erklären Sie den Unterschied zwischen Emulation und Virtualisierung."
+    model: "Bei der Emulation wird das Verhalten eines anderen Computersystems bzw. einer anderen Hardware (z. B. einer anderen Prozessorarchitektur) in Software nachgebildet; Befehle werden dynamisch übersetzt oder interpretiert, was hohen Overhead verursacht. Ziel ist Kompatibilität. Bei der Virtualisierung wird die vorhandene physische Hardware so verborgen, dass sie transparent von mehreren Betriebssystemen gemeinsam genutzt werden kann. Die große Mehrheit der Befehle einer VM läuft direkt auf dem realen Prozessor; mit VT-x/AMD-V liegt der Overhead nur bei etwa 3–5 %."
+    checklist:
+      - "Emulation: Nachbildung fremder Hardware/Architektur in Software"
+      - "Emulation: Ziel ist Kompatibilität"
+      - "Emulation: Befehle werden übersetzt, hoher Overhead (Worst Case)"
+      - "Virtualisierung: dieselbe physische Hardware wird transparent geteilt"
+      - "Virtualisierung: Mehrheit der Befehle direkt auf der realen CPU"
+    explain_fa: "نکته‌ی کلیدی «معماری» است: [[emulation]] معمولاً کد یک معماری را روی معماری دیگر اجرا می‌کند، مثل QEMU که ARM را روی x86 اجرا می‌کند. [[virtualisierung]] همان سخت‌افزار را بین چند سیستم‌عامل تقسیم می‌کند و دستورها را مستقیم اجرا می‌کند. برای همین اسلاید ۴۶ امولاسیون را بدترین حالت سربار می‌نامد."
+    slide: 46
+
+  - id: rc-02
+    type: recall
+    q: "Nennen und erklären Sie die drei Kerneigenschaften, die ein VMM nach Popek und Goldberg (1974) unterstützen muss."
+    model: "1. Ausführungsumgebung (fidelity/equivalence): Programme laufen auf dem virtualisierten Rechner identisch ab wie auf einem realen Rechner, mit Ausnahme der Geschwindigkeit. 2. Effizienz (performance/efficiency): Die große Mehrheit der Maschinenbefehle einer VM wird direkt vom realen Prozessor ohne Eingriff des VMM ausgeführt. 3. Ressourcenverwaltung (safety/resource control): Die Ressourcen werden vollständig vom VMM verwaltet und den VMs zugeteilt bzw. wieder entzogen."
+    checklist:
+      - "Ausführungsumgebung (fidelity, equivalence)"
+      - "identisches Verhalten, nur die Geschwindigkeit darf abweichen"
+      - "Effizienz (performance, efficiency)"
+      - "Mehrheit der Befehle direkt auf der realen CPU"
+      - "Ressourcenverwaltung (safety, resource control)"
+      - "VMM teilt Ressourcen zu und entzieht sie"
+    explain_fa: "برای حفظ کردن: «همان رفتار، تقریباً همان سرعت، کنترل کامل». اگر ویژگی دوم نباشد با [[emulation]] سروکار داریم؛ اگر ویژگی سوم نباشد، ماشین‌های مجازی می‌توانند منابع یکدیگر را تصاحب کنند و ایزوله‌سازی از بین می‌رود."
+    group: popek-goldberg
+    slide: 35
+
+  - id: rc-03
+    type: recall
+    q: "Vergleichen Sie Typ-1- und Typ-2-Hypervisoren und nennen Sie jeweils ein Beispiel."
+    model: "Ein Typ-1-Hypervisor setzt direkt auf der Hardware auf (bare-metal) und stellt selbst ein Betriebssystem dar, dessen Aufgabe die Ressourcenverwaltung (Scheduling, Allocation) und die Bereitstellung von VMs ist; dafür muss die CPU Virtualisierung unterstützen. Beispiele: VMware ESX, Hyper-V. Ein Typ-2-Hypervisor läuft als eine von mehreren Applikationen auf einem Gastgeber-Betriebssystem (Host-Betriebssystem), erhält über spezielle Treiber mit Kernel-Rechten Zugriff auf die Hardware und kann die Ressourcenverwaltung des Gastgeber-Betriebssystems nutzen. Beispiel: VMware Workstation."
+    checklist:
+      - "Typ 1: direkt auf der Hardware (bare-metal)"
+      - "Typ 1: VMM ist selbst ein Betriebssystem (Scheduling, Allocation)"
+      - "Typ 1: Beispiel VMware ESX oder Hyper-V"
+      - "Typ 2: Applikation auf einem Gastgeber-Betriebssystem"
+      - "Typ 2: Treiber mit Kernel-Rechten, nutzt Mechanismen des Host-OS"
+      - "Typ 2: Beispiel VMware Workstation"
+    explain_fa: "سؤال کلیدی این است: «زیر هایپروایزر چه چیزی قرار دارد؟» اگر سخت‌افزار باشد، [[typ-1-hypervisor]] است و اگر یک سیستم‌عامل کامل باشد، [[typ-2-hypervisor]]. در دیتاسنتر و ابر نوع ۱ استاندارد است؛ نوع ۲ بیشتر روی لپ‌تاپ توسعه‌دهنده دیده می‌شود."
+    group: hypervisor-typen
+    slide: 42
+
+  - id: rc-04
+    type: recall
+    q: "Nennen Sie je drei Vor- und Nachteile der Virtualisierung."
+    model: "Vorteile: effizientere Auslastung der Hardware (weniger Hardware, Strom und Platz), schnellere Bereitstellung und einfachere Skalierung von Ressourcen sowie höhere Verfügbarkeit durch (Live-)Migration, Replikation und Snapshots. Nachteile: höheres Dienstqualitätsrisiko bzw. Single Point of Failure durch zentrale Komponenten, weitreichender Zugriff privilegierter Benutzer:innen bzw. des Hypervisors auf Ressourcen und Daten sowie eingeschränkter Zugriff auf spezielle Hardware (PCIe, Dongles, Grafikkarten); außerdem entstehen neue Bedrohungsszenarien wie Meltdown und Spectre. Ebenfalls richtig sind z. B. als Vorteile: Technologie- bzw. Hardwarewechsel ohne Betriebsunterbrechung, längere Hardwarelebenszyklen, Ausführung historischer Anwendungen oder höhere Datensicherheit durch Storage-Virtualisierung; als Nachteile: Herstellerbindung, höhere Anschaffungskosten, geringere Leistung als auf realer Hardware oder komplexere Systemarchitekturen."
+    checklist:
+      - "Vorteil 1, z. B. bessere Auslastung: weniger Hardware, Strom, Platz"
+      - "Vorteil 2, z. B. schnelle Bereitstellung und Skalierung"
+      - "Vorteil 3, z. B. Verfügbarkeit durch Migration, Replikation, Snapshots"
+      - "Nachteil 1, z. B. zentraler Service, Single Point of Failure"
+      - "Nachteil 2, z. B. Zugriff bzw. Einblick privilegierter Benutzer:innen/des Hypervisors"
+      - "Nachteil 3, z. B. eingeschränkter Hardwarezugriff, Herstellerbindung, Meltdown/Spectre"
+    explain_fa: "برای به خاطر سپردن، مزایا را در سه دسته ببین: هزینه (بهره‌وری بهتر سخت‌افزار)، چابکی (ساخت و مقیاس‌دهی سریع) و دسترس‌پذیری (مهاجرت، تکثیر، اسنپ‌شات). بیشتر معایب از متمرکزشدن همه‌چیز روی یک میزبان می‌آیند: خرابی یا نفوذ به [[hypervisor]] آن میزبان روی همه‌ی ماشین‌های مجازی‌اش اثر می‌گذارد."
+    slide: 29
+
+  - id: rc-05
+    type: recall
+    q: "Welche Ansätze zur Virtualisierung werden unterschieden? Nennen Sie sechs und beschreiben Sie jeden in einem Halbsatz."
+    model: "Virtuelle Prozessoren: Der Instruktionssatz einer CPU wird in Software simuliert oder interpretiert (z. B. QEMU, JVM). Virtuelle Prozessumgebungen: Prozesse erhalten virtuelle Adressräume, die die MMU auf physische Adressen abbildet. Virtuelle Computer: Die gesamte Computerhardware wird mithilfe eines VMM (Hypervisor) virtualisiert. Virtuelles Betriebssystem: Programme eines Betriebssystems A laufen unter einem Betriebssystem B mit gleichem Kernel. Virtueller Desktop: Die Bedienoberfläche eines Rechners wird über das Netzwerk auf einem anderen Rechner genutzt (z. B. Thin Clients). Virtuelle Ressourcen: Sekundärspeicher und Netzwerke werden virtualisiert (z. B. SAN mit LUNs)."
+    checklist:
+      - "Virtuelle Prozessoren: Instruktionssatz in Software (QEMU, JVM)"
+      - "Virtuelle Prozessumgebungen: virtuelle Adressräume über die MMU"
+      - "Virtuelle Computer: gesamte Hardware über VMM/Hypervisor"
+      - "Virtuelles Betriebssystem: Programme von OS A unter OS B, gleicher Kernel"
+      - "Virtueller Desktop: Bedienoberfläche über das Netzwerk (Thin Client)"
+      - "Virtuelle Ressourcen: Speicher- und Netzwerkvirtualisierung (SAN, LUN)"
+    explain_fa: "برای به خاطر سپردن ترتیب اسلاید ۱۰ را دنبال کن و برای هر مورد بپرس «چه چیزی مجازی می‌شود؟»: پردازنده (CPU مجازی)، حافظه‌ی هر فرایند (فضای آدرس مجازی)، کل رایانه ([[virtuelle-maschine]] روی [[hypervisor]])، سیستم‌عامل، دسکتاپ و در پایان منابعی مثل ذخیره‌سازی و شبکه. وجه مشترک همه همان تعریف اسلاید ۹ است: یک منبع واقعی با یک منبع «ظاهری» جایگزین می‌شود. اسلاید ۱۶ می‌گوید امروز رایانه‌ی مجازی، در کنار مجازی‌سازی ذخیره‌سازی، مهم‌ترین شکل است."
+    slide: 10
+
+  - id: rc-06
+    type: recall
+    q: "Nennen und erklären Sie die fünf Eigenschaften von Cloud Computing."
+    model: "On-demand self-service: Ressourcen werden ohne Interaktion mit dem Service Provider bereitgestellt und angepasst. Broad network access: Der Zugriff erfolgt über ein Netzwerk mit Standardtechnologien (z. B. HTTPS) von gewöhnlichen Clients aus. Resource pooling: Der Provider stellt Ressourcen aus einem Pool nach dem Multi-Tenant-Modell mehreren Verbraucher:innen bereit; der genaue Standort ist meist unbekannt. Rapid elasticity: Die Kapazität lässt sich schnell und teils automatisch skalieren und wirkt unbegrenzt. Measured service: Die Nutzung wird gemessen, gesteuert und berichtet, sodass nur tatsächlich beanspruchte Ressourcen in Rechnung gestellt werden."
+    checklist:
+      - "On-demand self-service: ohne Interaktion mit dem Provider"
+      - "Broad network access: über das Netzwerk mit Standardtechnologien"
+      - "Resource pooling: gemeinsamer Pool, Multi-Tenant-Modell"
+      - "Rapid elasticity: schnelle, teils automatische Skalierung"
+      - "Measured service: Messung der Nutzung, Abrechnung nach Verbrauch"
+    explain_fa: "این پنج ویژگی مرز [[cloud-computing]] با «فقط مجازی‌سازی» را مشخص می‌کنند: چند سرور با [[hypervisor]] در دیتاسنتر خودت هنوز ابر نیست، اگر مثلاً سلف‌سرویس یا اندازه‌گیری مصرف نداشته باشد. برای به خاطر سپردن مسیر مشتری را دنبال کن: خودت سفارش می‌دهی (self-service)، از هر جا وصل می‌شوی (network access)، از استخر مشترک برمی‌داری (pooling)، بزرگ و کوچک می‌کنی (elasticity) و به اندازه‌ی مصرف پول می‌دهی (measured)."
+    slide: 19

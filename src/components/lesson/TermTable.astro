@@ -1,0 +1,39 @@
+---
+import { getLesson, inline } from '../../lib/lessons';
+
+interface Props {
+	lesson: string;
+}
+
+const lesson = await getLesson(Astro.props.lesson);
+const notes = await Promise.all(lesson.terms.map((t) => inline(t.note_fa, { rtl: true })));
+const fa = (n: number) => n.toLocaleString('fa-IR');
+---
+
+<div class="term-table" data-pagefind-weight="2">
+	<table>
+		<thead>
+			<tr>
+				<th>Deutsch</th>
+				<th>English</th>
+				<th>فارسی</th>
+				<th>اسلاید</th>
+			</tr>
+		</thead>
+		<tbody>
+			{
+				lesson.terms.map((t, i) => (
+					<tr id={`term-${t.id}`}>
+						<td lang="de" dir="ltr">{t.de}</td>
+						<td lang="en" dir="ltr">{t.en}</td>
+						<td>
+							{t.fa}
+							{notes[i] && <small class="term-note" set:html={notes[i]} />}
+						</td>
+						<td>{t.slide ? fa(t.slide) : ''}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
