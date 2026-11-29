@@ -1,0 +1,1678 @@
+---
+title: "3 · Folie für Folie: PKI, Secure Development, OWASP Top 10 und Threat Modeling"
+description: "همه‌ی ۹۳ صفحه‌ی PDF جلسه‌ی ۳ درس Secure Microservices، صفحه به صفحه، با توضیح فارسی همه‌ی نکته‌ها، نمودارها و تصویرها و جمله‌ی کلیدی آلمانی هر اسلاید"
+sidebar:
+  order: 5.5
+  label: "3 · اسلاید به اسلاید"
+---
+import { T, De } from '~/components/lesson';
+
+این صفحه **PDF جلسه‌ی ۳ را صفحه به صفحه** دنبال می‌کند: PDF را کنارش باز کن (`03_LV.pdf`) و هر اسلاید را همین‌جا بخوان.
+برای هر صفحه: عنوان آلمانی، یک جمله‌ی کلیدی کوتاه آلمانی از خود اسلاید، توضیح فارسی همه‌ی نکته‌ها، نمودارها و تصویرها، و در صورت لزوم «برای امتحان». هر چیزی که در خود اسلاید نیست و برای فهم بهتر اضافه شده، با برچسب **«فراتر از اسلاید»** مشخص شده است.
+
+جمع‌بندی مفهومی، واژه‌نامه و **آزمون** در درس‌های [3a](../ilv-03a/) (اسلاید ۱ تا ۳۵: اعتماد، PKI، AAA و امنیت در فرایند توسعه)، [3b](../ilv-03b/) (اسلاید ۳۶ تا ۶۴: OWASP Top 10:2025) و [3c](../ilv-03c/) (اسلاید ۶۵ تا ۹۳: Threat Modeling) است. پیشنهاد: اول این صفحه را همراه PDF بخوان، بعد درس مربوط را با پیش‌آزمون و آزمونش کار کن.
+
+## شروع جلسه و مرور اهداف امنیتی (اسلاید ۱ تا ۲)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3a](../ilv-03a/)
+
+### اسلاید ۱ · SECIL-ILV 03 – Microservices und InfoSec cont.
+
+<De slide="1">SECIL-ILV 03 – Microservices und InfoSec cont.</De>
+
+صفحه‌ی عنوان جلسه‌ی سوم. «SECIL-ILV» کد درس Secure Microservices در قالب «درس تلفیقی (die integrierte Lehrveranstaltung, ILV)» است و «2026/27» سال تحصیلی را نشان می‌دهد (پایین همه‌ی اسلایدها هم تکرار می‌شود). «cont.» کوتاه‌شده‌ی continued، یعنی «ادامه» است: این جلسه بحث جلسه‌ی ۲ درباره‌ی میکروسرویس‌ها و «امنیت اطلاعات (die Informationssicherheit, InfoSec)» را ادامه می‌دهد. لوگوی وسط صفحه فقط نشان‌واره‌ی قالب اسلایدهاست و محتوایی ندارد.
+
+### اسلاید ۲ · Einführung in die Informationssicherheit – Informationssicherheitsziele – CIA
+
+<De slide="2">Integrität ist der Schutz von Daten vor unbemerkter Veränderung.</De>
+
+این اسلاید مرور سه «هدف امنیت اطلاعات (Informationssicherheitsziele)» از جلسه‌ی قبل است که با هم <T id="cia-triade" /> نامیده می‌شوند. هر هدف یک شش‌ضلعی رنگی با یک نماد دارد:
+
+- **چپ، فیروزه‌ای با نماد هدف تیراندازی: Confidentiality، <T id="vertraulichkeit" short />.** اطلاعات را از «دسترسی غیرمجاز اشخاص ثالث (unberechtigter Zugriff durch Dritte)» حفظ می‌کند. در پرانتز سه حالت داده آمده: «داده در حال ذخیره (Data at Rest)»، «داده در حال انتقال (Data in Transit)» و «داده در حال استفاده (Data in Use)». مثال اسلاید: ترافیک شبکه با TLS رمز می‌شود.
+- **وسط، نارنجی با نماد دست‌دادن: Integrity، <T id="integritaet" short />.** محافظت داده در برابر «تغییر بی‌خبر (unbemerkte Veränderung)»، باز در هر سه حالت داده. مثال اسلاید: <T id="hashfunktion" short /> یا MAC. فراتر از اسلاید: MAC یعنی Message Authentication Code، یعنی هشی که با یک کلید مخفی ساخته می‌شود؛ هش ساده فقط تغییر تصادفی را نشان می‌دهد، اما MAC تغییر عمدی مهاجم را هم آشکار می‌کند، چون مهاجم کلید را ندارد.
+- **راست، سبز با نماد نمودار رو به بالا: Availability، <T id="verfuegbarkeit" short />.** این <T id="schutzziel" short /> تضمین می‌کند که سرویس یا داده با «کیفیت کافی (in ausreichender Qualität)» در دسترس باشد. راه نمونه‌ی اسلاید: «افزونگی (die Redundanz)»، مثلاً دو نمونه از یک میکروسرویس روی دو سرور.
+
+برچسب «Classification: NON-BUSINESS» پایین این اسلاید و بیشتر اسلایدهای بعدی فقط رده‌بندی محرمانگی خود فایل است، یعنی «غیرتجاری و بدون محدودیت»؛ محتوای درس نیست.
+
+نکته: اینجا حالت سوم داده «Data in Use» نامیده شده، اما اسلاید ۴۶ همان را «Data-in-Process» می‌نامد. هر دو یک معنی دارند: داده‌ای که در حافظه در حال پردازش است.
+
+**برای امتحان:** هر سه هدف را با تعریف آلمانی و مثال اسلاید (TLS، Hash/MAC، Redundanz) بنویس.
+
+## اعتماد در سیستم‌های توزیع‌شده و PKI (اسلاید ۳ تا ۱۰)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3a](../ilv-03a/)
+
+### اسلاید ۳ · Vertrauen in verteilten Systemen
+
+<De slide="3">Vertrauen in verteilten Systemen</De>
+
+صفحه‌ی جداکننده‌ی بخش «<T id="vertrauen" short /> در سیستم‌های توزیع‌شده (verteilte Systeme)». سیستم توزیع‌شده یعنی چند برنامه روی چند رایانه که از راه شبکه با هم کار می‌کنند؛ یک برنامه‌ی میکروسرویسی دقیقاً همین است. این بخش تا اسلاید ۱۰ ادامه دارد.
+
+### اسلاید ۴ · Vertrauen in verteilten Systemen
+
+<De slide="4">Wie kann Vertrauen in verteilten Systemen erreicht werden?</De>
+
+اسلاید پرسش اصلی را می‌پرسد: در سیستم توزیع‌شده چطور به اعتماد می‌رسیم؟ سه «مشکل (Probleme)» را نام می‌برد:
+
+- **«مشروعیت (die Legitimität)» طرف مقابل:** سرویس، سیستم یا «طرف ارتباط (der Kommunikationspartner)» در آن سرِ «رسانه‌ی ناامن (das unsichere Medium)»، مثلاً اینترنت، واقعاً همان است که ادعا می‌کند؟ مثلاً وقتی سرویس سفارش به «سرویس پرداخت» وصل می‌شود، از کجا بداند واقعاً با سرویس پرداخت حرف می‌زند؟
+- **«مدیریت هویت‌ها (die Verwaltung von Identitäten)»:** چه کسی هزاران هویت (سرور، سرویس، کاربر) را صادر و نگه‌داری می‌کند؟
+- **وقتی یک هویت دیگر قابل اعتماد نیست** چه می‌شود؟ مثلاً کلید خصوصی یک سرور دزدیده شده است.
+
+«راه‌حل (die Lösung)» اسلاید: <T id="pki" />.
+
+**برای امتحان:** سه مشکل و راه‌حل را به آلمانی نام ببر.
+
+### اسلاید ۵ · Vertrauen in verteilten Systemen – Komponenten einer PKI
+
+<De slide="5">Digitale Zertifikate (zB X.509 Standard)</De>
+
+اسلاید «اجزای یک PKI (Komponenten einer PKI)» را در دو گروه می‌آورد. گروه اول، اجزای سازمانی و داده‌ای:
+
+- **<T id="zertifikat" />**، مثلاً طبق استاندارد X.509: سندی که یک کلید عمومی را به یک هویت (مثلاً نام دامنه) پیوند می‌دهد.
+- **کلید عمومی و خصوصی (Public und private Keys)**، مثلاً با الگوریتم <T id="rsa" short />: <T id="oeffentlicher-schluessel" short /> را همه می‌بینند، <T id="privater-schluessel" short /> فقط صاحبش.
+- **<T id="certificate-authority" />** با برچسب «Root»: مرجع ریشه که گواهی‌ها را امضا می‌کند.
+- **<T id="registration-authority" />** با برچسب «Intermediate».
+
+گروه دوم، روش‌های رمزنگاری که PKI از آن‌ها استفاده می‌کند: <T id="symmetrische-verschluesselung" short />، <T id="asymmetrische-verschluesselung" short /> و «روش‌های درهم‌سازی (Hashverfahren)».
+
+⚠ اسلاید RA را کنار واژه‌ی Intermediate آورده است. در اصطلاح رایج (فراتر از اسلاید) RA فقط هویت متقاضی را بررسی می‌کند و خودش امضا نمی‌کند، در حالی که «مرجع میانی (Intermediate CA)» یک CA واقعی است که گواهی امضا می‌کند (مثل R3 در اسلاید ۷). در امتحان فهرست را همان‌طور که روی اسلاید است بنویس.
+
+**برای امتحان:** هفت جزء را بشمار؛ رایج است که رمزنگاری متقارن و درهم‌سازی فراموش شوند.
+
+### اسلاید ۶ · Public Key Infrastructure
+
+<De slide="6">Certificate Viewer: www.fh-burgenland.at</De>
+
+این اسلاید فقط یک تصویر است: سایت FH Burgenland در مرورگر و روی آن پنجره‌ی «نمایشگر گواهی (Certificate Viewer)» در زبانه‌ی General. هر بخش را بخوان:
+
+- **Issued To (صادرشده برای):** Common Name (CN) برابر `www.fh-burgenland.at`. فیلدهای Organization (O) و Organizational Unit (OU) مقدار «Not Part Of Certificate» دارند، یعنی نام سازمان در گواهی نیامده. فراتر از اسلاید: این نشانه‌ی یک گواهی «تأیید دامنه (Domain Validation)» است؛ مرجع فقط بررسی کرده که متقاضی دامنه را در اختیار دارد، نه هویت سازمان را.
+- **Issued By (صادرکننده):** CN برابر R3 و سازمان Let's Encrypt؛ یعنی این گواهی را مرجع میانی R3 از Let's Encrypt امضا کرده است.
+- **Validity Period (مدت اعتبار):** Issued On پنجشنبه ۶ اکتبر ۲۰۲۲، Expires On چهارشنبه ۴ ژانویه‌ی ۲۰۲۳؛ یعنی حدود ۹۰ روز. گواهی‌های Let's Encrypt عمداً کوتاه‌مدت‌اند و خودکار تمدید می‌شوند.
+- **Fingerprints (اثر انگشت):** مقدار SHA-256 و SHA-1 خود گواهی. این همان <T id="hashwert" short /> کل فایل گواهی است و برای مقایسه‌ی سریع دو گواهی به کار می‌رود.
+
+**برای امتحان:** با دیدن چنین تصویری باید بتوانی بگویی گواهی برای چه کسی، توسط چه کسی و تا کی صادر شده است.
+
+### اسلاید ۷ · Public Key Infrastructure
+
+<De slide="7">Certificate Hierarchy: ISRG Root X1 – R3 – www.fh-burgenland.at</De>
+
+تصویر اسلاید ۶ سمت چپ تکرار شده و سمت راست زبانه‌ی **Details** همان نمایشگر گواهی باز است:
+
+- **Certificate Hierarchy (سلسله‌مراتب گواهی):** همان <T id="zertifikatskette" />، از بالا به پایین: ISRG Root X1 (مرجع ریشه)، زیر آن R3 (مرجع میانی) و زیر آن `www.fh-burgenland.at` (گواهی سرور). مرورگر از پایین به بالا بررسی می‌کند: امضای گواهی سرور را با کلید عمومی R3 و امضای R3 را با کلید عمومی ISRG Root X1.
+- **Certificate Fields (فیلدهای گواهی):** درختی از فیلدهای استاندارد X.509: Version، Serial Number (انتخاب‌شده)، Certificate Signature Algorithm، Issuer، Validity، Subject و Subject Public Key Info.
+- **Field Value:** مقدار فیلد انتخاب‌شده، اینجا شماره‌ی سریال به‌صورت هگزادسیمال. دکمه‌ی Export گواهی را در یک فایل ذخیره می‌کند.
+
+فراتر از اسلاید: Issuer همان «Issued By» زبانه‌ی General است و Subject همان «Issued To»؛ Subject Public Key Info کلید عمومی سرور را در خود دارد، یعنی مهم‌ترین محتوای گواهی.
+
+### اسلاید ۸ · Public Key Infrastructure
+
+<De slide="8">Certificate Manager – Authorities – ISRG Root X1 – Builtin Object Token</De>
+
+روی دو تصویر قبلی، پنجره‌ی «مدیر گواهی (Certificate Manager)» فایرفاکس باز شده است (نشانی `about:preferences#privacy`، بخش Privacy & Security). زبانه‌ی **Authorities** فعال است و جمله‌ی بالای فهرست می‌گوید: گواهی‌هایی در فایل داری که این مراجع صدور گواهی را شناسایی می‌کنند. زیر گروه «Internet Security Research Group»، یعنی سازمان پشت Let's Encrypt:
+
+- **ISRG Root X1** و **ISRG Root X2** با Security Device برابر «Builtin Object Token»: یعنی همراه خود مرورگر نصب شده‌اند. این‌ها <T id="root-zertifikat" short /> هستند، نقطه‌ی شروع اعتماد.
+- **R3** با «Software Security Device»: یعنی مرورگر این گواهی میانی را بعداً، هنگام بازدید از سایت‌ها، در حافظه‌ی نرم‌افزاری خودش ذخیره کرده است.
+
+زبانه‌های دیگر پنجره: Your Certificates (گواهی‌های شخصی خودت)، Authentication Decisions، People (گواهی دیگران، مثلاً برای ایمیل) و Servers.
+
+پیام سه اسلاید ۶ تا ۸ با هم: مرورگر به سایت دانشگاه اعتماد می‌کند، چون زنجیره‌ی گواهی آن به یک ریشه‌ی از پیش نصب‌شده می‌رسد.
+
+**برای امتحان:** بگو گواهی ریشه کجا ذخیره است و چرا مرورگر به آن اعتماد می‌کند.
+
+### اسلاید ۹ · Wie komme ich zu einem vertrauenswürdigen Zertifikat?
+
+<De slide="9">Wie komme ich zu einem vertrauenswürdigen Zertifikat?</De>
+
+صفحه‌ی جداکننده با نماد لامپ: «چطور به یک گواهی قابل اعتماد برسم؟». پاسخ، سناریوی Alice و Bob در اسلاید ۱۰ است.
+
+### اسلاید ۱۰ · Verschlüsselung – Asymmetrische Verschlüsselung
+
+<De slide="10">CA erstellt jeweils ein Zertifikat aus, welches mit Ihrem Private Key signiert wird</De>
+
+**صورت مسئله (بالا راست):** Alice می‌خواهد یک فایل بزرگ چندگیگابایتی برای Bob بفرستد. دو شرط: هنوز هیچ «تبادل کلید (der Schlüsselaustausch)» انجام نشده، و هم <T id="vertraulichkeit" short /> و هم <T id="integritaet" short /> بسته‌های داده باید تضمین شود.
+
+**تلاش ساده (ستون چپ، بالا):** (۱) هر دو یک جفت‌کلید می‌سازند؛ (۲) Bob کلید عمومی‌اش را برای Alice می‌فرستد و برعکس. مرحله‌ی ۲ **زرد** شده، چون مشکل همین‌جاست: Alice نمی‌تواند مطمئن باشد کلیدی که رسیده واقعاً مال Bob است؛ یک مهاجم میانی (Man-in-the-Middle) می‌تواند کلید خودش را جا بزند. سه‌نقطه و عبارت «Anwendungsfall PKI» یعنی: اینجا کاربرد PKI است.
+
+**هشت مرحله با PKI (ستون چپ، پایین):**
+
+1. Bob و Alice هر کدام یک جفت‌کلید می‌سازند.
+2. هر دو یک <T id="csr" /> می‌سازند.
+3. CSR برای CA فرستاده می‌شود.
+4. CA درخواست را بررسی، یعنی CSR را «اعتبارسنجی (validieren)» می‌کند.
+5. CA برای هر کدام یک گواهی می‌سازد، آن را با کلید خصوصی **خودش** امضا می‌کند (نماد کلید قرمز در متن) و برای متقاضی برمی‌گرداند.
+6. Bob گواهی‌اش را برای Alice می‌فرستد و Alice گواهی‌اش را برای Bob.
+7. هر دو گواهی طرف مقابل را با کلید عمومی CA (نماد کلید سبز در متن) اعتبارسنجی می‌کنند.
+8. حالا هر دو کلید عمومی طرف مقابل را دارند و «اصالت (die Authentizität)» آن را با موفقیت بررسی کرده‌اند.
+
+«Ihrem Private Key» در مرحله‌ی ۵ با I بزرگ نوشته شده، اما منظور کلید خصوصی خود CA است، نه متقاضی؛ <T id="digitale-signatur" short /> همیشه با کلید خصوصی امضاکننده ساخته می‌شود.
+
+**نمودار مثلثی (راست):**
+
+- **بالا:** CA (شخصی با چکش قاضی) با دو کلید: «CA Private Key» قرمز و «CA Public Key» سبز. کنارش دو گواهی صادرشده، «Certificate Bob» و «Certificate Alice»، هر کدام با یک قفل و کلید قرمز، یعنی با کلید خصوصی CA امضا شده‌اند.
+- **پایین چپ، Bob:** کلید خصوصی سیاه (B.PrivKey) و کلید عمومی زرد (B.PubKey)، به‌علاوه‌ی کلید سبز CA.
+- **پایین راست، Alice:** کلید خصوصی قرمز (A.PrivKey) و کلید عمومی آبی (A.PubKey)، به‌علاوه‌ی کلید سبز CA.
+- **فلش‌های سبز مورب:** هر طرف CSR خودش را بالا می‌فرستد؛ در کادر «CSR Bob» کلید زرد است و در «CSR Alice» کلید آبی، یعنی CSR فقط کلید **عمومی** را دارد. «Certificate Bob» و «Certificate Alice» به پایین برمی‌گردند.
+- **فلش‌های افقی پایین:** تبادل گواهی‌ها بین Bob و Alice (مرحله‌ی ۶).
+
+کلید خصوصی Bob و Alice هیچ‌وقت از جای خودش حرکت نمی‌کند؛ این مهم‌ترین نکته‌ی نمودار است.
+
+فراتر از اسلاید: برای فایل چندگیگابایتی، رمزنگاری نامتقارن بسیار کند است. در عمل Alice یک کلید متقارن تصادفی می‌سازد، فایل را با آن رمز می‌کند و فقط همین کلید کوچک را با کلید عمومی Bob رمز می‌کند (<T id="hybride-verschluesselung" short />). برای همین اسلاید ۵ رمزنگاری متقارن را هم جزو PKI شمرده است.
+
+**برای امتحان:** هشت مرحله را به ترتیب بنویس و این دو جمله را دقیق: «CA با کلید خصوصی خودش امضا می‌کند» و «بررسی با کلید عمومی CA انجام می‌شود».
+
+## احراز هویت، مجوزدهی و ثبت رویداد: AAA (اسلاید ۱۱ تا ۱۴)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3a](../ilv-03a/)
+
+### اسلاید ۱۱ · Authentication, Authorization, Accounting (AAA)
+
+<De slide="11">Authentication – Authorization – Accounting (AAA)</De>
+
+صفحه‌ی جداکننده‌ی بخش <T id="aaa" />: سه پرسش پشت سر هم. Authentication: تو کیستی؟ Authorization: اجازه‌ی چه کاری داری؟ Accounting: چه کاری انجام دادی؟ اسلایدهای ۱۲ تا ۱۴ هر کدام یکی از این سه را توضیح می‌دهند.
+
+### اسلاید ۱۲ · Authentifizierung
+
+<De slide="12">Stellt sicher, dass der Benutzer, System oder Komponente der ist, für den er sich ausgibt</De>
+
+**<T id="authentifizierung" />:**
+
+- تضمین می‌کند که کاربر، سیستم یا جزء همان است که ادعا می‌کند. دقت کن: فقط آدم‌ها نیستند؛ یک میکروسرویس هم باید خودش را به سرویس دیگر ثابت کند.
+- «مدرک (der Nachweis)» از سه نوع است: «دانش (das Wissen)»، مثلاً رمز عبور؛ «مالکیت (der Besitz)»، مثلاً کارت هوشمند؛ «ویژگی (die Eigenschaft)»، مثلاً اثر انگشت.
+- «ترکیب چند مدرک (Kombination aus mehreren Nachweisen)» ممکن است: احراز هویت دوعاملی یا <T id="mfa" short />، مثلاً کارت اعتباری (مالکیت) و PIN (دانش).
+
+**مثال (Beispiel):**
+
+- ورود با نام کاربری و رمز عبور: احراز هویت.
+- پس از ورود موفق، نقش یا گروه کاربر در سیستم به او اختصاص داده می‌شود: <T id="autorisierung" short />.
+
+فراتر از اسلاید: دو مدرک از **یک** نوع، مثلاً رمز عبور و سؤال امنیتی، دوعاملی واقعی نیست، چون هر دو دانش‌اند.
+
+**برای امتحان:** سه نوع مدرک را با مثال بنویس و مرز احراز هویت و مجوزدهی را با مثال همین اسلاید نشان بده.
+
+### اسلاید ۱۳ · Autorisierung
+
+<De slide="13">Benutzer/System erhält nach erfolgreicher Authentifizierung die zugewiesenen Rechte</De>
+
+**<T id="autorisierung" short />:**
+
+- کاربر یا سیستم **پس از** احراز هویت موفق، حقوق تعیین‌شده‌اش را می‌گیرد. ترتیب مهم است: اول احراز هویت، بعد مجوزدهی.
+- «حقوق دسترسی (die Zugriffsrechte)» معمولاً دسته‌بندی می‌شوند، مثلاً در «گروه‌ها (Gruppen)» و «نقش‌ها (Rollen)»، و از طریق همان‌ها داده می‌شوند.
+- احراز هویت و مجوزدهی اغلب در خود برنامه انجام می‌شود.
+  - اما کاربران، سیستم‌ها، حقوق و نقش‌ها اغلب در سامانه‌های مرکزی، یعنی <T id="iam" />، مدیریت می‌شوند.
+
+**جدول پایین اسلاید** یک «ماتریس دسترسی (die Zugriffsmatrix)» است: سطرها نقش‌ها (R1 تا R3)، ستون‌ها اشیا (Obj1 تا Obj3) و هر خانه حقوقی که آن نقش روی آن شیء دارد. خط تیره یعنی هیچ دسترسی:
+
+- R1: فقط روی Obj3، Read و Write (خواندن و نوشتن).
+- R2: روی Obj2، Read و Execute (خواندن و اجرا)؛ روی Obj3 فقط Read.
+- R3: فقط روی Obj1، Read.
+
+این جدول همان ایده‌ی <T id="least-privilege" short /> را نشان می‌دهد: هر نقش فقط چیزی را دارد که لازم است.
+
+**برای امتحان:** از روی جدول بگو نقش مشخصی روی شیء مشخصی چه حقی دارد.
+
+### اسلاید ۱۴ · Protokollierung (=Accounting)
+
+<De slide="14">Monitoring kann auch den Kontext eines Events herstellen</De>
+
+عنوان می‌گوید: <T id="protokollierung" /> همان Accounting است. اسلاید دو ستون دارد.
+
+**Logging (چپ بالا):**
+
+- ثبت رویدادها، «کنش‌ها (Aktionen)»، خطاها و غیره در زمان استفاده.
+- «یافتن و رفع خطا (Fehlerfindung und -behebung)» را آسان‌تر می‌کند.
+- رویدادهای امنیتی هم ثبت می‌شوند، مثل ورودها و «افزایش سطح دسترسی (die Rechteerweiterung)».
+- از جمله یک «الزام قانونی (rechtliche Anforderung)» است؛ PII یعنی Personally Identifiable Information، اطلاعات شناسایی شخصی.
+
+**Monitoring (چپ پایین):** <T id="monitoring" short />
+
+- «ارزیابی لاگ‌های فعال (Auswertung von aktiven Logs)».
+- کشف خطا، مشکل، «رخداد امنیتی (der Sicherheitsvorfall)»، «نقض سیاست (die Policy-Violation)» و غیره.
+- پایش می‌تواند «زمینه (der Kontext)»ی یک رویداد را بسازد، به‌ویژه وقتی لاگ‌های منابع مختلف با هم ارزیابی شوند.
+
+**تصویر بالا راست، «Webserver protokolliert die Anfragen»:** چند خط لاگ دسترسی یک وب‌سرور. هر خط: نشانی کلاینت `::1` (یعنی localhost در IPv6)، زمان (۹ آوریل ۲۰۱۹)، درخواست (مثلاً `GET / HTTP/1.1`)، کد پاسخ، اندازه‌ی پاسخ و مرورگر (`Mozilla/5.0 … Linux`). خط اول درخواست `GET /aaaasdfasd` با کد 404 (یافت نشد) است و بقیه درخواست صفحه‌ی اصلی با کد 200 (موفق).
+
+**تصویر پایین راست، «Auswertung der Logs in einer Monitoringsoftware (zb Splunk)»:** داشبورد «Analytics Center» در Splunk: یک نمودار میله‌ای انباشته که تعداد رویدادها را در طول زمان و به تفکیک دسته‌ها با رنگ‌های مختلف نشان می‌دهد، و زیر آن یک جدول خلاصه با چند خانه‌ی قرمز برای مقادیر غیرعادی. پیام: لاگ خام به‌تنهایی فقط داده است؛ ابزار پایش از آن الگو و هشدار می‌سازد.
+
+**برای امتحان:** فرق Logging و Monitoring را با یک مثال بنویس؛ این دو مترادف نیستند.
+
+## هرچه زودتر، ارزان‌تر (اسلاید ۱۵ تا ۱۸)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3a](../ilv-03a/)
+
+### اسلاید ۱۵ · Security Security Security – Je früher desto billiger!
+
+<De slide="15">Security Security Security – Je früher desto billiger!</De>
+
+صفحه‌ی جداکننده با شعار بخش: «امنیت، امنیت، امنیت؛ هرچه زودتر، ارزان‌تر!». یعنی هرچه امنیت زودتر در فرایند توسعه حاضر باشد، هزینه‌ی کمتری دارد. اسلایدهای ۱۶ تا ۱۸ دلیلش را نشان می‌دهند.
+
+### اسلاید ۱۶ · Frühe Fehlererkennung reduziert Kosten
+
+<De slide="16">Frühe Fehlererkennung reduziert Kosten</De>
+
+«کشف زودهنگام خطا هزینه را کم می‌کند». تصویر، جدول 5-1 از یک گزارش NIST (مؤسسه‌ی ملی استاندارد و فناوری آمریکا) است: «هزینه‌ی نسبی رفع خطا بر حسب مرحله‌ای که خطا در آن پیدا می‌شود (فقط مثال)». X یک واحد هزینه‌ی نرمال‌شده است، مثلاً نفر-ساعت یا دلار.
+
+| مرحله‌ی کشف خطا | هزینه |
+| --- | --- |
+| Requirements Gathering and Analysis / Architectural Design (نیازمندی و طراحی معماری) | 1X |
+| Coding / Unit Test (کدنویسی و آزمون واحد) | 5X |
+| Integration and Component / RAISE System Test (آزمون یکپارچه‌سازی و سیستم) | 10X |
+| Early Customer Feedback / Beta Test Programs (بازخورد اولیه‌ی مشتری، بتا) | 15X |
+| Post-product Release (پس از انتشار) | 30X |
+
+یعنی خطایی که پس از انتشار پیدا شود، حدود ۳۰ برابر گران‌تر از همان خطا در مرحله‌ی طراحی است.
+
+**برای امتحان:** عددها را به ترتیب حفظ کن: ۱، ۵، ۱۰، ۱۵، ۳۰.
+
+### اسلاید ۱۷ · Lifecycle einer Schwachstelle
+
+<De slide="17">Lifecycle einer Schwachstelle</De>
+
+«چرخه‌ی عمر یک <T id="schwachstelle" short />». نمودار یک محور زمان (Time) و یک محور ریسک (Risk) دارد. شش جعبه روی محور زمان:
+
+1. **Creation:** خطا ساخته می‌شود، مثلاً هنگام برنامه‌نویسی.
+2. **Discovery:** کسی آن را پیدا می‌کند.
+3. **Exploit:** از آن سوءاستفاده می‌شود (<T id="exploit" short />).
+4. **Disclosure:** آسیب‌پذیری عمومی اعلام می‌شود (<T id="disclosure" short />).
+5. **Countermeasure:** اقدام مقابله‌ای موقت در دسترس است.
+6. **Patch Available:** <T id="security-patch" short /> منتشر شده است.
+
+خط‌چین بنفش **Private knowledge** از Discovery تا Disclosure است: در این بازه فقط عده‌ی کمی از آسیب‌پذیری خبر دارند. خط‌چین قرمز **Vulnerable period** از Exploit شروع می‌شود و با خط‌های عمودی به Countermeasure و Patch Available می‌رسد؛ کنار Patch یک علامت سؤال هست، چون حتی وقتی وصله منتشر شد، معلوم نیست کی نصب می‌شود. منحنی قرمز ریسک از Creation آرام بالا می‌رود، نزدیک Exploit تند بالا می‌رود، بین Disclosure و Countermeasure به اوج می‌رسد و پس از Patch پایین می‌آید.
+
+فراتر از اسلاید: اگر Exploit پیش از Disclosure رخ دهد، مثل همین نمودار، به آن <T id="zero-day" short /> می‌گویند.
+
+**برای امتحان:** شش مرحله را به ترتیب بنویس و دو بازه را توضیح بده.
+
+### اسلاید ۱۸ · Security ist nur selten in den Entwicklungsprozessen eingebunden
+
+<De slide="18">Security wird meistens zum Ende des Entwicklungsprozesses hinzugezogen</De>
+
+«امنیت فقط به‌ندرت در فرایندهای توسعه گنجانده می‌شود». ستون چپ، «Security in der Entwicklung?»، پنج نکته:
+
+- «تمرکز (der Fokus)» در توسعه روی «قابلیت‌ها (Features)» است، نه روی امنیت.
+- امنیت معمولاً در پایان فرایند توسعه اضافه می‌شود، مثلاً با <T id="pentest" short /> پیش از انتشار.
+- امنیت در بدترین حالت «پیچیدگی (die Komplexität)» را بالا می‌برد.
+- مدیریت معمولاً «زمان‌بندی‌ها (Zeitpläne)» و قابلیت‌ها را در نظر دارد، نه امنیت را.
+- «پیامدهای خطاها (Auswirkungen der Fehler)» معمولاً روشن نیست.
+
+ستون راست، «Beispiele für Softwareentwicklungsframeworks»، سه مدل توسعه را نشان می‌دهد:
+
+- **Prototyping:** یک چرخه‌ی کوچک (تعیین هدف، ساخت، نمایش، بهبود) و در پایان Test و Implement.
+- **Spiral:** مارپیچ با چهار ربع: Analysis، Evaluation، Development و Planning؛ هر دور یک نسخه‌ی کامل‌تر.
+- **Waterfall:** پله‌های پشت سر هم: Requirements، Design، Implementation، Verification و Maintenance.
+
+برچسب فیروزه‌ای روی هر سه: «Keine standardmäßige Integration von Security»، یعنی در هیچ‌کدام امنیت به‌طور پیش‌فرض گنجانده نشده است.
+
+**برای امتحان:** پنج دلیل ستون چپ را بنویس.
+
+## نمونه‌های واقعی آسیب‌پذیری (اسلاید ۱۹ تا ۲۴)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3a](../ilv-03a/)
+
+### اسلاید ۱۹ · Bedrohungen nehmen zu und rücken in das Auge der Öffentlichkeit
+
+<De slide="19">Bedrohungen nehmen zu und rücken in das Auge der Öffentlichkeit</De>
+
+«تهدیدها بیشتر می‌شوند و در چشم عموم قرار می‌گیرند»؛ زیرعنوان: «گزیده‌ای از چند آسیب‌پذیری (Auswahl einiger Schwachstellen)». پنج آسیب‌پذیری مشهور، هر کدام با لوگوی خودش:
+
+- **۲۰۱۷ Cloudbleed** (لوگوی ابر نارنجی Cloudflare که از آن قطره می‌چکد): آسیب‌پذیری در نرم‌افزار Cloudflare که خواندن «اطلاعات محرمانه (geheime Informationen)» را برای مهاجمان ممکن کرد.
+- **۲۰۱۷ Meltdown/Spectre** (روح Spectre و سپر ذوب‌شده‌ی Meltdown): آسیب‌پذیری در پردازنده‌های مختلف؛ افراد غیرمجاز می‌توانستند اطلاعات را از حافظه بخوانند.
+- **۲۰۲۰ Thunderspy:** آسیب‌پذیری در «درگاه (die Schnittstelle)» Thunderbolt اینتل که رایانه‌های ویندوز، مک و لینوکس را آسیب‌پذیر می‌کرد؛ مهاجم با «دسترسی فیزیکی (physikalischer Zugriff)» در ۵ دقیقه کل سیستم را تصاحب می‌کرد. اسلاید به اشتباه «Thunderbird» نوشته؛ Thunderbird برنامه‌ی ایمیل است.
+- **۲۰۲۱ PrintNightmare** (چاپگر با ارواح): آسیب‌پذیری در سیستم‌عامل مایکروسافت با <T id="remote-code-execution" short />؛ وصله باید خارج از چرخه‌ی معمول وصله‌ها توزیع می‌شد.
+- **۲۰۲۱ log4shell:** آسیب‌پذیری در یک «چارچوب لاگ‌کردن (Logging-Framework)»، یعنی Log4j جاوا، با اجرای کد از راه دور؛ طبق برآوردها تا ۹۳٪ محیط‌های ابری سازمانی درگیر بودند.
+
+نکته‌ی جالب برای این درس: log4shell در ابزار همان Logging اسلاید ۱۴ بود.
+
+**برای امتحان:** برای هر مورد سال و محل آسیب‌پذیری را بدان؛ log4shell و PrintNightmare را با هم قاطی نکن.
+
+### اسلاید ۲۰ · PHP2Shell
+
+<De slide="20">PHP2Shell – CVE-2026-109618/9 – Wiz Research</De>
+
+این اسلاید فقط تصویر عنوان گزارش «PHP2Shell» از Wiz Research است: فیل صورتی (نماد زبان PHP) که خرطومش دور لوگوی php حلقه زده، با علامت‌های تعجب هشدار. زیر عنوان شناسه‌ی «CVE-2026-109618/9» آمده، یعنی دو <T id="cve" short /> پشت سر هم: CVE-2026-109618 و CVE-2026-109619. «2Shell» یعنی آسیب‌پذیری به مهاجم یک shell، یعنی امکان اجرای فرمان روی سرور، می‌دهد. اسلایدهای ۲۱ تا ۲۴ جزئیات را نشان می‌دهند.
+
+### اسلاید ۲۱ · Disclosure timeline
+
+<De slide="21">October 21, 2026: Patched PHP releases become available. – Public disclosure.</De>
+
+«جدول زمانی افشا» به انگلیسی:
+
+- **۱۹ اوت ۲۰۲۶:** Wiz Research نخستین آسیب‌پذیری PHP را با ابزار Wiz Atlas و مدل‌های هوش مصنوعی Gemini 4 Argon و GPT-5.6 Sol کشف می‌کند.
+- **۲۰ اوت:** اجرای کد از راه دور بدون احراز هویت (Unauthenticated RCE) روی Drupal تأیید می‌شود.
+- **۲۱ اوت:** همین روی WordPress.
+- **۲۴ اوت:** گزارش به تیم امنیت PHP.
+- **۲۱ سپتامبر:** PHP گزارش را می‌پذیرد و ساخت یک «وصله‌ی هماهنگ (coordinated fix)» را شروع می‌کند.
+- **۲۱ اکتبر:** نسخه‌های وصله‌شده‌ی PHP منتشر می‌شوند.
+- **۲۱ اکتبر:** افشای عمومی، در **همان روز**.
+
+این یک «افشای هماهنگ (Coordinated Disclosure)» است: یابنده اول سازنده را خبر می‌کند و افشا هم‌زمان با انتشار وصله انجام می‌شود. در نمودار اسلاید ۱۷ یعنی Disclosure و Patch Available روی هم افتاده‌اند. از کشف تا افشا ۶۳ روز گذشته است.
+
+### اسلاید ۲۲ · CVEs
+
+<De slide="22">Pre-authentication RCE on WordPress, Drupal and Joomla</De>
+
+جدولی از گزارش Wiz با چهار ستون: Tracking ID (شناسه)، Bug (خطا)، What an attacker can achieve (مهاجم به چه می‌رسد) و What we demonstrated (آنچه نشان داده شد).
+
+**CVE-2026-109618:**
+
+- خطا: use-after-free در «unserializer» مربوط به پیشرفت آپلود (Upload-progress)؛ و افشای حافظه‌ی فرایند از راه دور (Remote process-memory disclosure).
+- مهاجم: حافظه‌ی فرایند را خراب و کد اجرا می‌کند؛ حافظه‌ی پردازش‌گرهای PHP (PHP worker) را بدون احراز هویت می‌خواند.
+- نشان داده شد: اجرای کد پیش از احراز هویت (Pre-authentication RCE) روی WordPress، Drupal و Joomla؛ و افشای حافظه از راه دور مستقل از برنامه (application-agnostic).
+
+**CVE-2026-109619:**
+
+- خطا: use-after-free در «backtrace» خطای مهلک (Fatal-error)؛ و type confusion در OPcache.
+- مهاجم: حافظه‌ی فرایند را خراب و کد اجرا می‌کند؛ «وضعیت مشترک PHP (shared PHP state)» را خراب و کد اجرا می‌کند.
+- نشان داده شد: Pre-authentication RCE روی Drupal و روی WordPress.
+
+فراتر از اسلاید، معنی اصطلاح‌ها: **use-after-free** یعنی برنامه تکه‌ای از حافظه را آزاد می‌کند و بعد باز از آن استفاده می‌کند؛ مهاجم در این فاصله داده‌ی خودش را آنجا می‌گذارد. **type confusion** یعنی برنامه یک داده را با نوع اشتباه تفسیر می‌کند. **unserializer** بخشی است که داده‌ی ذخیره‌شده‌ی متنی را دوباره به شیء تبدیل می‌کند. **OPcache** حافظه‌ی نهان کد کامپایل‌شده‌ی PHP است که بین درخواست‌ها مشترک است. **Pre-authentication** یعنی مهاجم حتی لازم نیست وارد شود.
+
+### اسلاید ۲۳ · PHP2SHELL Remote Code Execution on Target Applications
+
+<De slide="23">Specially Crafted HTTP Request – POST / (php2shell payload)</De>
+
+نمودار حمله از Wiz Research: در چپ «Attacker» (مهاجم با کلاه). از او سه شاخه می‌رود، هر کدام یک «درخواست HTTP دست‌ساز (Specially Crafted HTTP Request)» از نوع `POST /` با «php2shell payload». این سه درخواست به یک کادر بنفش می‌رسند: «PHP-based Applications (WordPress / Drupal / Joomla)»، سه سامانه‌ی مدیریت محتوای مشهور که روی PHP ساخته شده‌اند. کنار هر لوگو یک نماد RAM با انفجار قرمز است، یعنی حافظه خراب می‌شود، و فلش آن به کادر قرمز «Remote Code Execution (RCE)» می‌رود.
+
+پیام: چون خطا در خود PHP است، یک حمله‌ی یکسان هر سه برنامه را می‌گیرد. فراتر از اسلاید: این همان منطق log4shell است؛ یک جزء مشترک که هزاران برنامه به آن وابسته‌اند.
+
+### اسلاید ۲۴ · PHP2SHELL Remote Memory Disclosure
+
+<De slide="24">Memory Dump – ENV_VARS, DB_PASSWORD, API_KEYS</De>
+
+نمودار دوم: مهاجم یک درخواست دست‌ساز `POST /index.php` با «malicious payload» به کادر «Web Server (PHP)» می‌فرستد. درون سرور:
+
+- **Server Memory** که «Secrets» و «Tokens» در آن است؛
+- یک نماد RAM با «Memory Limit» (سقف حافظه)، و کنارش برچسب «CRASH / OOM» با علامت هشدار و متن «Out of Memory (OOM) Issue».
+
+فلش برگشتی خط‌چین، «Memory Dump»، به مهاجم برمی‌گردد و روی آن نوشته: ENV_VARS (متغیرهای محیطی)، DB_PASSWORD (رمز پایگاه داده) و API_KEYS (کلیدهای API). یعنی سرور در پاسخ تکه‌ای از حافظه‌اش را لو می‌دهد و هر رازی که در آن بوده به دست مهاجم می‌افتد؛ در کنار آن، درخواست می‌تواند سرور را با کمبود حافظه از کار بیندازد. این یک حمله به <T id="vertraulichkeit" short /> و هم‌زمان به <T id="verfuegbarkeit" short /> است.
+
+## اصطلاحات: CWE، CVE، Exploit و CVSS (اسلاید ۲۵ تا ۳۱)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3a](../ilv-03a/)
+
+### اسلاید ۲۵ · Weakness, Vulnerability und Exploit
+
+<De slide="25">Exploit: Beschreibt einen Weg um eine Schwachstelle (Vulnerability) konkret auszunutzen</De>
+
+ستون چپ سه تعریف دارد که به احتمال زیاد در امتحان می‌آیند:
+
+- **Weakness (CWE)، <T id="schwaeche" short />:** دسته‌ای برای گروهی از آسیب‌پذیری‌ها؛ هیچ جزئیاتی درباره‌ی آسیب‌پذیری مشخص ندارد؛ اغلب برای نشان‌دادن «علت‌های مشترک (gemeinsame Ursachen)» آسیب‌پذیری‌ها به کار می‌رود.
+- **Vulnerability (CVE)، <T id="schwachstelle" short />:** یک خطا از یک دسته‌ی معین (Weakness) را توصیف می‌کند؛ لزوماً جزئیاتی درباره‌ی چگونگی سوءاستفاده‌ی صریح از خطا ندارد.
+- **Exploit:** راهی را توصیف می‌کند که با آن از یک آسیب‌پذیری به‌طور مشخص سوءاستفاده می‌شود.
+
+**مثال (پایین راست):** ضعف «Improper input validation» (اعتبارسنجی ناکافی ورودی؛ اسلاید «Inproper» نوشته). آسیب‌پذیری حاصل در برنامه: XSS؛ در بخش نظرات یک وب‌اپ، مهاجم به دلیل اعتبارسنجی ناکافی پارامتر HTTP به نام `content` می‌تواند حمله‌ی Cross-Site Scripting علیه کاربران دیگر انجام دهد.
+
+**نمودار بالا راست** از OWASP Top 10 سال ۲۰۱۷ (نسخه‌ی آلمانی) مسیر یک حمله را از چپ به راست در شش ستون نشان می‌دهد: «منابع تهدید (Bedrohungsquellen)» با دو آدمک، «بردارهای حمله (Angriffsvektoren)» با سه جعبه‌ی Angriff، «آسیب‌پذیری‌ها (Schwachstellen)» با چهار جعبه، «اقدام‌های امنیتی (Sicherheitsmaßnahmen)» با سه جعبه‌ی Maßnahme، «پیامدهای فنی (Technische Auswirkungen)» با Ressource، Funktionalität و Ressource، و «پیامدهای تجاری (Auswirkungen auf das Unternehmen)» با سه جعبه‌ی Auswirkung. خط قرمز پررنگ یک حمله‌ی موفق است: از آدمک بالا، از Angriff دوم، به آسیب‌پذیری چهارم، از یک Maßnahme که آن را متوقف نمی‌کند (قرمز شده)، به Funktionalität و در نهایت به یک پیامد برای سازمان. مسیرهای نقطه‌چین صورتی حمله‌های دیگری‌اند که به جایی نرسیده‌اند یا متوقف شده‌اند. پیام: <T id="risiko" short /> وقتی به آسیب تبدیل می‌شود که <T id="bedrohung" short />، آسیب‌پذیری و نبود اقدام امنیتی مؤثر با هم جمع شوند.
+
+**برای امتحان:** سه تعریف را کلمه‌به‌کلمه یاد بگیر و مثال Improper input validation → XSS را بتوانی بیاوری.
+
+### اسلاید ۲۶ · Common Weakness Enumeration
+
+<De slide="26">Liste von Schwächen (Weaknesses), die häufig in Hardware- und Software-Komponenten identifiziert werden</De>
+
+زیرعنوان «Terminologie» و یک مربع زرد بزرگ با «CWE». <T id="cwe" />:
+
+- CWE = Common Weakness Enumeration.
+- فهرستی از ضعف‌هایی که اغلب در اجزای سخت‌افزاری و نرم‌افزاری دیده می‌شوند.
+- سازمان غیرانتفاعی (Non-Profit-Organisation) MITRE آن را **منتشر** می‌کند.
+- «دیدگاه‌های (Perspektiven)» مختلفی دارد: Top 25 Most Dangerous Software Weaknesses (۲۵ ضعف نرم‌افزاری خطرناک)، Common Hardware Design Weaknesses (ضعف‌های رایج طراحی سخت‌افزار) و Common C Software Development Weaknesses (ضعف‌های رایج برنامه‌نویسی به زبان C).
+- فهرست فعلی در `cwe.mitre.org/data/index.html`.
+
+فراتر از اسلاید: هر ضعف یک شماره دارد، مثلاً CWE-79 برای XSS یا CWE-89 برای SQL Injection.
+
+### اسلاید ۲۷ · Common Vulnerabilities and Exposures
+
+<De slide="27">Dient als zentrales Register aller relevanten Schwachstellen</De>
+
+مربع زرد «CVE». <T id="cve" />:
+
+- CVE = Common Vulnerabilities and Exposures.
+- فهرستی از آسیب‌پذیری‌های **صریح (explizit)** در اجزای سخت‌افزاری و نرم‌افزاری.
+- MITRE آن را **اداره (führen)** می‌کند.
+- «ثبت مرکزی (zentrales Register)» همه‌ی آسیب‌پذیری‌های مهم است:
+  - آسیب‌پذیری‌ها از نظر «معقول‌بودن (die Plausibilität)» بررسی می‌شوند؛
+  - ثبت را می‌توان **ناشناس** درخواست کرد؛
+  - فهرست در حال حاضر حدود ۱۷۸٬۰۰۰ آسیب‌پذیری دارد؛
+  - <T id="nvd" /> ارزیابی را انجام می‌دهد، با <T id="cvss" short />.
+
+فراتر از اسلاید: شناسه به شکل `CVE-سال-شماره` است، مثل `CVE-2021-44228` برای log4shell. NVD متعلق به NIST آمریکاست.
+
+**برای امتحان:** CWE و CVE هر دو کار MITRE هستند؛ ارزیابی و امتیاز با NVD است.
+
+### اسلاید ۲۸ · Common Vulnerability Scoring System
+
+<De slide="28">Am Ende wird eine Zahl ermittelt (höher = kritischer).</De>
+
+مربع خاکستری تیره «CVSS». <T id="cvss" short />:
+
+- CVSS = Common Vulnerability Scoring System.
+- برای «ارزیابی میزان بحرانی‌بودن (Bewertung der Kritikalität)» آسیب‌پذیری‌هاست.
+- نسخه‌ی فعلی: CVSS v4.0.
+- تلاش می‌کند جنبه‌های مختلف آسیب‌پذیری را «کمّی کند (quantifizieren)»، مثلاً:
+  - «پیامدها (Auswirkungen)» با سطح None، Low یا High، جداگانه برای Confidentiality، Integrity و Availability، یعنی همان سه هدف CIA اسلاید ۲؛
+  - «پیچیدگی (die Komplexität)» با Low یا High.
+- در پایان یک عدد به دست می‌آید: **بالاتر یعنی بحرانی‌تر**.
+
+فراتر از اسلاید: عدد بین ۰ و ۱۰ است؛ معمولاً ۰٫۱ تا ۳٫۹ Low، ۴ تا ۶٫۹ Medium، ۷ تا ۸٫۹ High و ۹ تا ۱۰ Critical.
+
+### اسلاید ۲۹ · Weakness, Vulnerability und Exploit
+
+<De slide="29">Oft gibt es unterschiedliche Exploits für dieselbe Schwachstelle</De>
+
+**Exploit:**
+
+- راهی **ممکن** برای سوءاستفاده‌ی صریح از یک آسیب‌پذیری را توصیف می‌کند.
+- اغلب برای یک آسیب‌پذیری چند اکسپلویت مختلف وجود دارد، مثلاً به زبان‌های برنامه‌نویسی متفاوت.
+- مثال: اکسپلویت «CVE-2023-30777، آسیب‌پذیری Cross-Site-Scripting در یک افزونه‌ی WordPress»:
+  - ضعف: Improper input validation؛
+  - به مهاجم دسترسی سطح بالا (high-privileged access) به سایت می‌دهد؛
+  - منبع: خبری در bleepingcomputer.com درباره‌ی اینکه هکرها پس از انتشار اکسپلویت آزمایشی (PoC) به این افزونه حمله کردند.
+
+**تصویر راست:** یک اسکریپت پایتون از GitHub. توضیح بالای آن می‌گوید: «Proof of Concept (PoC) URL generator» برای یک XSS بازتابی (reflected XSS) در افزونه‌ی Advanced Custom Fields، فقط برای استفاده روی سیستم‌هایی که اجازه‌ی صریح داری. تابع `create_poc_url` یک payload می‌سازد که یک ویژگی HTML به نام `onload` با `alert(document.domain)` تزریق می‌کند، آن را در پارامتر `post_status` می‌گذارد و یک لینک به صفحه‌ی `wp-admin/edit.php` سایت برمی‌گرداند. اگر یک مدیر وردپرس روی این لینک کلیک کند، کد JavaScript مهاجم در مرورگر او و با دسترسی او اجرا می‌شود؛ `alert` فقط نشان می‌دهد که اجرا ممکن است. فراتر از اسلاید: «بازتابی» یعنی ورودی در همان پاسخ برمی‌گردد و ذخیره نمی‌شود، برخلاف مثال نظرات در اسلاید ۲۵ که ذخیره می‌شود.
+
+**برای امتحان:** CWE (Improper input validation)، CVE (CVE-2023-30777) و Exploit (اسکریپت PoC) را در همین مثال از هم جدا کن.
+
+### اسلاید ۳۰ · Interaktive Übung
+
+<De slide="30">Ist die Bewertung prinzipiell objektiv oder subjektiv?</De>
+
+یک تمرین کلاسی. **«صورت تمرین (Aufgabenstellung)»:** یک آسیب‌پذیری از سال ۲۰۲۶ پیدا کن؛ یک آسیب‌پذیری دلخواه را با اطلاعات عمومی تحلیل کن؛ CWE آن را تعیین کن؛ امتیاز CVSS v4.0 را با ماشین‌حساب سایت NVD (`nvd.nist.gov/vuln-metrics/cvss/v4-calculator`) حساب کن.
+
+**«بحث درباره‌ی نتیجه (Diskussion des Ergebnisses)»:** نتیجه چیست؟ آیا ارزیابی اساساً «عینی (objektiv)» است یا «ذهنی (subjektiv)»؟ امتیازهای Temporal و Environmental را بررسی و امتحان کن؛ چه اثری دارند؟
+
+**تصویر راست** (از وبلاگ Johner-Institut) یک بردار CVSS را رنگی معنی می‌کند: `AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H`.
+
+| بخش | معنی روی تصویر |
+| --- | --- |
+| AV:N | Attack Vector: Network، حمله از راه شبکه |
+| AC:L | Attack Complexity: Low، حمله ساده است |
+| PR:L | Privileges Required: Low، یک حساب ساده کافی است |
+| UI:N | User Interaction: None، قربانی لازم نیست کاری کند |
+| S:U | Scope: Unchanged، اثر در همان جزء می‌ماند |
+| C:H / I:H / A:H | Confidentiality / Integrity / Availability: High |
+
+فراتر از اسلاید: این بردار به قالب CVSS v3.x است؛ بخش Scope در v4.0 وجود ندارد. Temporal (در v4.0 با نام Threat) امتیاز را با وضعیت فعلی، مثلاً وجود اکسپلویت عمومی، تعدیل می‌کند و Environmental با اهمیت سیستم در محیط خود تو. همین نشان می‌دهد ارزیابی کاملاً عینی نیست: انتخاب مقدارها به قضاوت ارزیاب بستگی دارد.
+
+### اسلاید ۳۱ · Diskussion
+
+<De slide="31">Welche Risiken sehen Sie derzeit?</De>
+
+اسلاید بحث با یک علامت سؤال بزرگ. سه پرسش: امنیت در توسعه‌ی نرم‌افزار، طبق تجربه‌ی خودتان، چه «جایگاهی (der Stellenwert)» دارد؟ امروز چه ریسک‌هایی می‌بینید؟ بزرگ‌ترین «چالش‌ها (Herausforderungen)» کجاست؟ جواب درستی ندارد؛ برای آماده‌شدن، همین پرسش‌ها را با نکته‌های اسلاید ۱۸ جواب بده.
+
+## امنیت در فرایند توسعه (اسلاید ۳۲ تا ۳۵)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3a](../ilv-03a/)
+
+### اسلاید ۳۲ · Security in der Entwicklung durchlebt verschiedene Schritte
+
+<De slide="32">Verantwortung für Security trägt das gesamte Team</De>
+
+«امنیت در توسعه مراحل مختلفی را گذرانده است»؛ زیرعنوان: جداکردن کامل این دسته‌ها همیشه ممکن نیست. چهار ستون، هر کدام با یک تصویر:
+
+**Wasserfall (آبشاری).** تصویر: پله‌های Anforderungen (نیازمندی‌ها) → Entwurf (طراحی) → Implementation → Überprüfung (بررسی) → Wartung (نگه‌داری)، با خروجی هر مرحله کنارش (مثلاً Lastenheft یعنی سند نیازمندی‌ها، معماری نرم‌افزار، خود نرم‌افزار).
+- قابلیت‌ها فقط در پایان چرخه‌ی توسعه آماده می‌شوند.
+- نیازمندی‌ها باید زود معلوم باشند و فقط کم یا اصلاً تغییر نکنند.
+- بررسی زودهنگام امنیت هزینه را کم می‌کند (همان اسلاید ۱۶).
+
+**Agil (چابک).** تصویر: چرخه‌ی Scrum با چهار ربع Sprint Planning، Daily Scrum، Sprint Review و Sprint Retrospective، به‌علاوه‌ی Backlog refinement.
+- انتشار قابلیت‌ها زود، مکرر و مداوم.
+- مناسب پروژه‌های پیچیده و منعطف.
+- تغییرات به‌سادگی ممکن است.
+- امنیت در هر مرحله باید در نظر گرفته شود، مثلاً با «Security Stories». فراتر از اسلاید: یعنی یک نیازمندی امنیتی که مثل یک User Story در بک‌لاگ می‌آید.
+
+**DevOps.** تصویر: حلقه‌ی بی‌نهایت DEV و OPS با مراحل plan، code، build، test، release، … (در اسلاید، نیمه‌ی OPS تصویر ناقص چاپ شده است). <T id="devops" short />:
+- روی تحویل سرتاسری نرم‌افزار، همراه با عملیات فناوری اطلاعات (IT-Operations)، تمرکز دارد.
+- هدف: تحویل روزانه‌ی نرم‌افزار.
+- زمان کمتری برای پیاده‌سازی امنیت می‌ماند.
+
+**DevSecOps.** تصویر: همان حلقه‌ی بی‌نهایت (build، code، deploy، operate، monitor، plan، release، test) که یک حلقه‌ی زرد با برچسب SEC دور کل آن کشیده شده؛ یعنی امنیت در همه‌ی مراحل است. <T id="devsecops" short />:
+- تیم DevOps با تیم امنیت گسترش می‌یابد.
+- تغییر در «فرهنگ توسعه (die Entwicklungskultur)»، فرایندها و ابزارها لازم است.
+- **مسئولیت امنیت با کل تیم است.**
+
+کادر خط‌چین دور دو ستون آخر با عنوان «Deep Dive: Shift zu DevSecOps» یعنی تمرکز درس روی گذار از DevOps به DevSecOps است.
+
+**برای امتحان:** برای هر مدل، جایگاه امنیت را در یک جمله بنویس.
+
+### اسلاید ۳۳ · Verbreitete Maßnahmen im Bereich SDL
+
+<De slide="33">Verbreitete Maßnahmen im Bereich SDL</De>
+
+«اقدام‌های رایج در حوزه‌ی <T id="sdl" />». دایره‌ای رنگی با «SDL» در وسط و دوازده بخش، در جهت عقربه‌های ساعت از بالا:
+
+1. Mitarbeiter trainieren: آموزش کارکنان.
+2. Security Requirements definieren: تعریف نیازمندی‌های امنیتی.
+3. Metriken und Compliance definieren: تعریف معیارها و «انطباق (die Compliance)».
+4. Threat Modeling durchführen: انجام <T id="threat-modeling" short />.
+5. Design Requirements festlegen: تعیین نیازمندی‌های طراحی.
+6. Kryptographische Anforderung definieren und umsetzen: تعریف و پیاده‌سازی نیازمندی‌های رمزنگاری.
+7. Risiko von Komponenten Dritter managen: مدیریت ریسک اجزای شخص ثالث.
+8. Geeignete/Freigegebene Tools nutzen: استفاده از ابزارهای مناسب و تأییدشده.
+9. Statische Code-Analyse durchführen: تحلیل ایستای کد.
+10. Dynamische Tests und Analysen durchführen: آزمون‌ها و تحلیل‌های پویا.
+11. Pentests durchführen: انجام آزمون نفوذ.
+12. Incident Response Prozesse implementieren: پیاده‌سازی فرایندهای «پاسخ به رخداد (Incident Response)».
+
+شکل دایره یعنی این یک چرخه‌ی پیوسته است، نه فهرستی که یک بار تمام شود. فراتر از اسلاید: SDL در اصل نام روش مایکروسافت (Security Development Lifecycle) است.
+
+**برای امتحان:** دست‌کم شش اقدام را به آلمانی نام ببر.
+
+### اسلاید ۳۴ · Das Befolgen von Secure Design Prinzipien erhöht die Sicherheit von Software
+
+<De slide="34">Das Befolgen von Secure Design Prinzipien erhöht die Sicherheit von Software</De>
+
+«رعایت اصول طراحی امن (<T id="secure-by-design" short />) امنیت نرم‌افزار را بالا می‌برد». دایره‌ای با یازده بخش، هر بخش با یک نماد:
+
+1. **Defense in Depth** (نماد هدف با چند حلقه): <T id="defense-in-depth" short />، چند لایه‌ی دفاعی پشت هم.
+2. **Use of Secure Defaults** (سپر با تیک): <T id="secure-defaults" short />.
+3. **Keep it Simple, Stupid** (دو مربع با یک فلش؛ اسلاید «is» نوشته): طراحی ساده؛ پیچیدگی حفره می‌سازد.
+4. **Fail Securely** (قفل): <T id="fail-securely" short />، در خطا دسترسی رد شود.
+5. **Balance Security and Usability** (ترازو): تعادل امنیت و کاربردپذیری؛ امنیتی که کار را ناممکن کند، دور زده می‌شود.
+6. **Least Privilege** (علامت ورود ممنوع): <T id="least-privilege" short />.
+7. **No Security by Obscurity** (کلاه شعبده‌بازی): امنیت نباید فقط بر پنهان‌ماندن طرز کار تکیه کند (<T id="security-by-obscurity" short />).
+8. **Fix Issues Correctly** (چسب زخم): مشکل را درست و از ریشه رفع کن، نه فقط با پانسمان.
+9. **Minimize Attack Surfaces** (هدف با تیر): <T id="angriffsflaeche" short /> را کوچک کن؛ هر رابط و پورت اضافه یک در ورودی است.
+10. **No Trust** (علامت سؤال): به هیچ ورودی یا سرویسی بدون بررسی اعتماد نکن.
+11. **Segregation of Duties** (دو لوزی جدا با خط): <T id="separation-of-duties" short />، کار حساس بین چند نفر تقسیم شود.
+
+معنی‌های کوتاه بالا تفسیر نام هر اصل است؛ خود اسلاید فقط نام‌ها را دارد.
+
+**برای امتحان:** دست‌کم پنج اصل را نام ببر؛ در اصل ۷ کلمه‌ی «No» را فراموش نکن.
+
+### اسلاید ۳۵ · Security Aspekte bei der Entwicklung (von Microservices)
+
+<De slide="35">Durch Automatisierung ein hohes Sicherheitsniveau erreichen</De>
+
+سه پیام بالای اسلاید: امنیت باید «بخش جدانشدنی (integraler Bestandteil)» توسعه‌ی نرم‌افزار باشد؛ با «خودکارسازی (die Automatisierung)» به سطح امنیتی بالا برس؛ و یک نمونه <T id="secure-coding-pipeline" /> طبق راهنمای DevSecOps سازمان <T id="owasp" short />.
+
+**نمودار خط لوله** از چپ به راست: لوگوی git ← Secret Scanning ← SCA ← SAST ← IaC Scanning ← Container Scanning ← DAST ← Infra Scanning ← Compliance Check / PaC ← تیک سبز (یعنی همه‌ی بررسی‌ها گذشت). PaC یعنی Policy as Code.
+
+**توضیح هر مرحله (فهرست زیر نمودار):**
+
+- **<T id="secret-scanning" short />:** بررسی کد برای رمز عبور، کلید خصوصی و غیره.
+- **<T id="sca" short /> (Software Composition Analysis):** بررسی اجزای مورد استفاده، مثلاً کتابخانه‌ها، برای آسیب‌پذیری و مشکل.
+- **<T id="sast" short /> (Static Application Security Test):** تحلیل ایستای کد، بدون اجرا.
+- **IaC Scanning:** بررسی پیکربندی <T id="infrastructure-as-code" short />.
+- **Container Scanning:** بررسی کانتینرها برای آسیب‌پذیری.
+- **<T id="dast" short /> (Dynamic Application Security Test):** اسلاید می‌گوید «تحلیل پویای کد»؛ دقیق‌تر (فراتر از اسلاید): DAST کد را نمی‌بیند، بلکه برنامه‌ی در حال اجرا را از بیرون با درخواست‌ها می‌آزماید.
+- **Infrastructure Scanning:** بررسی زیرساختی که کد روی آن اجرا می‌شود.
+- **Compliance Check:** بررسی انطباق کد، زیرساخت و غیره با قواعد.
+
+ترتیب منطقی است: اول بررسی‌های ارزان روی متن کد، بعد بسته‌بندی، بعد برنامه‌ی در حال اجرا و در پایان محیط. هر مرحله‌ای که شکست بخورد، خط لوله را متوقف می‌کند.
+
+**برای امتحان:** دست‌کم پنج مرحله را با کار هر کدام بنویس؛ SAST و DAST را جابه‌جا نکن.
+
+## OWASP Top 10: فهرست ۲۰۲۵ و تاریخچه (اسلاید ۳۶ تا ۳۹)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b](../ilv-03b/)
+
+### اسلاید ۳۶ · OWASP TOP 10
+
+<De slide="36">OWASP TOP 10</De>
+
+صفحه‌ی جداکننده‌ی بخش <T id="owasp-top-10" />. فراتر از اسلاید: OWASP یعنی Open Worldwide Application Security Project، یک بنیاد غیرانتفاعی؛ Top 10 فهرست ده **دسته** از مهم‌ترین ریسک‌های امنیتی برنامه‌های وب است، نه ده باگ مشخص. این بخش تا اسلاید ۶۳ ادامه دارد.
+
+### اسلاید ۳۷ · Recherche
+
+<De slide="37">Je Gruppe kurze Recherche zu OWASP Top 10</De>
+
+یک تمرین گروهی با علامت سؤال بزرگ: هر گروه درباره‌ی دسته‌ای از OWASP Top 10 تحقیق کوتاه می‌کند که شماره‌اش با شماره‌ی گروه یکی است. «محتوای تحقیق (Rechercheinhalt)»: مشکل چیست؟ یک نمونه آسیب‌پذیری؛ «اقدام‌های کاهشی ممکن (mögliche Mitigationsmaßnahmen)». اسلایدهای بعدی برای هر دسته دقیقاً همین سه پرسش را جواب می‌دهند.
+
+### اسلاید ۳۸ · Changes from 2021 to 2025
+
+<De slide="38">Changes from 2021 to 2025</De>
+
+دو ستون: چپ فهرست ۲۰۲۱، راست فهرست ۲۰۲۵، با فلش‌های رنگی بین آن‌ها.
+
+**ستون راست، فهرست رسمی ۲۰۲۵ (این را حفظ کن):**
+
+1. A01:2025 Broken Access Control
+2. A02:2025 Security Misconfiguration
+3. A03:2025 Software Supply Chain Failures، با برچسب سبز «(New)» و ستاره
+4. A04:2025 Cryptographic Failures
+5. A05:2025 Injection
+6. A06:2025 Insecure Design
+7. A07:2025 Authentication Failures
+8. A08:2025 Software or Data Integrity Failures
+9. A09:2025 Security Logging & Alerting Failures، با ستاره
+10. A10:2025 Mishandling of Exceptional Conditions، با برچسب «(New)»
+
+**رنگ‌ها و فلش‌ها:**
+
+- **سبز:** دسته ماند یا بالا رفت. A01 → A01؛ A05:2021 Security Misconfiguration → A02 (بیشترین صعود)؛ A06:2021 Vulnerable and Outdated Components → A03 Software Supply Chain Failures؛ A07 Identification and Authentication Failures → A07 Authentication Failures؛ A08 Software **and** Data Integrity Failures → A08 Software **or** Data Integrity Failures؛ A09 Security Logging and **Monitoring** Failures → A09 Security Logging & **Alerting** Failures.
+- **نارنجی:** دسته پایین رفت؛ در ستون ۲۰۲۱ متن این سه نارنجی است: A02 Cryptographic Failures → A04، A03 Injection → A05، A04 Insecure Design → A06.
+- **زرد خط‌چین:** A10:2021 Server-Side Request Forgery (SSRF)، که ردیفش زرد است، دیگر دسته‌ی جدا نیست و در A01:2025 ادغام شده است.
+
+ستاره (`*`) با توضیح «From the Survey» یعنی آن دسته از نظرسنجی متخصصان آمده، نه فقط از داده‌ی آسیب‌پذیری‌ها: در ۲۰۲۱ دسته‌های A09 و A10 و در ۲۰۲۵ دسته‌های A03 و A09.
+
+**برای امتحان:** کدام دسته تازه است (A10 کاملاً تازه، A03 گسترش‌یافته با برچسب New)، SSRF کجا رفت (در A01) و کدام بیشترین صعود را داشت (Security Misconfiguration از ۵ به ۲).
+
+### اسلاید ۳۹ · OWASP Top Ten – Historie (Tabelle 2003–2025)
+
+<De slide="39">OWASP Top Ten 2003 – 2004 – 2007 – 2010 – 2013 – 2017 – 2021 – 2025</De>
+
+این اسلاید عنوان ندارد؛ فقط یک جدول بزرگ است که جایگاه هر دسته را در همه‌ی نسخه‌های OWASP Top Ten از ۲۰۰۳ تا ۲۰۲۵ نشان می‌دهد (عنوان بالا را برای این صفحه خودمان گذاشته‌ایم). هر سطر یک دسته و هر ستون یک سال است. رنگ خانه‌ها: **سبز** یعنی دسته در آن نسخه با همین شکل حضور دارد و عدد رتبه‌اش است؛ **زرد** یعنی حضور با نام یا دامنه‌ی تغییریافته (عددهای کوچک بالای خانه‌ها پانویس‌های جدول منبع‌اند)؛ **قرمز با ×** یعنی در آن نسخه نیست.
+
+مهم‌ترین سطرها، از ۲۰۰۳ تا ۲۰۲۵:
+
+- **Broken Access Control:** A2، A2، A10، A8، A7، A5، A1، A01؛ از ۲۰۲۱ رتبه‌ی ۱.
+- **SSRF:** فقط در ۲۰۲۱ (A10) و در ۲۰۲۵ زرد با A01، یعنی ادغام‌شده.
+- **Security Misconfiguration:** A10، A10، ×، A6، A5، A6، A5، A02.
+- **Vulnerable and Outdated Components:** از ۲۰۱۳ (A9 زرد)، A9، A6 و در ۲۰۲۵ A03.
+- **Cryptographic Failures:** A8، A8، A8، A7، A6 (زرد)، A3، A2، A04.
+- **Injection:** A6، A6، A2، A1، A1، A1، A3، A05؛ سه نسخه پشت سر هم رتبه‌ی ۱.
+- **Insecure Design:** فقط از ۲۰۲۱ (A4) و ۲۰۲۵ (A06).
+- **Identification and Authentication Failures:** A3، A3، A7، A3، A2، A2، A7، A07.
+- **Software and Data Integrity Failures:** از ۲۰۱۷ (A8)، A8، A08.
+- **Security Logging and Monitoring Failures:** از ۲۰۱۷ (A10)، A9، A09.
+- **Mishandling of Exceptional Conditions:** فقط در ستون ۲۰۲۵ (A10).
+
+سطرهای پایین‌تر دسته‌های قدیمی‌اند که امروز دیگر جدا نیستند: XML External Entity (XXE) در ۲۰۱۷ (A4) و ۲۰۲۱ (زرد، ادغام‌شده)؛ Code Quality Issues، Denial of Service و Memory Management Errors با برچسب A11 در ۲۰۲۱ (فراتر از اسلاید: A11 بخش «قدم‌های بعدی» آن نسخه بود، نه یک رتبه‌ی واقعی)؛ Unvalidated Input (A1 در ۲۰۰۳ و ۲۰۰۴)؛ Buffer Overflows (A5 در ۲۰۰۳ و ۲۰۰۴)؛ Cross Site Scripting (XSS) از ۲۰۰۳ تا ۲۰۱۷ (A4، A4، A1، A2، A3، A7)؛ Insecure Direct Object Reference از ۲۰۰۴ تا ۲۰۱۷ (آخرین بار زرد با A5)؛ Cross-Site Request Forgery (CSRF) در ۲۰۰۷ تا ۲۰۱۳؛ Unvalidated Redirects and Forwards در ۲۰۱۰ و ۲۰۱۳؛ Information Leakage and Improper Error Handling تا ۲۰۱۰؛ Malicious File Execution، Insecure Communications و Remote Administration Flaws در نسخه‌های اولیه؛ و Insufficient Attack Protection و Unprotected APIs که در هیچ ستون پر نشده‌اند.
+
+سه برداشت آموزنده: Injection سال‌ها اول بود و افتش یعنی فریم‌ورک‌ها بهتر محافظت می‌کنند، نه اینکه از بین رفته باشد؛ <T id="xss" short /> از ۲۰۲۱ زیر Injection است و <T id="idor" short /> از ۲۰۱۷ زیر Broken Access Control (هر دو طبق توضیح رسمی OWASP، فراتر از اسلاید)؛ و فقط Mishandling of Exceptional Conditions واقعاً تازه است.
+
+## A01 Broken Access Control (اسلاید ۴۰ تا ۴۱)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b](../ilv-03b/)
+
+### اسلاید ۴۰ · A01:2025-Broken Access Control
+
+<De slide="40">Einschränkung des Zugriffs basierend auf den zugewiesenen Berechtigungen</De>
+
+**«Access Control یعنی چه؟ (Was bedeutet Access Control?)»**
+
+- کنترل دسترسی باید تضمین کند که «سیاست‌های (Richtlinien)» سازمان درباره‌ی دسترسی به سیستم‌ها، اطلاعات و داده رعایت شوند.
+- دسترسی بر اساس «مجوزهای تخصیص‌یافته (zugewiesene Berechtigungen)» محدود می‌شود.
+- اصل «نیاز به دانستن (das Need-to-Know-Prinzip)» رعایت می‌شود: هر کس فقط چیزی را ببیند که برای کارش لازم دارد.
+
+<T id="broken-access-control" /> یعنی این بررسی وجود ندارد یا خراب است.
+
+**«مشکلات رایج در عمل (Häufige Probleme aus der Praxis)»:** استفاده از سرویس‌ها و توابعی که محدود نشده‌اند؛ خطا در «مفهوم مجوزها (das Berechtigungskonzept)»؛ کار نکردن درست تابع بررسی مجوز؛ و «نبود بررسی سمت سرور (keine serverseitige Prüfung)» که اسلاید آن را «بررسی یکپارچگی» نامیده است.
+
+**کد سمت راست، دو کادر PHP:**
+
+- **کادر قرمز «anfälliger Code (SQL)» (کد آسیب‌پذیر):** موجودی حساب با `SELECT balance FROM account WHERE acc_id = …` و شناسه‌ی `$myid` خوانده می‌شود، بدون هیچ بررسی‌ای که این حساب مال کاربر فعلی است یا نه. هر کس شناسه‌ی حساب دیگری را بفرستد، موجودی آن را می‌بیند: <T id="idor" short />.
+- **کادر سبز «fix»:** همان پرس‌وجو داخل یک شرط قرار گرفته: `if (isAccessGranted($myid, $currentUser))`؛ یعنی اول روی **همان شیء** در سرور بررسی می‌شود که کاربر فعلی به این حساب دسترسی دارد.
+
+فراتر از اسلاید: هر دو نسخه شناسه را مستقیم داخل متن SQL می‌گذارند، پس حتی نسخه‌ی fix هنوز در برابر SQL Injection (اسلاید ۴۸) آسیب‌پذیر است؛ راه درست پرس‌وجوی پارامتری است. تابع `mysql_query` هم از PHP 7 حذف شده است. در کادر fix یک `]` اضافه هم دیده می‌شود که اشتباه تایپی است.
+
+**برای امتحان:** سه نکته‌ی تعریف و دست‌کم سه مشکل را بنویس؛ مثال IDOR را بیاور.
+
+### اسلاید ۴۱ · A01:2025-Broken Access Control
+
+<De slide="41">So restriktiv wie möglich – Deny by default</De>
+
+اقدام‌های پیشگیری (اسلاید عنوان «Empfehlung zur Prävention» را ندارد، اما محتوا همین است):
+
+- پیاده‌سازی «آزمون واحد (Unit Tests)» که محدودیت دسترسی را می‌آزماید، مثلاً «کاربر A نباید حساب B را ببیند».
+- انجام «آزمون نفوذ (Penetration Tests)».
+- تا حد ممکن محدود: <T id="deny-by-default" short />؛ هر چیزی که صریحاً اجازه داده نشده، رد می‌شود.
+- استفاده از یک تابع **مرکزی** کنترل دسترسی، به جای اینکه هر endpoint منطق خودش را داشته باشد.
+- پیاده‌سازی بهترین روش‌ها در «مدیریت نشست (das Session Management)».
+- «ثبت و هشدار (Logging & Alerting)» رویدادهای مهم، مثلاً ورودهای ناموفق (Failed Logins).
+- کنترل‌هایی در برابر حمله‌های Brute-Force (امتحان انبوه رمزها یا شناسه‌ها).
+
+تصویر راست، در سیاه‌وسفید، در گاوصندوق یک بانک است: نماد کنترل دسترسی سخت‌گیرانه.
+
+**برای امتحان:** دست‌کم چهار اقدام، به‌ویژه Deny by default و تابع مرکزی.
+
+## A02 Security Misconfiguration (اسلاید ۴۲ تا ۴۳)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b](../ilv-03b/)
+
+### اسلاید ۴۲ · A02:2025-Security Misconfiguration
+
+<De slide="42">Services / IT-Systeme / Software werden nicht restriktiv und sicher konfiguriert</De>
+
+زیر عنوان، لینک صفحه‌ی رسمی OWASP برای این دسته آمده است.
+
+**«Security Misconfiguration یعنی چه؟»** <T id="security-misconfiguration" />:
+
+- سرویس‌ها، سیستم‌های IT و نرم‌افزارها محدود و امن پیکربندی نشده‌اند.
+- «رهاکردن در بهره‌برداری (Vernachlässigung im Betrieb)»، مثلاً وصله‌ها نصب نمی‌شوند.
+
+**«مشکلات در عمل»:** نبود استاندارد یا راهنمای «سخت‌سازی (das Hardening)» در سازمان؛ نصب «سریع و کثیف (Quick & Dirty)»؛ استفاده از حساب‌ها و رمزهای پیش‌فرض؛ استفاده از نرم‌افزار قدیمی (اسلاید به A06:2021 Vulnerable and Outdated Components ارجاع می‌دهد که معادل ۲۰۲۵ آن A03 است)؛ حذف‌نکردن سرویس‌های غیرلازم (پورت‌ها، منابع و غیره)؛ و «uvm.» یعنی «و بسیاری دیگر».
+
+**«مثال‌ها (Beispiele)»، ستون راست:**
+
+1. روی سرور برنامه‌ی محیط عملیاتی (PROD) هنوز «برنامه‌های نمونه (Beispielanwendungen)» با آسیب‌پذیری‌های شناخته‌شده نصب‌اند.
+2. «فهرست‌شدن پوشه‌ها (Directory Listing)» به‌طور پیش‌فرض روشن است و هنگام نصب خاموش نشده؛ مهاجم ممکن است به فایل‌های محرمانه، مثلاً کد منبع یا برنامه‌ی کامپایل‌شده، دسترسی پیدا کند.
+3. برنامه یا سرور برنامه «پیام خطای پیش‌فرض (Standard Error-Meldung)» را برمی‌گرداند؛ مهاجم از آن اطلاعات فنی به دست می‌آورد که کمکش می‌کند یک <T id="exploit" short /> مناسب پیدا کند (مثلاً نسخه‌ی دقیق نرم‌افزار).
+
+**برای امتحان:** از روی یک سناریو تشخیص بده که مشکل در کد نیست، در تنظیمات است.
+
+### اسلاید ۴۳ · A02:2025-Security Misconfiguration – Empfehlung zur Prävention
+
+<De slide="43">Minimalprinzip: Alles was nicht benötigt wird, muss entfernt werden.</De>
+
+**«توصیه برای پیشگیری»:**
+
+- ایجاد فرایندهایی برای «استانداردکردن (die Standardisierung)» نصب و به‌روزرسانی مؤلفه‌ها و سیستم‌ها.
+- «اصل حداقل (das Minimalprinzip)»: هر چیزی که لازم نیست، باید حذف شود.
+- «بازبینی منظم (regelmäßige Überprüfung)» پیکربندی «دارایی‌ها (Assets)».
+- بازبینی منظم مجوزها.
+
+تصویر راست یک ویرایشگر کد است با فایل `.circleci/config.yml` (پیکربندی خط لوله‌ی CircleCI): `version: 2.1`، یک job به نام `deploy` با یک ایمیج docker و مراحل `checkout` و `run`. پیام تصویر (تفسیر ما): پیکربندی و نصب به‌صورت کد نوشته و خودکار اجرا شود تا هر بار یکسان و قابل بازبینی باشد؛ همان «استانداردکردن نصب». در میکروسرویس‌ها این یعنی <T id="infrastructure-as-code" short />.
+
+## A03 Software Supply Chain Failures (اسلاید ۴۴ تا ۴۵)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b](../ilv-03b/)
+
+### اسلاید ۴۴ · A03:2025-Software Supply Chain Failures
+
+<De slide="44">Fehlende Visibility: Welche Software wird in welcher Version eingesetzt?</De>
+
+عنوان، دسته‌ی ۲۰۲۵ یعنی <T id="software-supply-chain-failures" /> است، اما متن هنوز با پرسش دسته‌ی قدیمی ۲۰۲۱ شروع می‌کند: **«Vulnerable and Outdated Components یعنی چه؟»**
+
+- مؤلفه‌هایی که به خاطر خطا قابل سوءاستفاده‌اند.
+- مؤلفه‌ها یا روش‌هایی که دیگر «وضعیت فنی روز (Stand der Technik)» به شمار نمی‌روند.
+
+**«مشکلات در عمل»:** «نبود دید (fehlende Visibility)»: کدام نرم‌افزار با کدام نسخه کجا استفاده می‌شود؟؛ استفاده از نرم‌افزار قدیمی؛ نبود «مدیریت آسیب‌پذیری (Vulnerability-Management)» یا محدود بودن دامنه‌ی آن؛ پیکربندی نادرست (با ارجاع به نام ۲۰۲۱ یعنی A05:2021 Security Misconfiguration، امروز A02)؛ و استفاده از «کتابخانه‌های شخص ثالث (Third-Party Bibliotheken)» آسیب‌پذیر.
+
+**دو تصویر راست، صفحه‌ی NVD دو CVE:**
+
+- **CVE-2017-5638:** «Analysis Description» می‌گوید تجزیه‌گر Jakarta Multipart در Apache Struts 2 (نسخه‌های 2.3.x پیش از 2.3.32 و 2.5.x پیش از 2.5.10.1) آپلود فایل را نادرست پردازش می‌کند و مهاجم از راه دور با یک رشته‌ی `#cmd=` در هدر Content-Type دست‌ساز فرمان دلخواه اجرا می‌کند؛ در مارس ۲۰۱۷ واقعاً از آن سوءاستفاده شد. Severity با CVSS Version 2.0: Base Score **10.0 HIGH**، بردار `AV:N/AC:L/Au:N/C:C/I:C/A:C`.
+- **CVE-2021-44228 (log4shell):** ویژگی‌های JNDI در Apache Log4j2 (از 2.0-beta9 تا 2.15.0، به‌جز چند نسخه‌ی امنیتی) در برابر نقاط پایانی LDAP تحت کنترل مهاجم محافظت ندارند؛ مهاجمی که بتواند پیام لاگ را تعیین کند، کدی را که از سرور LDAP بار می‌شود اجرا می‌کند. از 2.15.0 این رفتار پیش‌فرض خاموش و از 2.16.0 کاملاً حذف شد؛ فقط log4j-core درگیر است. Severity با CVSS 3.x: Base Score **10.0 CRITICAL**، بردار `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H`.
+
+فراتر از اسلاید، خواندن بردارها: در CVSS 2.0، `Au:N` یعنی احراز هویت لازم نیست و `C:C` یعنی اثر کامل (Complete) بر محرمانگی. در بردار log4shell، `PR:N` یعنی هیچ دسترسی‌ای لازم نیست و `S:C` یعنی Scope: Changed، اثر از جزء آسیب‌پذیر فراتر می‌رود. این را با بردار اسلاید ۳۰ مقایسه کن: آنجا PR:L و S:U بود. هر دو مثال امتیاز بیشینه‌ی ۱۰ دارند، چون از راه شبکه، ساده، بدون ورود و بدون کمک قربانی به اجرای کد می‌رسند.
+
+**برای امتحان:** این دو CVE مثال‌های اسلاید برای A03 هستند، نه برای Injection یا Insecure Design.
+
+### اسلاید ۴۵ · A03:2025-Software Supply Chain Failures – Empfehlung zur Prävention
+
+<De slide="45">Bezug von Software nur über offizielle Quellen inkl. Verifikation der Integrität</De>
+
+**«توصیه برای پیشگیری»:**
+
+- ایجاد یک فرایند «مدیریت آسیب‌پذیری و وصله (Vulnerability- und Patchmanagement)».
+- اصل حداقل: هر چیزی که لازم نیست، حذف شود؛ هر وابستگی کمتر، یک ریسک کمتر.
+- نگه‌داری یک «فهرست به‌روز نرم‌افزار (Software-Inventar)» شامل همه‌ی کتابخانه‌ها و «وابستگی‌های (Abhängigkeiten)» شخص ثالث.
+- ایجاد دید و مدیریت آسیب‌پذیری کتابخانه‌ها و وابستگی‌های شخص ثالث با <T id="sca" short />.
+- دریافت نرم‌افزار فقط از «منابع رسمی (offizielle Quellen)» همراه با بررسی <T id="integritaet" short /> آن.
+
+تصویر راست، عکسی از صفحه‌ی یک رایانه‌ی قدیمی ویندوز است: پنجره‌ی «Remove Programs From Your Computer» که InstallShield با آن برنامه‌ی Macromedia Dreamweaver 3 را حذف می‌کند و پیام «Uninstall successfully completed» دارد. تفسیر ما: نماد اصل حداقل و نرم‌افزار قدیمی؛ چیزی را که لازم نیست، حذف کن.
+
+فراتر از اسلاید: در عمل «فهرست نرم‌افزار» برای هر میکروسرویس معمولاً یک SBOM (Software Bill of Materials) است که در خط لوله خودکار ساخته می‌شود.
+
+**برای امتحان:** دست‌کم سه اقدام، به‌ویژه Software-Inventar و SCA.
+
+## A04 Cryptographic Failures (اسلاید ۴۶ تا ۴۷)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b](../ilv-03b/)
+
+### اسلاید ۴۶ · A04:2025-Cryptographic Failures
+
+<De slide="46">Encoding vs. Hashverfahren vs. Sichere Hashverfahren vs. Kryptography</De>
+
+زیر عنوان، لینک صفحه‌ی رسمی OWASP برای <T id="cryptographic-failures" /> آمده است.
+
+**«چرا رمزنگاری؟ (Wieso Kryptographie?)»**
+
+- تضمین <T id="vertraulichkeit" short /> داده.
+- تضمین <T id="integritaet" short /> داده.
+- استفاده از روش‌های رمزنگاری امن.
+- در هر سه حالت داده: Data-at-Rest، Data-in-Transit و Data-in-Process (همان Data in Use اسلاید ۲).
+
+**«مشکلات در عمل»:**
+
+- داده در <T id="klartext" short />، یعنی بدون رمزنگاری.
+- قاطی‌کردن چهار مفهوم: <T id="encoding" short /> (مثل Base64، فقط شکل نمایش را عوض می‌کند و هر کسی آن را برمی‌گرداند)، روش درهم‌سازی (هش یک‌طرفه، مثل MD5)، روش درهم‌سازی امن (مثل SHA-256، یا برای رمز عبور bcrypt) و رمزنگاری (برگشت‌پذیر فقط با کلید). این توضیح‌های داخل پرانتز فراتر از اسلاید است.
+- پیکربندی پیش‌فرض در برابر پیکربندی امن.
+- استفاده از پروتکل‌های ناامن (مثلاً HTTP به جای HTTPS).
+- ذخیره‌ی رمز عبور (Passwortspeicherung) به روش نادرست.
+- «اختراع دوباره‌ی چرخ (Das Rad neu erfinden)»: ساختن الگوریتم یا پروتکل رمز توسط خود برنامه‌نویس.
+
+**تصویرهای راست، پنگوئن ECB** (از ویکی‌پدیای آلمانی؛ دو لینک بالا به مقاله‌های Cipher Block Chaining Mode و Electronic Code Book Mode):
+
+- **بالا چپ:** تصویر اصلی Tux، پنگوئن لینوکس.
+- **وسط:** نمودار <T id="ecb-modus" short /> (Electronic Codebook): سه بلوک Plaintext، هر کدام **جداگانه** با همان Key وارد «block cipher encryption» می‌شود و یک بلوک Ciphertext می‌دهد. چون بلوک‌های یکسان متن، رمز یکسان می‌دهند، تصویر رمزشده با ECB (راست وسط) هنوز طرح کلی پنگوئن را نشان می‌دهد.
+- **پایین:** نمودار CBC (Cipher Block Chaining): بلوک اول متن قبل از رمز با یک <T id="initialisierungsvektor" short /> (Initialization Vector, IV) ترکیب XOR می‌شود و رمز هر بلوک با متن بلوک بعدی XOR می‌شود؛ پس هر بلوک به همه‌ی بلوک‌های قبلی وابسته است. نتیجه (پایین چپ) نویز کامل است و هیچ الگویی دیده نمی‌شود.
+
+پیام تصویر: حتی با یک <T id="block-cipher" short /> قوی مثل AES، انتخاب «حالت کار» اشتباه، یعنی ECB، خودش یک خطای رمزنگاری است.
+
+**برای امتحان:** فرق Encoding، Hash و Verschlüsselung را بدان و توضیح بده چرا پنگوئن ECB هنوز دیده می‌شود.
+
+
+### اسلاید ۴۷ · A04:2025-Cryptographic Failures – Empfehlung zur Prävention
+
+<De slide="47">Verwendung von Algorithmen, welche für die Speicherung von Passwort-Hashes ausgelegt sind (zB PBKDF2, scrypt, bcrypt)</De>
+
+این اسلاید دوم دسته‌ی <T id="cryptographic-failures" short /> است و زیرعنوانش «توصیه برای پیشگیری (die Empfehlung zur Prävention, recommendation for prevention)» است. از این‌جا به بعد تقریباً هر دسته‌ی OWASP یک اسلاید «چیست؟» و یک اسلاید «پیشگیری» دارد. نُه مورد ستون چپ:
+
+- **تدوین سیاست‌ها و راهنماها (Erstellung von Richtlinien und Guidelines):** سازمان یک بار مکتوب می‌کند کدام الگوریتم‌ها، طول کلیدها و پروتکل‌ها مجازند؛ مثلاً «فقط TLS 1.2 به بالا، AES-256-GCM، هیچ MD5». بدون این، هر تیم خودش تصمیم می‌گیرد.
+- **تعیین الزامات امنیتی بر اساس حساسیت داده (Erhebung von Sicherheitsanforderungen basierend auf der Sensitivität der zu verarbeitenden Daten):** «Erhebung» این‌جا یعنی جمع‌آوری و تعیین. داده‌ی پزشکی یا شماره‌ی کارت حفاظت قوی‌تری لازم دارد تا فهرست عمومی محصولات یک فروشگاه. پس اول داده را طبقه‌بندی کن، بعد رمزنگاری متناسب را انتخاب کن.
+- **رعایت قوانین معتبر (Beachtung der geltenden Gesetze):** اسلاید سه نمونه می‌آورد: <T id="dsgvo" short />؛ GTelG یعنی Gesundheitstelematikgesetz، قانون اتریش برای تبادل الکترونیکی داده‌ی سلامت (روی اسلاید «GtelG» نوشته شده)؛ و PCI-DSS یعنی Payment Card Industry Data Security Standard برای داده‌ی کارت پرداخت. (تکمیلی: PCI-DSS قانون نیست، استاندارد صنعت کارت است و از راه قرارداد با شرکت‌های کارت الزامی می‌شود.)
+- **روش‌های رمزنگاری امن (sichere kryptographische Verfahren):** الگوریتم **و** حالت کارِ امن؛ مثلاً AES با حالت GCM، نه <T id="ecb-modus" short /> که پنگوئنش را در اسلاید ۴۶ دیدی.
+- **پروتکل‌های امن (sichere Protokolle):** HTTPS با نسخه‌ی جدید TLS به جای HTTP، یا SFTP به جای FTP.
+- **الگوریتم‌های مخصوص ذخیره‌ی هش رمز عبور:** PBKDF2، scrypt و bcrypt عمداً کند و همراه با Salt طراحی شده‌اند؛ برخلاف SHA-256 که برای **سرعت** ساخته شده و به مهاجم اجازه می‌دهد میلیاردها حدس در ثانیه بزند. توضیح کامل در درس 3b آمده است.
+- **فرق «تصادفی» و تصادفیِ واقعی (Unterschied zwischen „Random“ und echtem „Random“):** مولدهای معمولی مثل <code>Math.random()</code> در JavaScript یا <code>java.util.Random</code> قابل پیش‌بینی‌اند و فقط برای بازی و شبیه‌سازی مناسب‌اند. برای کلید، توکن نشست یا لینک بازیابی رمز باید از «مولد عدد تصادفی امن رمزنگاری (kryptographisch sicherer Zufallszahlengenerator, CSPRNG)» استفاده کرد، مثل <code>SecureRandom</code> در جاوا یا ماژول <code>secrets</code> در پایتون. (نام ابزارها تکمیلی است و روی اسلاید نیست.)
+- **مدیریت امن کلید و برخورد امن با رمزها (sicheres Key-Management und sicherer Umgang mit Passwörtern):** کلید نباید در کد یا مخزن Git باشد؛ در یک گاوصندوق کلید (Key Vault) یا HSM نگه‌داری و دوره‌ای عوض می‌شود.
+- **uvm.:** مخفف «und vieles mehr»، یعنی «و موارد بسیار دیگر».
+
+سمت راست دو مثال برای همان مورد «تصادفی» آمده است:
+
+- **کمیک xkcd شماره‌ی ۲۲۱:** تابعی به نام <code>getRandomNumber()</code> که همیشه عدد ۴ را برمی‌گرداند؛ در کامنت نوشته عدد «با پرتاب منصفانه‌ی تاس» انتخاب شده و «تضمین‌شده تصادفی» است. شوخی این است که یک بار تصادفی انتخاب‌شدن، عدد را برای همیشه تصادفی نمی‌کند: مقدار ثابت برای مهاجم کاملاً قابل پیش‌بینی است.
+- **«Sony PS3 Security Broken»:** لینکی به وبلاگ Bruce Schneier (ژانویه‌ی ۲۰۱۱). سونی در امضای دیجیتال نرم‌افزارهای PS3 باید برای هر امضا یک عدد تصادفی تازه به کار می‌برد، اما همیشه همان عدد را استفاده کرد. با همین اشتباه، کلید خصوصی امضا از روی امضاهای موجود قابل محاسبه شد و هر کسی می‌توانست نرم‌افزار «رسماً امضاشده» بسازد. یعنی الگوریتم امضا (ECDSA) قوی بود، اما «تصادفیِ» غلط آن را بی‌اثر کرد. (نام ECDSA در اسلاید نیامده است.)
+
+**برای امتحان:** چهار توصیه را به آلمانی بنویس و توضیح بده چرا SHA-256 برای ذخیره‌ی رمز عبور مناسب نیست و چرا مثال PS3 به «Random» مربوط است.
+
+## A05:2025 Injection (اسلاید ۴۸ تا ۴۹)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b، بخش ۳.۶](../ilv-03b/)
+
+### اسلاید ۴۸ · A05:2025-Injection
+
+<De slide="48">Durch den gezielten Input von Daten wird der Kontrollfluss der Applikation beeinflusst.</De>
+
+ستون چپ دو پرسش ثابت این بخش را جواب می‌دهد.
+
+**«Was bedeutet Injection?»، تزریق یعنی چه؟**
+
+- با ورودی هدفمند، «جریان کنترل (der Kontrollfluss, control flow)» برنامه تغییر می‌کند. برنامه انتظار **داده** دارد، اما یک مفسر، مثلاً پایگاه داده یا شل، بخشی از ورودی را **دستور** می‌خواند. این تعریف <T id="injection" short /> است.
+- انواع مختلف دارد: Command یعنی تزریق فرمان سیستم‌عامل؛ SQLi یعنی <T id="sql-injection" short />؛ LDAP، یعنی پرس‌وجو روی دایرکتوری کاربران مثل Active Directory؛ ORM، یعنی لایه‌ای مثل Hibernate که شیء‌ها را به جدول نگاشت می‌کند و اگر پرس‌وجویش با چسباندن رشته ساخته شود، باز هم تزریق‌پذیر است؛ XPath، یعنی پرس‌وجو روی سند XML؛ و «…» یعنی فهرست کامل نیست.
+- «Generell gilt, Input darf nicht vertraut werden»: قاعده‌ی کلی این است که به ورودی نباید اعتماد کرد.
+
+**«Probleme aus der Praxis?»، مشکلات رایج در عمل:**
+
+- برنامه ورودی را اعتبارسنجی نمی‌کند، یا نه «به‌طور سراسری (durchgängig)»؛ مثلاً فرم وب بررسی می‌کند، اما همان API برای اپ موبایل نه.
+- داده فیلتر نمی‌شود و درست «کدگذاری (kodiert, encoded)» نمی‌شود.
+- «آزمون‌های (امنیتی) (Security-Tests)» وجود ندارند.
+
+سمت راست چهار قطعه کد PHP است، با دو رنگ: قرمز «anfälliger Code» یعنی «کد آسیب‌پذیر» و سبز «fix» یعنی «اصلاح».
+
+**بالا، تزریق فرمان سیستم‌عامل (OS Command):**
+
+```php
+$type = $_GET['type'];          // is not validated
+$cmd  = "/usr/bin/dig {$type} {$domain}";
+passthru($cmd);
+```
+
+پارامتر <code>type</code> از URL بدون بررسی در فرمان <code>dig</code> (ابزار پرس‌وجوی DNS) قرار می‌گیرد و <code>passthru</code> آن را در شل اجرا می‌کند. اگر مهاجم به جای <code>mx</code> مقدار <code>any; cat /etc/passwd</code> بفرستد، شل بعد از نقطه‌ویرگول فرمان دوم را هم اجرا می‌کند. اصلاح: تابع <code>validateType</code> با عبارت منظم <code>/^(any|mx|cname)$/</code> فقط یکی از سه مقدار مجاز را می‌پذیرد و در غیر این صورت <code>"any"</code> برمی‌گرداند. این یک **لیست سفید** است؛ <code>^</code> و <code>$</code> یعنی کل رشته باید دقیقاً یکی از این سه باشد، نه فقط با آن شروع شود.
+
+**پایین، تزریق SQL:**
+
+```php
+$myid = $_GET['id'];
+$row  = mysql_fetch_array(mysql_query(
+  "SELECT * FROM ticket WHERE ( ticket_id = '{$myid}' )"));
+```
+
+ورودی بدون تغییر بین دو کوتیشن چسبانده می‌شود؛ با ورودی <code>' OR '1'='1</code> شرط همیشه درست است و همه‌ی تیکت‌ها برمی‌گردند. اصلاح اسلاید: <code>mysql_real_escape_string($_GET['id'])</code> کاراکترهای خطرناک مثل کوتیشن را «escape» می‌کند، یعنی جلویشان علامتی می‌گذارد تا جزو متن خوانده شوند، نه جزو دستور.
+
+⚠ تکمیلی: توابع <code>mysql_*</code> از PHP 7 به بعد حذف شده‌اند و escape دستی فقط راه دوم است. راه اصلی «پرس‌وجوی پارامتری (vorbereitete Anweisung, prepared statement)» با PDO یا mysqli است که درس 3b نشان می‌دهد. اگر در امتحان «بهترین راه» را پرسیدند، Prepared Statement را بنویس و escape را به‌عنوان راه اسلاید.
+
+**برای امتحان:** تعریف Injection را به آلمانی بنویس، سه نوعش را نام ببر و برای یکی کد آسیب‌پذیر و اصلاح‌شده را توضیح بده.
+
+### اسلاید ۴۹ · A05:2025-Injection – Empfehlung zur Prävention
+
+<De slide="49">ALL input is evil! · Jeden Input validieren/escapen · Whitelisting vs. Blacklisting</De>
+
+پنج توصیه:
+
+- **«ALL input is evil!»، همه‌ی ورودی‌ها شرورند،** با چهار منبع: پارامترهای GET و POST؛ «فایل‌ها (Dateien)»، مثلاً فایل CSV آپلودشده یا حتی نام فایل؛ ایمیل‌ها، مثلاً سیستم تیکتی که متن ایمیل‌ها را در پایگاه داده می‌نویسد؛ و «ویژگی‌های مرورگر (Browser-Properties)» مثل هدرهای User-Agent و Referer یا کوکی‌ها، که مهاجم آزادانه تعیین می‌کند. یعنی هر چیزی که از بیرون می‌آید، حتی اگر شبیه داده‌ی فنی باشد. (تکمیلی: در میکروسرویس‌ها پیامی که از سرویس دیگر یا از صف پیام می‌رسد هم ورودی است.)
+- **هر ورودی را اعتبارسنجی یا escape کن (Jeden Input validieren/escapen).**
+- **لیست سفید در برابر لیست سیاه (Whitelisting vs. Blacklisting):** لیست سفید فقط موارد مجاز را می‌پذیرد و امن‌تر است؛ لیست سیاه فقط موارد بدِ شناخته‌شده را رد می‌کند و مهاجم با شکل تازه‌ای از آن رد می‌شود. امروز بیشتر «Allowlist» و «Denylist» می‌گویند.
+- **از کتابخانه‌های زبان برنامه‌نویسی و فریم‌ورک‌ها استفاده کن:** مثلاً Prepared Statement در PDO یا JDBC، یا موتور قالبی که خروجی را خودکار کدگذاری می‌کند، به جای escape دست‌ساز.
+- **از «عبارت‌های منظم (reguläre Ausdrücke, regular expressions)» استفاده کن:** برای بررسی قالب ورودی، مثل <code>^[0-9]+$</code> برای یک شناسه‌ی فقط عددی، یا همان <code>^(any|mx|cname)$</code> اسلاید ۴۸.
+
+سمت راست کمیک xkcd شماره‌ی ۳۲۷ است، در چهار کادر: مدرسه به مادری زنگ می‌زند که سیستم رایانه‌اش مشکل پیدا کرده است. معلوم می‌شود مادر نام پسرش را <code>Robert'); DROP TABLE Students;--</code> گذاشته؛ وقتی این نام در یک پرس‌وجوی SQL چسبانده شود، کوتیشن و پرانتز جمله‌ی قبلی را می‌بندند، <code>DROP TABLE Students</code> جدول دانش‌آموزان را پاک می‌کند و <code>--</code> باقی پرس‌وجو را به کامنت تبدیل می‌کند. مادر پسرش را «Little Bobby Tables» صدا می‌زند و در پایان به مدرسه توصیه می‌کند ورودی‌های پایگاه داده را «پاک‌سازی (sanitize)» کند. برای همین «Bobby Tables» در دنیای امنیت نماد SQL Injection است.
+
+**برای امتحان:** «ALL input is evil» را با چهار منبع ورودی توضیح بده و بگو چرا لیست سفید امن‌تر از لیست سیاه است.
+
+## A06:2025 Insecure Design (اسلاید ۵۰ تا ۵۱)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b، بخش ۳.۷](../ilv-03b/)
+
+### اسلاید ۵۰ · A06:2025-Insecure Design
+
+<De slide="50">Bug (Implementation) vs. Flaw (Design)</De>
+
+**«Was bedeutet Insecure Design?»، طراحی ناامن یعنی چه؟**
+
+- <T id="insecure-design" short /> «تعداد زیادی از ضعف‌های مختلف (eine Vielzahl unterschiedlicher Schwächen)» را در بر می‌گیرد؛ اسلاید برای دیدنشان به گزیده‌ی فهرست <T id="cwe" short /> در سمت راست ارجاع می‌دهد.
+- **Bug در برابر Flaw:** «باگ (der Bug)» خطای **پیاده‌سازی** است: طراحی درست است، اما برنامه‌نویس مثلاً یک بررسی را فراموش کرده. «نقص طراحی (der Designfehler, flaw)» یعنی کنترل امنیتی لازم از اول طراحی نشده است؛ کد بی‌نقص هم آن را درست نمی‌کند. مثال: سیستم کد تخفیف چهاررقمی بدون هیچ محدودیتی برای تعداد امتحان؛ برنامه دقیقاً طبق طراحی کار می‌کند و یک اسکریپت همه‌ی ۱۰۰۰۰ کد را در چند دقیقه امتحان می‌کند.
+- «بی‌توجهی به اصول امنیتی (Missachtung von Security Principles)»، یعنی استفاده از الگوهای «بد» (Bad Patterns).
+
+**«Probleme aus der Praxis?»:**
+
+- «چرخه‌ی توسعه‌ی امنِ استاندارد (standardisierter SDL)» وجود ندارد؛ <T id="sdl" short /> یعنی امنیت در همه‌ی مراحل توسعه، از نیازمندی و طراحی تا انتشار، گام‌های ثابت دارد.
+- اصول امنیتی رعایت نمی‌شوند، مثل <T id="least-privilege" short /> یا <T id="defense-in-depth" short />.
+- «Uvm.» یعنی «و موارد بسیار دیگر».
+
+**سمت راست: «Auszug von CWE die auf A6 verlinkt sind»،** یعنی گزیده‌ای از CWEهایی که به A06 وصل شده‌اند. نوزده مدخل دیده می‌شود؛ این‌جا گروه‌بندی‌شده:
+
+- **کنترل ورودی:** CWE-73 کنترل بیرونی روی نام فایل یا مسیر؛ CWE-183 فهرست مجاز بیش از حد سهل‌گیر؛ CWE-235 رسیدگی نادرست به پارامترهای اضافه.
+- **افشای اطلاعات:** CWE-209 پیام خطایی که اطلاعات حساس دارد؛ CWE-213 افشای اطلاعات حساس به دلیل سیاست‌های ناسازگار.
+- **ذخیره‌ی ناامن و نبود رمزنگاری:** CWE-256 ذخیره‌ی محافظت‌نشده‌ی اعتبارنامه‌ها؛ CWE-257 ذخیره‌ی رمز عبور در قالب برگشت‌پذیر؛ CWE-311 نبود رمزنگاری داده‌ی حساس؛ CWE-312، CWE-313 و CWE-316 ذخیره‌ی متن‌ساده‌ی اطلاعات حساس، به‌ترتیب به‌طور کلی، در فایل یا دیسک، و در حافظه.
+- **حقوق دسترسی:** CWE-266 تخصیص نادرست حقوق؛ CWE-269 مدیریت نادرست حقوق؛ CWE-280 رسیدگی نادرست به حقوق یا مجوزهای ناکافی.
+- **کانال و پروتکل:** CWE-419 کانال اصلیِ محافظت‌نشده؛ CWE-444 تفسیر ناسازگار درخواست‌های HTTP، یعنی HTTP Request Smuggling.
+- **بقیه:** CWE-430 به‌کارگیری رسیدگی‌کننده‌ی (Handler) نادرست؛ CWE-434 آپلود بدون محدودیتِ فایل با نوع خطرناک؛ CWE-451 نمایش گمراه‌کننده‌ی اطلاعات حیاتی در رابط کاربری.
+
+لازم نیست شماره‌ها را حفظ کنی؛ پیام اسلاید این است که «طراحی ناامن» یک باگ مشخص نیست، بلکه چتری برای ده‌ها نوع ضعف است که ریشه‌شان در تصمیم‌های طراحی است، مثلاً «رمزها را برگشت‌پذیر ذخیره کنیم» (CWE-257).
+
+**برای امتحان:** فرق Bug و Flaw را با یک مثال توضیح بده.
+
+### اسلاید ۵۱ · A06:2025-Insecure Design – Empfehlung zur Prävention
+
+<De slide="51">Durchführung von Threat Modelling · Beachtung von Referenz Architekturen · Trennung / Isolation</De>
+
+هفت توصیه:
+
+- **الگوهای طراحی امن (Secure Design Patterns):** راه‌حل‌های آزموده برای مسائل تکراری، مثلاً «یک نقطه‌ی مرکزی برای احراز هویت» یا «اعتبارسنجی ورودی در مرز سیستم».
+- **استانداردها و مدل‌های بلوغ مثل OWASP SAMM:** SAMM یعنی Software Assurance Maturity Model؛ «مدل بلوغ (das Reifegradmodell, maturity model)» می‌سنجد سازمان در فعالیت‌های امنیت نرم‌افزار در چه سطحی است و گام بعدی چیست.
+- **رعایت اصول امنیتی (Beachtung von Security Principles):** مثل <T id="least-privilege" short />، <T id="defense-in-depth" short /> و <T id="secure-defaults" short />.
+- **اجرای <T id="threat-modeling" /> (Durchführung von Threat Modelling):** پیش از نوشتن کد بپرس «چه چیزی ممکن است خراب شود؟». همین موضوع از اسلاید ۶۵ به بعد کامل می‌آید.
+- **رعایت معماری‌های مرجع (Referenzarchitekturen):** طرح‌های آماده و بازبینی‌شده‌ی سازندگان و نهادها، مثلاً معماری‌های مرجع ارائه‌دهندگان ابر برای برنامه‌ی وب امن.
+- **جداسازی و ایزوله‌سازی (Trennung / Isolation):** بخش‌های با سطح اعتماد متفاوت از هم جدا شوند تا نفوذ به یکی به بقیه سرایت نکند؛ در میکروسرویس‌ها مثلاً پایگاه داده‌ی جدا برای هر سرویس و شبکه‌های جدا.
+- **فریم‌ورک‌ها و کتابخانه‌های جاافتاده (etablierte Frameworks und Bibliotheken):** به جای ساختن احراز هویت یا رمزنگاری از صفر.
+
+تصویر راست تابلوی «DANGER – UNSTABLE CLIFFS – KEEP CLEAR» است: خطر صخره‌ی ناپایدار از قبل شناخته شده و با یک تدبیر طراحی (تابلو و فاصله) از آن پیشگیری می‌شود، نه بعد از سقوط. (این برداشت از تصویر است؛ اسلاید توضیحی برایش ندارد.)
+
+**برای امتحان:** سه اقدام پیشگیری برای Insecure Design را به آلمانی بنویس؛ Threat Modelling تقریباً همیشه یکی از آن‌هاست.
+
+## A07:2025 Authentication Failures (اسلاید ۵۲ تا ۵۳)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b، بخش ۳.۸](../ilv-03b/)
+
+### اسلاید ۵۲ · A07:2021-Authentication Failures
+
+<De slide="52">Fehler im Umgang mit Identitäten und Authentifizierung erlaubt es Angreifern ihre Identität … zu fälschen.</De>
+
+⚠ عنوان اسلاید برچسب قدیمی «A07:2021» دارد و پرسش زیرش نام ۲۰۲۱ یعنی «Identification and Authentication Failures» را؛ لینک زیر عنوان اما به نسخه‌ی ۲۰۲۵ می‌رود. شماره در هر دو نسخه ۷ است؛ در امتحان بنویس «A07:2025 – Authentication Failures» (<T id="authentication-failures" short />).
+
+**«Was bedeutet …?»:**
+
+- «با احراز هویت محرمانگی تضمین می‌شود (Mit der Authentifizierung wird die Vertraulichkeit sichergestellt).» ⚠ این جمله ساده‌سازی است: <T id="authentifizierung" short /> به‌تنهایی محرمانگی را تضمین نمی‌کند، بلکه پیش‌شرط آن است؛ سیستم فقط وقتی می‌تواند تصمیم بگیرد چه کسی چه چیزی ببیند (<T id="autorisierung" short />) که اول بداند او کیست. ویژگی‌ای که احراز هویت مستقیم از آن محافظت می‌کند «اصالت (die Authentizität, authenticity)» است، همان‌طور که اسلایدهای ۷۷ و ۷۹ می‌گویند.
+- خطا در کار با هویت‌ها و احراز هویت به مهاجم اجازه می‌دهد هم هویت خودش و هم اصالت اطلاعات را جعل کند.
+
+**«Probleme aus der Praxis?»:**
+
+- نشست رمزنگاری یا «احراز اصالت (Authentisierung)» نشده است، مثلاً یک توکن JWT بدون امضای معتبر.
+- هیچ اقدامی در برابر حمله‌ی «Brute-Force»، یعنی امتحان انبوه رمزها، وجود ندارد.
+- رمزهای پیش‌فرض یا ضعیف استفاده می‌شوند.
+- خطا در فرایندها و توابع مربوط به رمز: تابع بازیابی یا «فراموشی رمز (Passwort vergessen)»، <T id="hashfunktion" short /> ناامن، و نبود <T id="mfa" short />.
+- خطا در «مدیریت نشست (das Session-Management)»: شناسه‌ی نشست در URL (از راه تاریخچه‌ی مرورگر، لاگ سرور، هدر Referer یا لینکی که کاربر برای دیگری می‌فرستد لو می‌رود)؛ شناسه‌ای که «دوباره استفاده یا باطل نمی‌شود (wiederverwendet bzw. nicht entwertet)»، مثلاً بعد از خروج هنوز کار می‌کند یا بعد از ورود عوض نمی‌شود؛ و پیکربندی ناامن کوکی‌ها. «(Flags?)» اشاره به پرچم‌های کوکی <code>HttpOnly</code>، <code>Secure</code> و <code>SameSite</code> است که درس 3b توضیح می‌دهد.
+
+**سمت راست سه تصویر:**
+
+1. **«Schwache Passwörter»، رمزهای ضعیف:** ده رمز پرتکرار از فهرست SecLists (darkweb2017-top10): 123456، 123456789، 111111، password، qwerty، abc123، 12345678، password1، 1234567 و 123123. مهاجم در Brute-Force یا «Credential Stuffing» اول همین‌ها را امتحان می‌کند.
+2. **«Session Hijacking (Transit)»، ربودن نشست در مسیر انتقال:** دو نمودار از OWASP. بالا: قربانی (Victim) با شناسه‌ی نشست <code>ACF3D35F216AAEFC</code> با وب‌سرور حرف می‌زند و مهاجم (Attacker) با «شنود یک نشست مشروع (Sniffing a legitim session)» شناسه را برمی‌دارد. پایین: مهاجم همان شناسه را به وب‌سرور می‌فرستد و سرور او را قربانی می‌پندارد. علاج: فقط HTTPS و پرچم <code>Secure</code>.
+3. **«Session Hijacking (Client)»، ربودن نشست در سمت کاربر:** تصویر یک پنجره‌ی هشدار JavaScript در مرورگر است؛ نمایش کلاسیک یک حمله‌ی <T id="xss" short /> که در آن اسکریپت مهاجم در صفحه‌ی قربانی اجرا می‌شود و می‌تواند کوکی نشست را بخواند. علاج: پرچم <code>HttpOnly</code> و جلوگیری از XSS.
+
+**برای امتحان:** سه مشکل مدیریت نشست را نام ببر و دو نوع Session Hijacking را با علاجشان توضیح بده.
+
+### اسلاید ۵۳ · A07:2021-Authentication Failures – Empfehlung zur Prävention
+
+<De slide="53">Keine Backdoors! · Session Management nicht neu erfinden</De>
+
+هفت توصیه:
+
+- **پیاده‌سازی <T id="mfa" short />:** با عامل دوم، رمز لورفته به‌تنهایی کافی نیست.
+- **«Keine Backdoors!»، هیچ در پشتی:** نه «حساب پیش‌فرض (Default Accounts)»، نه سرویس پیش‌فرض، نه «رابط مدیریتی پنهان (versteckte Admin Interfaces)». مسیری مثل <code>/admin-secret</code> که فقط «پنهان» است امن نیست؛ دیر یا زود پیدا می‌شود.
+- **اجرای یکپارچه‌ی «سیاست رمز عبور (die Passwortrichtlinie, password policy)»:** در همه‌ی سیستم‌ها و برای همه‌ی کاربران، نه فقط در فرم ثبت‌نام. (روی اسلاید «Passwortrichtline» با غلط تایپی آمده است.)
+- **آزمون امنیتی سازوکارهای احراز هویت.**
+- **پایش و ثبت (Monitoring und Logging):** ورود ناموفق، حمله‌ی Brute-Force و غیره؛ پیوند مستقیم با A09.
+- **روش‌های خوب (Good Practices):** «سازوکار قفل (Lock-out-Mechanismus)» پس از چند تلاش ناموفق، و CAPTCHA برای جدا کردن انسان از ربات.
+- **«Session Management nicht neu erfinden»:** مدیریت نشست را از نو اختراع نکن؛ از سازوکار آزموده‌ی فریم‌ورک استفاده کن، چون جزئیاتی مثل تصادفی‌بودن شناسه، عوض‌کردنش پس از ورود و باطل‌کردنش پس از خروج را راحت می‌شود اشتباه ساخت.
+
+تصویر راست کد HTML یک فرم ورود است با عبارت‌هایی مثل <code>login_form</code>، «Authentication Failed» و <code>saml-auth-status</code> (SAML استانداردی برای ورود یکپارچه یا Single Sign-On است). تکمیلی: پیام خطای کلی مثل «Authentication Failed» بهتر از «این کاربر وجود ندارد» است، چون به مهاجم نمی‌گوید کدام نام کاربری‌ها واقعی‌اند.
+
+## A08:2025 Software or Data Integrity Failures (اسلاید ۵۴ تا ۵۵)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b، بخش ۳.۹](../ilv-03b/)
+
+### اسلاید ۵۴ · A08:2025-Software and Data Integrity Failures
+
+<De slide="54">Durch die Integrität wird sichergestellt, dass Informationen / Daten nicht modifiziert wurden.</De>
+
+⚠ عنوان اسلاید نام ۲۰۲۱ یعنی «Software **and** Data» را دارد؛ نام ۲۰۲۵ «Software **or** Data Integrity Failures» است (<T id="software-data-integrity-failures" short />). شماره در هر دو A08 است.
+
+**«Was bedeutet …?»:** <T id="integritaet" short /> تضمین می‌کند که اطلاعات و داده تغییر نکرده‌اند. این دسته جایی است که برنامه به کد یا داده‌ای اعتماد می‌کند بی‌آنکه بررسی کند دست‌کاری نشده است.
+
+**«Probleme aus der Praxis?»، شش مورد:**
+
+- یکپارچگی نرم‌افزار بررسی نمی‌شود، مثلاً به‌روزرسانی خودکار بدون بررسی امضا نصب می‌شود.
+- یکپارچگی داده بررسی نمی‌شود، مثلاً سرور به کوکی یا توکنی که کاربر می‌تواند تغییر دهد اعتماد می‌کند.
+- نرم‌افزار از «منابع غیرقابل اعتماد (nicht vertrauenswürdige Quellen)» گرفته می‌شود.
+- «پیکربندی ناامن CI/CD»، یعنی خط لوله‌ی ساخت و استقرار خودکار.
+- به‌روزرسانی کتابخانه‌ها بدون «بررسی یکپارچگی (Integritätsprüfung)» نصب می‌شود.
+- منابع غیرقابل اعتماد پیکربندی می‌شوند، مثلاً یک مخزن بسته‌ی ناشناس در تنظیمات npm یا pip.
+
+**سمت راست دو تصویر:**
+
+1. **دیباگر jwt.io:** چپ «Encoded»، یک توکن JWT که سه بخشش با سه رنگ و با نقطه از هم جدا شده‌اند. راست «Decoded»: سرآیند (HEADER) با الگوریتم و نوع توکن، محتوا (PAYLOAD) با ادعاهایی مثل شناسه‌ی کاربر، نام و زمان صدور، و بخش «VERIFY SIGNATURE» که امضا را با HMAC-SHA256 روی سرآیند و محتوا و یک کلید مخفی حساب می‌کند؛ جای کلید (your-256-bit-secret) زرد شده است. (متن تصویر ریز است؛ این‌ها مقادیر نمونه‌ی پیش‌فرض jwt.io هستند.) نکته: سرآیند و محتوا فقط با Base64 کدگذاری شده‌اند و هر کسی می‌تواند آن‌ها را بخواند و تغییر دهد؛ **فقط امضا** نشان می‌دهد که تغییری رخ نداده. اگر سرور امضا را بررسی نکند، مهاجم در محتوا نقش خودش را به admin تغییر می‌دهد.
+2. **آموزش Ubuntu، گام ۵ «Verify the SHA256 checksum»:** فهرست گام‌ها در چپ (Overview، Necessary software، Download checksums and signatures، Retrieve the correct signature key، Verify the SHA256 checksum، Check the ISO، What's next) و در راست خروجی فرمان <code>gpg --keyid-format long --verify</code> با «Good signature from …» و یک «WARNING» که کلید با امضای مورد اعتماد تأیید نشده است. روند دو لایه دارد: اول امضای GPG نشان می‌دهد فایل فهرست هش‌ها (SHA256SUMS) واقعاً از Ubuntu است؛ بعد هش فایل ISO دانلودشده با هش همان فهرست مقایسه می‌شود. آن هشدار یعنی خودت باید اثر انگشت کلید را با منبع رسمی مقایسه کنی؛ زنجیره‌ی اعتماد این‌جا خودکار نیست.
+
+**برای امتحان:** «Integrität» را تعریف کن و توضیح بده چرا بررسی امضای JWT یا هش ISO جلوی این دسته را می‌گیرد.
+
+### اسلاید ۵۵ · A08:2025-Software and Data Integrity Failures – Empfehlung zur Prävention
+
+<De slide="55">Verwendung von digitalen Signaturen · CI/CD Pipeline Hardening</De>
+
+پنج توصیه:
+
+- **<T id="digitale-signatur" short /> (Verwendung von digitalen Signaturen):** برای کد، بسته‌های به‌روزرسانی، ایمیج‌های کانتینر و توکن‌ها. امضا هم منشأ را ثابت می‌کند و هم هر تغییری را آشکار می‌کند.
+- **بررسی یکپارچگی داده (Überprüfung der Integrität von Daten):** مثلاً با هش یا MAC، و بررسی امضای هر توکن در سرور.
+- **اجرای <T id="threat-modeling" short />:** تا معلوم شود کجا کد یا داده از منبعی با اعتماد کمتر وارد می‌شود.
+- **سخت‌سازی خط لوله‌ی CI/CD (CI/CD Pipeline Hardening):** هر کسی که به خط لوله دسترسی دارد، می‌تواند کد را مستقیم به محیط عملیاتی برساند. تکمیلی: توکن‌های کم‌دسترسی، شاخه‌های محافظت‌شده با بازبینی اجباری، و امضای خروجی‌های ساخت.
+- **به‌کارگیری <T id="verschluesselung" short /> (Anwendung von Verschlüsselung).**
+
+تصویر راست کدهای سبز در زمینه‌ی سیاه به سبک فیلم «ماتریکس» است و فقط تزئینی است.
+
+تکمیلی (در اسلاید نیست): نمونه‌ی مشهور این دسته حمله‌ی SolarWinds در ۲۰۲۰ است؛ مهاجمان سیستم ساخت نرم‌افزار Orion را آلوده کردند و یک در پشتی همراه به‌روزرسانی‌هایی که به‌طور رسمی امضا شده بودند، به هزاران مشتری رسید. یعنی امضا لازم است، اما بدون خط لوله‌ی امن کافی نیست.
+
+## A09:2025 Security Logging and Alerting Failures (اسلاید ۵۶ تا ۵۷)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b، بخش ۳.۱۰](../ilv-03b/)
+
+### اسلاید ۵۶ · A09:2025-Security Logging and Alerting Failures
+
+<De slide="56">Diese Kategorie umfasst Fehler welche sich auf die Sichtbarkeit von Angriffe beziehen</De>
+
+**«Was bedeutet …?»:**
+
+- این دسته (<T id="logging-alerting-failures" short />) خطاهایی را در بر می‌گیرد که به «دیده‌شدن (die Sichtbarkeit, visibility)» حمله‌ها مربوط‌اند.
+- اگر <T id="protokollierung" short /> و «هشداردهی (das Alerting)» اشتباه یا اصلاً پیاده نشده باشند، دو پیامد دارد: حمله‌ها تشخیص داده نمی‌شوند، و «پاسخ به حادثه (die Incident Response)» و فعالیت‌های «جرم‌شناسی دیجیتال (die Forensik, forensics)» پشتیبانی نمی‌شوند، چون ردی برای بازسازی ماجرا نمانده است.
+
+**«Probleme aus der Praxis?»، شش مورد:**
+
+- رویدادهای مهم ثبت نمی‌شوند، مثل «ورود ناموفق (Failed Logins)».
+- «دامنه (der Scope)» کافی نیست؛ مثلاً فقط سرور وب لاگ دارد و پایگاه داده نه.
+- «مفهوم ثبت رویداد (das Logging-Konzept)» وجود ندارد: کجا باید چه چیزی ثبت شود؟
+- لاگ‌ها «متمرکز (zentralisiert)» نیستند؛ هر سرور یا میکروسرویس فقط روی دیسک خودش می‌نویسد.
+- راه‌حل‌ها و توابع ثبت و هشدار حمله را تشخیص نمی‌دهند؛ لاگ هست، اما کسی یا چیزی آن را نمی‌خواند.
+- الزامات قانونی را رعایت کن: چه چیزی **باید** ثبت شود؟ (تکمیلی: طبق <T id="dsgvo" short /> نشت داده‌ی شخصی باید ظرف ۷۲ ساعت به مرجع نظارت گزارش شود؛ بدون لاگ و هشدار، شرکت اصلاً از نشت باخبر نمی‌شود.)
+
+تصویر راست دیواری پر از دوربین مداربسته است: نماد «دیده‌شدن». پیام ضمنی: دوربین زیاد، بدون کسی که تصویرها را ببیند و هشدار بدهد، فایده‌ای ندارد؛ برای همین نام ۲۰۲۵ به جای Monitoring کلمه‌ی Alerting را دارد. (برداشت از تصویر.)
+
+### اسلاید ۵۷ · A09:2025-Security Logging and Alerting Failures – Empfehlung zur Prävention
+
+<De slide="57">Welche Events? → Ausreichend Context für Analyse loggen</De>
+
+چهار توصیه:
+
+- **تدوین یک مفهوم ثبت رویداد (Erstellung eines Logging-Konzepts)** با چهار پرسش:
+  - کدام رویدادها؟ با «زمینه‌ی کافی (ausreichend Context)» برای تحلیل: چه کسی، کی، از کدام IP، روی کدام سرویس، با چه نتیجه‌ای.
+  - این رویدادها کجا «پیش می‌آیند (anfallen)»؟ در کدام سیستم و کدام سرویس.
+  - چه مدت باید نگه‌داری شوند؟ هم الزام قانونی، هم هزینه‌ی ذخیره‌سازی.
+  - «ساختار داده‌ای که بشود آن را پردازش کرد (Datenstruktur, die weiterverarbeitet werden kann)»، مثلاً JSON به جای متن آزاد، تا ماشین بتواند آن را جست‌وجو و هم‌بسته کند.
+- **سیستم، داشبورد و تحلیل مرکزی (Zentrales System / Dashboard / Analyse).**
+- **SIEM (Security Information and Event Management):** سامانه‌ای که لاگ‌های همه‌ی سیستم‌ها را جمع و «هم‌بسته (korreliert, correlated)» می‌کند و برای الگوهای حمله هشدار می‌سازد؛ مثلاً «۵۰۰ ورود ناموفق از یک IP روی ده سرویس در یک دقیقه». نمونه‌ها (تکمیلی): Splunk، Microsoft Sentinel، Elastic Security.
+- **تدوین «برنامه‌ی پاسخ به حادثه (der Incident-Response-Plan)»:** از قبل معلوم باشد وقتی هشدار آمد چه کسی چه می‌کند، چه کسی تصمیم به خاموش‌کردن سیستم می‌گیرد و چه کسی به مرجع نظارت گزارش می‌دهد.
+
+تصویر راست داشبورد یک ابزار تحلیل وب است (تعداد کاربران هفت روز اخیر، زمان بارگذاری صفحه در برابر نرخ پرش، بازدید صفحه و نشست‌ها). داشبورد امنیتی نیست، اما ایده‌ی «داشبورد مرکزی» را نشان می‌دهد: داده‌ی خام از جاهای مختلف در یک نما خلاصه می‌شود.
+
+**برای امتحان:** چهار پرسش مفهوم ثبت رویداد را به آلمانی بنویس و توضیح بده SIEM چه کار می‌کند.
+
+## SSRF، A10:2021 و ادغام‌شده در A01:2025 (اسلاید ۵۸ تا ۵۹)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b، بخش ۳.۱۱](../ilv-03b/)
+
+### اسلاید ۵۸ · A10:2021-Server-Side Request Forgery
+
+<De slide="58">… die vulnerable Anwendung dazu zu bringen, Requests zu Dritten Applikationen / Systemen / Services durchzuführen.</De>
+
+کادر فیروزه‌ای «Merged into A1» یعنی این دسته در فهرست ۲۰۲۵ دیگر جدا نیست و جزو A01 Broken Access Control شده است؛ برچسب «A10:2021» برای همین قدیمی است. در ۲۰۲۵ جایگاه A10 مال Mishandling of Exceptional Conditions است (اسلاید ۶۰).
+
+**«Was bedeutet SSRF?»:**
+
+- <T id="ssrf" short /> نوعی آسیب‌پذیری برنامه‌ی وب است که به مهاجم اجازه می‌دهد با درخواست‌های هدفمند، برنامه‌ی آسیب‌پذیر را وادار کند **خودش** به برنامه‌ها، سیستم‌ها یا سرویس‌های دیگر درخواست بفرستد.
+- SSRF علیه سه هدف: خود سیستم (دسترسی به فایل‌ها، مثلاً با آدرسی مثل <code>file:///etc/passwd</code>)؛ سیستم‌های دیگر **داخل** شبکه، مثل پنل مدیریتی که فقط از شبکه‌ی داخلی در دسترس است؛ و سیستم‌های **بیرون** از شبکه، که در آن مهاجم سرور قربانی را پوشش حمله به دیگران می‌کند.
+
+**«Probleme aus der Praxis?»:**
+
+- ورودی کاربر اعتبارسنجی نمی‌شود.
+- کنترلی مثل «لیست سفید دامنه‌ها، IPها و مسیرهای مجاز» وجود ندارد.
+- «بخش‌بندی شبکه (die Netzwerksegmentierung)» و قواعد شبکه وجود ندارند؛ سرور وب می‌تواند به همه‌چیز در شبکه وصل شود.
+- «جریان برنامه (der Applikationsfluss)» اعتبارسنجی نمی‌شود؛ مثلاً برنامه بی‌چون‌وچرا دنبال تغییر مسیر (Redirect) می‌رود.
+
+**سمت راست دو نمودار از OWASP:**
+
+1. **نمودار توالی (Sequenzdiagramm):** سه خط عمودی برای Attacker، VulnerableApplication و TargetedApplication. ① مهاجم یک «درخواست HTTP دست‌ساز (Crafted HTTP request)» به برنامه‌ی آسیب‌پذیر می‌فرستد. ② برنامه با «محتوای جاسازی‌شده در همان درخواست (payload)» یک درخواست به برنامه‌ی هدف می‌فرستد؛ برچسب «HTTP, FTP…» یعنی فقط HTTP نیست. ③ برنامه‌ی هدف پاسخ را به برنامه‌ی آسیب‌پذیر می‌دهد. ④ برنامه‌ی آسیب‌پذیر پاسخ را، همراه با محتوای برنامه‌ی هدف، به مهاجم برمی‌گرداند. پس مهاجم چیزی را می‌بیند که مستقیم هرگز به آن دسترسی نداشت.
+2. **نمودار فایروال:** مهاجم ← VulnerableApplication ← Firewall؛ پشت فایروال دو برنامه است: «Application 1 (legit call)» با تیک سبز و «Application 2 (illegitimate call)» با علامت ممنوع قرمز. یعنی فایروال درخواست‌های **خروجی** برنامه‌ی آسیب‌پذیر را فیلتر می‌کند: فقط تماس مجاز به برنامه‌ی ۱ رد می‌شود و تماسی که مهاجم به سمت برنامه‌ی ۲ هدایت کرده مسدود می‌شود. این همان دفاع «سطح شبکه» اسلاید ۵۹ است. (در درس 3b این نمودار طور دیگری خلاصه شده است؛ ملاک خود تصویر است.)
+
+مثال (تکمیلی، مهم در ابر): قابلیت «پیش‌نمایش لینک» که هر URL را دانلود می‌کند، با آدرس <code>http://169.254.169.254/</code> به سرویس فراداده‌ی ماشین مجازی می‌رسد و ممکن است اعتبارنامه‌های موقت ابری را لو بدهد.
+
+### اسلاید ۵۹ · A10:2021-Server-Side Request Forgery – Empfehlung zur Prävention
+
+<De slide="59">Whitelisting statt Blacklisting · Unterbindung von HTTP Redirects</De>
+
+چهار گروه توصیه:
+
+- **اقدامات «سطح شبکه (Netzwerkebene)»:** بخش‌بندی شبکه؛ مسدودکردن همه‌ی درخواست‌ها جز موارد مجاز، یعنی <T id="deny-by-default" short /> برای ترافیک خروجی؛ بازبینی منظم قواعد فایروال (FW).
+- **اقدامات «سطح برنامه (Applikationsebene)»:** اعتبارسنجی ورودی؛ لیست سفید به جای لیست سیاه؛ لیست سفید URLها، IPها، پورت‌ها و غیره؛ و «جلوگیری از تغییر مسیر HTTP (Unterbindung von HTTP Redirects)»، چون مهاجم می‌تواند یک آدرس مجاز بدهد که سرور را به آدرس داخلی هدایت کند.
+- **آزمون نفوذ (<T id="pentest" short />).**
+- **ثبت و پایش (Logging and Monitoring)** با ارجاع به A09.
+
+تکمیلی: چرا لیست سیاه برای SSRF شکست می‌خورد؟ آدرس 127.0.0.1 شکل‌های بسیاری دارد: <code>localhost</code>، <code>2130706433</code>، <code>0x7f000001</code>، <code>[::1]</code> یا یک نام دامنه که به IP داخلی اشاره می‌کند. لیست سفید همه‌ی این‌ها را خودبه‌خود رد می‌کند.
+
+تصویر راست چند فیلتر قهوه‌ی دمی است که روی هم نگه داشته شده‌اند: چند لایه فیلتر پشت سر هم، مثل ترکیب دفاع شبکه و برنامه. (برداشت از تصویر.)
+
+**برای امتحان:** برای SSRF دو اقدام سطح شبکه و دو اقدام سطح برنامه بنویس و بگو در ۲۰۲۵ این دسته کجاست.
+
+## A10:2025 Mishandling of Exceptional Conditions (اسلاید ۶۰ تا ۶۳)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b، بخش ۳.۱۲](../ilv-03b/)
+
+### اسلاید ۶۰ · A10:2025 – Mishandling of Exceptional Conditions
+
+<De slide="60">Spezifiziert Fehler durch falsches Error Handling, Logikfehler, Failing Open</De>
+
+سه نکته:
+
+- **«Neue Kategorie»:** <T id="mishandling-exceptional-conditions" short /> دسته‌ی کاملاً تازه‌ی ۲۰۲۵ است و در فهرست‌های قبلی معادلی ندارد.
+- خطاهایی را مشخص می‌کند که از «مدیریت نادرست خطا (falsches Error Handling)»، «خطای منطقی (der Logikfehler)» و <T id="fail-open" /> ناشی می‌شوند. Failing Open یعنی سیستم در حالت خطا «باز» می‌شود؛ مثلاً اگر سرویس مجوز جواب ندهد، به همه اجازه می‌دهد. نقطه‌ی مقابلش <T id="fail-securely" short /> است: در خطا رد کن.
+- هر چیزی که از «موقعیت‌ها و وضعیت‌های غیرعادی (abnormale Situationen & Zustände)» ناشی شود: پایگاه داده‌ای که جواب نمی‌دهد، دیسک پر، ورودی خالی، شبکه‌ی قطع.
+
+برچسب «Classification: NON-BUSINESS» پایین بعضی اسلایدها از این‌جا به بعد، برچسب طبقه‌بندی سند در سازمان مدرس است، نه محتوای درس.
+
+### اسلاید ۶۱ · A10:2025 – Mishandling of Exceptional Conditions
+
+<De slide="61">Ausnutzen von Fehlern die durch unerwartetes Verhalten durch unerwartete Zustände entstehen</De>
+
+**«Was bedeutet …?»:** مهاجم از خطاهایی سوءاستفاده می‌کند که از رفتار غیرمنتظره در وضعیت‌های غیرمنتظره پیدا می‌شوند؛ یعنی عمداً سیستم را به وضعیتی می‌برد که کسی برایش برنامه نریخته است.
+
+**«Probleme aus der Praxis?»، پنج مورد:**
+
+- **خطای منطقی (Logikfehler):** مثلاً کد تخفیف را می‌شود دو بار روی یک سفارش زد.
+- **سرریز (Overflows):** عددی از حد نوع داده‌اش بیشتر می‌شود؛ مثلاً تعداد × قیمت در یک عدد صحیح ۳۲بیتی سرریز می‌کند و منفی می‌شود (مثال تکمیلی).
+- **شرایط رقابتی (Race Conditions):** دو درخواست هم‌زمان هر دو موجودی ۱۰۰ یورو را می‌بینند و هر دو ۱۰۰ یورو برداشت می‌کنند.
+- **اشاره‌گر تهی (Null Pointer):** شیئی که وجود ندارد استفاده می‌شود و برنامه از کار می‌افتد (یعنی Denial of Service) یا به شاخه‌ی پیش‌بینی‌نشده‌ای می‌رود.
+- **«Not failing securely»:** سیستم در خطا امن شکست نمی‌خورد، همان Failing Open.
+
+**سه تصویر سمت راست:**
+
+1. **قیف «Generic response»:** سه دسته‌ی خطا، System error، I/O error و «Others errors»، همه در یک قیف می‌ریزند و به یک «پاسخ عمومی» تبدیل می‌شوند (از OWASP Error Handling Cheat Sheet). کلاینت فقط پیامی کلی مثل «خطایی رخ داد» با کد HTTP مناسب می‌بیند؛ جزئیات فنی مثل Stack Trace فقط در لاگ سرور می‌ماند. این جلوی <T id="information-disclosure" short /> را می‌گیرد.
+2. **کمیک «WTFs/minute»:** دو در با برچسب «Code Review»؛ پشت دری که روی آن «Good code» نوشته شده چند بار «WTF» شنیده می‌شود و پشت در «Bad code» خیلی بیشتر. شوخی: تنها معیار معتبر کیفیت کد، تعداد «این دیگه چیه؟!» در دقیقه هنگام بازبینی است. ربطش به این دسته: کد درهم و ناخوانا جای مناسبی برای خطاهای منطقی و مدیریت خطای غلط است، و بازبینی کد (Code Review) یکی از اقدامات اسلاید ۶۳ است.
+3. **سلسله‌مراتب کلاس‌های خطا** (از مقاله‌ی Toptal درباره‌ی مدیریت استثنا): StandardError ← ApplicationError؛ زیر آن ValidationError با RequiredFieldError و UniqueFieldError، و ResponseError با BadRequestError و UnauthorizedError. ایده: به جای یک نوع خطای کلی، کلاس‌های خطای مشخص بساز تا هر خطا در جای درست و به شکل درست رسیدگی شود؛ مثلاً ValidationError به پاسخ ۴۰۰ و UnauthorizedError به پاسخ ۴۰۱ تبدیل شود. (StandardError کلاس پایه‌ی خطاهای معمولی در زبان Ruby است.)
+
+### اسلاید ۶۲ · A10:2025 – Mishandling of Exceptional Conditions – Empfehlung zur Prävention
+
+<De slide="62">Fehler am Entstehungsort abfangen & behandeln</De>
+
+ستون چپ سه گروه توصیه دارد:
+
+- **«اجرای پیگیر رسیدگی به استثنا (Ausnahmebehandlungen konsequent umsetzen)»:** «Expect the worst»، یعنی همیشه بدترین حالت را انتظار داشته باش؛ خطا را «در محل ایجادش بگیر و رسیدگی کن (am Entstehungsort abfangen & behandeln)»، نه این‌که آن را تا بالاترین لایه ول کنی یا با یک <code>catch</code> خالی پنهانش کنی؛ و ثبت و هشدار (Logging & Alerting).
+- **«پایش و تشخیص حمله (Monitoring & Angriffserkennung)»** (روی اسلاید «Angriffserkennun» با غلط تایپی): «Auffälligkeiten»، یعنی رفتارهای غیرعادی، پیوسته پایش شوند؛ و واکنش‌های خودکار، مثلاً مسدودکردن موقت IPای که هزار خطا ساخته است.
+- **«پردازش امن تراکنش (sichere Transaktionsverarbeitung)»:** «Rollback» کامل در خطا با الگوی <T id="saga" short />، و تضمین «وضعیت سازگار و امن سیستم (konsistenter und sicherer Systemzustand)». در میکروسرویس‌ها یک تراکنش پایگاه داده‌ی واحد وجود ندارد؛ SAGA برای هر گام یک <T id="kompensierende-transaktion" short /> دارد، مثلاً اگر پرداخت شکست خورد، رزرو انبار و سفارش لغو شوند.
+
+**ستون راست، «List of Mapped CWEs»:** هجده CWE که OWASP به این دسته وصل کرده است، گروه‌بندی‌شده:
+
+- **پیام خطای پرحرف:** CWE-209 پیام خطا با اطلاعات حساس؛ CWE-215 درج اطلاعات حساس در کد اشکال‌زدایی؛ CWE-550 پیام خطای تولیدشده در سرور با اطلاعات حساس.
+- **پارامترها:** CWE-234 رسیدگی‌نکردن به پارامتر غایب؛ CWE-235 رسیدگی نادرست به پارامترهای اضافه.
+- **استثناها:** CWE-248 استثنای گرفته‌نشده؛ CWE-396 گرفتن استثنای کلی (<code>catch (Exception e)</code>)؛ CWE-397 اعلام پرتاب استثنای کلی؛ CWE-460 پاک‌سازی نادرست هنگام پرتاب استثنا (مثلاً قفل یا اتصالی که آزاد نمی‌شود).
+- **مقدار بازگشتی و وضعیت خطا:** CWE-252 مقدار بازگشتی بررسی‌نشده؛ CWE-390 تشخیص خطا بدون هیچ اقدامی؛ CWE-391 وضعیت خطای بررسی‌نشده؛ CWE-394 کد وضعیت یا مقدار بازگشتی غیرمنتظره.
+- **حقوق:** CWE-274 رسیدگی نادرست به حقوق ناکافی؛ CWE-280 رسیدگی نادرست به مجوزها یا حقوق ناکافی.
+- **منطق و محاسبه:** CWE-369 تقسیم بر صفر؛ CWE-478 نبود حالت پیش‌فرض (default) در عبارت چندشرطی؛ CWE-484 جاافتادن break در switch.
+- **اشاره‌گر:** CWE-476 ارجاع به اشاره‌گر تهی (NULL Pointer Dereference).
+
+**برای امتحان:** «Failing Open» را با یک مثال توضیح بده و بگو SAGA چرا این‌جا آمده است.
+
+### اسلاید ۶۳ · A10:2025 – Mishandling of Exceptional Conditions – Empfehlung zur Prävention
+
+<De slide="63">Präventive Schutzmaßnahmen: Rate Limiting · Security by Design: Sicherheitsanforderungen früh definieren</De>
+
+ادامه‌ی توصیه‌ها در سه گروه دیگر:
+
+- **«اقدامات حفاظتی پیشگیرانه (präventive Schutzmaßnahmen)»:** «محدودسازی نرخ (Rate Limiting)»، یعنی هر کلاینت فقط تعداد معینی درخواست در هر بازه‌ی زمانی، به‌عنوان «محافظت در برابر (Schutz vor)»: حمله‌های Denial-of-Service؛ حمله‌های Brute-Force؛ «فرسودگی منابع (Ressourcenerschöpfung)»، مثلاً پرشدن حافظه یا اتصال‌های پایگاه داده؛ و «هزینه‌های ابری غیرمنتظره‌ی بالا (unerwartet hohe Cloud-Kosten)»، چون در ابر هر درخواست پول دارد و مقیاس‌دهی خودکار، حمله را مستقیم به صورت‌حساب تبدیل می‌کند (به این گاهی «Denial of Wallet» می‌گویند؛ تکمیلی). در میکروسرویس‌ها Rate Limiting معمولاً در <T id="api-gateway" short /> پیاده می‌شود و درخواست اضافه پاسخ HTTP 429 «Too Many Requests» می‌گیرد.
+- **«اصول معماری امن (sichere Architekturprinzipien)»:** «اعتبارسنجی سخت‌گیرانه‌ی ورودی (strikte Input-Validierung)»؛ «پاک‌سازی و escape ورودی‌های خطرناک (sanitizen und escapen)»؛ و سازوکارهای «یکپارچه‌ی (einheitlich)» ثبت، پایش و هشدار، یعنی همه‌ی سرویس‌ها به یک شکل لاگ بنویسند.
+- **«امنیت از طراحی (Security by Design)»** (<T id="secure-by-design" short />): الزامات امنیتی را زود تعریف کن؛ <T id="threat-modeling" short />؛ «بازبینی طراحی امن (Secure Design Reviews)»؛ و بازبینی کد و «تحلیل ایستا (statische Analyse)»، یعنی <T id="sast" short />، که مثلاً <code>catch</code> خالی یا مقدار بازگشتی بررسی‌نشده را خودکار پیدا می‌کند.
+
+ستون راست **همان فهرست CWE اسلاید ۶۲** است، بدون تغییر.
+
+**برای امتحان:** چهار چیزی را که Rate Limiting از آن محافظت می‌کند به آلمانی نام ببر.
+
+## آزمون امنیتی (اسلاید ۶۴)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3b، بخش ۳.۱۳](../ilv-03b/)
+
+### اسلاید ۶۴ · Security Testing?
+
+<De slide="64">Security Testing?</De>
+
+صفحه‌ی جداکننده با عنوان «آزمون امنیتی؟» (<T id="security-testing" />). در این PDF بعد از آن هیچ اسلاید محتوایی درباره‌ی آزمون نمی‌آید و اسلاید بعدی مستقیم بخش Threat Modeling را شروع می‌کند؛ احتمالاً این بخش در کلاس شفاهی یا در جلسه‌ی دیگری پوشش داده شده است. علامت سؤال در عنوان هم پرسشی برای بحث است: «این همه آسیب‌پذیری را چطور پیدا کنیم؟».
+
+درس 3b یک جدول خلاصه برای چهار رویکرد اصلی دارد: <T id="sast" short /> (کد منبع، بدون اجرا)، <T id="dast" short /> (برنامه‌ی در حال اجرا، از بیرون)، <T id="sca" short /> (وابستگی‌ها و نسخه‌هایشان) و <T id="pentest" short /> (کل سیستم، توسط انسان). تقریباً هر دسته‌ی OWASP در توصیه‌هایش یکی از این‌ها را آورده است، مثلاً Penetration Tests برای SSRF در اسلاید ۵۹ یا «Statische Analysen» در اسلاید ۶۳.
+
+
+## مقدمه‌ی مدل‌سازی تهدید: دارایی، تهدید و ویژگی‌های امنیتی (اسلاید ۶۵ تا ۷۰)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3c، بخش ۳.۱](../ilv-03c/)؛ مفاهیم پایه‌ی اسلایدهای ۶۶ تا ۶۸ به‌طور کامل در [درس 2a](../ilv-02a/) آمده‌اند.
+
+### اسلاید ۶۵ · Einführung Threat Modeling
+
+<De slide="65">Einführung Threat Modeling</De>
+
+صفحه‌ی جداکننده‌ی بخش آخر این PDF: «مقدمه‌ای بر مدل‌سازی تهدید (die Einführung in die Bedrohungsmodellierung, introduction to threat modeling)». مسیر بخش: اول سه اسلاید مرور مفاهیم پایه (۶۶ تا ۶۸)، بعد ویژگی‌های سیستم امن و تهدیدهای هر کدام (۶۹ و ۷۰)، روش کار مهاجم (۷۱ و ۷۲)، تعریف <T id="threat-modeling" short /> (۷۳ تا ۷۵)، <T id="stride" short /> (۷۶ تا ۷۹)، درخت حمله (۸۰)، ارزیابی ریسک با <T id="dread" short /> (۸۱ تا ۸۳)، یک مثال کامل (۸۴ تا ۸۸) و در پایان <T id="pasta" short /> (۸۹ تا ۹۱).
+
+### اسلاید ۶۶ · Einführung Informationssicherheit
+
+<De slide="66">Bedrohung (Threat): Potentiell negative Handlung oder Event, welches Schaden anrichten kann</De>
+
+این اسلاید مرور جلسه‌ی دوم است و چهار تعریف در ستون چپ دارد:
+
+- **«دارایی (das Asset, asset)»:** هر چیزی که برای شرکت ارزش دارد؛ مثلاً سیستم IT، «کد اختصاصی (proprietärer Code)»، پتنت‌ها، فرایندها و داده‌ها. هم‌معنای <T id="informationswert" short />.
+- **<T id="bedrohung" short /> (Bedrohung, threat):** کنش یا رویدادی که به‌طور بالقوه منفی است و می‌تواند آسیب بزند؛ مثلاً حمله‌ی DoS، اما همچنین «خرابی دیسک سخت (Festplattenfehler)». یعنی تهدید لازم نیست عمدی باشد.
+- **<T id="schwachstelle" short /> (Schwachstelle, vulnerability):** خطایی در سیستم‌ها یا فرایندها که امنیت را کم می‌کند؛ مثال‌ها: Conficker (کرمی از ۲۰۰۸ که از یک حفره‌ی ویندوز برای انتشار استفاده می‌کرد) و log4shell (همان CVE-2021-44228 در Log4j که در درس 3b دیدی).
+- **<T id="sicherheitsvorkehrung" short /> (Sicherheitsvorkehrung, control):** «اقدام متقابل (die Gegenmaßnahme, countermeasure)» با هدف این‌که پیامد منفی آسیب‌پذیری‌ها را «جلوگیری، تشخیص یا کم» کند. تکمیلی: این سه فعل همان سه نوع رایج کنترل‌اند: پیشگیرانه (مثل فایروال)، کاشف (مثل SIEM) و اصلاحی (مثل پشتیبان).
+
+**نمودار ون سمت راست:** سه دایره: بالا تهدید (ماسک مهاجم)، پایین چپ دارایی (مانیتور و سند)، پایین راست آسیب‌پذیری (نشان‌های Meltdown و log4shell). در وسط، جایی که هر سه هم‌پوشانی دارند، <T id="risiko" short /> نوشته شده است و سه اشتراک دوتایی با «?» خالی مانده‌اند. پیام: ریسک فقط جایی است که یک تهدید بتواند از یک آسیب‌پذیری برای آسیب‌زدن به یک دارایی استفاده کند. علامت‌های سؤال از تو می‌خواهند فکر کنی وقتی فقط دو عامل هست چه داریم؛ مثلاً دارایی و آسیب‌پذیری بدون تهدید یعنی حفره‌ای که فعلاً کسی از آن سوءاستفاده نمی‌کند. کنترل در نمودار نیست، چون کارش کوچک‌کردن همین ناحیه‌ی وسط است.
+
+**برای امتحان:** چهار اصطلاح Asset، Bedrohung، Schwachstelle و Sicherheitsvorkehrung را با یک مثال تعریف کن و بگو ریسک در نمودار ون کجاست.
+
+### اسلاید ۶۷ · Einführung Informationssicherheit – Arten von Informationswerten
+
+<De slide="67">Oft ist das erfolgversprechendste Ziel für einen Datendiebstahl nicht ein System sondern die Menschen</De>
+
+پرسش اسلاید: «چه چیزی باید محافظت شود؟ داده‌ها (Was soll geschützt werden? – Daten)». دو نکته:
+
+- در حفاظت از اطلاعات باید **همه‌ی شکل‌های** آن دیده شود. «استقرار (die Etablierung)» راه‌حل‌های صرفاً فنی، مثل فایروال، آنتی‌ویروس و نرم‌افزار پشتیبان‌گیری، **کافی نیست**. اغلب امیدبخش‌ترین هدف برای «دزدی داده (der Datendiebstahl)» یک سیستم نیست، بلکه آدم‌هایی هستند که با سیستم‌ها کار می‌کنند؛ مثلاً با فیشینگ یا یک تماس تلفنی جعلی.
+- پس سازمان به یک «رویکرد جامع (ganzheitlicher Ansatz, holistic approach)» نیاز دارد، و در این زمینه دیگر از <T id="it-sicherheit" short /> حرف نمی‌زنند، بلکه از <T id="informationssicherheit" short />.
+
+سه کادر پایین «انواع دارایی اطلاعاتی (Arten von Informationswerten)»:
+
+- **«دیجیتال (digital)»:** فرایندهای کسب‌وکار بدون پشتیبانی IT امروز تقریباً قابل تصور نیستند.
+- **«غیرمادی (immateriell)»:** دانش، ایده‌ها، روش‌ها، برنامه‌ها، آموزش و غیره؛ مثلاً تجربه‌ی یک برنامه‌نویس ارشد که در هیچ سندی نیست.
+- **«کاغذی (Papier)»:** طرح‌های کسب‌وکار، ارائه‌ها، دفترچه‌های راهنما؛ مثلاً برگه‌ی چاپ‌شده‌ای که روی میز جا مانده.
+
+### اسلاید ۶۸ · Einführung in die Informationssicherheit – Informationssicherheitsziele - CIA
+
+<De slide="68">Integrität ist der Schutz von Daten vor unbemerkter Veränderung.</De>
+
+سه شش‌ضلعی، سه «هدف امنیت اطلاعات (Informationssicherheitsziele)»، یعنی <T id="cia-triade" short />:
+
+- **Confidentiality، <T id="vertraulichkeit" short />** (آیکون هدف و پیکان): اطلاعات را از دسترسی غیرمجاز اشخاص ثالث محافظت می‌کند، در هر سه حالت داده: «در حال ذخیره (Data at Rest)»، «در حال انتقال (Data in Transit)» و «در حال استفاده (Data in Use)». مثال اسلاید: ترافیک شبکه‌ی رمزشده، مثلاً با TLS.
+- **Integrity، <T id="integritaet" short />** (آیکون دست دادن): محافظت از داده در برابر «تغییر بی‌خبر (unbemerkte Veränderung)»، باز در هر سه حالت. مثال: هش یا MAC. کلمه‌ی کلیدی «unbemerkt» است: یکپارچگی همیشه جلوی تغییر را نمی‌گیرد، اما تغییر را **آشکار** می‌کند. تکمیلی: هش ساده را مهاجم پس از تغییر داده دوباره حساب می‌کند؛ MAC به کلید مخفی نیاز دارد و برای همین در برابر مهاجم محکم‌تر است.
+- **Availability، <T id="verfuegbarkeit" short />** (آیکون نمودار رو به بالا): سرویس یا داده با «کیفیت کافی (in ausreichender Qualität)» در دسترس باشد. راه نمونه: «افزونگی (die Redundanz, redundancy)»، مثلاً دو سرور به جای یکی.
+
+⚠ اسلاید ۴۶ (درس 3b) حالت سوم داده را «Data-in-Process» می‌نامد و این اسلاید «Data in Use»؛ هر دو یک معنا دارند.
+
+### اسلاید ۶۹ · Eigenschaften eines „sicheren“ Systems
+
+<De slide="69">Sicherheit ist kein quantifizierbares Maß!</De>
+
+جمله‌ی بالای اسلاید: امنیت «معیاری قابل اندازه‌گیری با عدد نیست». هیچ عددی نمی‌گوید سیستم «۸۰ درصد امن» است؛ عددهای DREAD در اسلایدهای بعد فقط برای اولویت‌بندی‌اند.
+
+جدول «ویژگی (die Eigenschaft)» و «توضیح (die Beschreibung)» شش ردیف دارد؛ کنار سه ردیف اول حرف‌های C، I و A آمده است:
+
+| ویژگی | توضیح اسلاید به فارسی |
+| --- | --- |
+| Vertraulichkeit (C) | محافظت در برابر دسترسی غیرمجاز به اطلاعات |
+| Integrität (I) | داده نباید بی‌آنکه کسی بفهمد تغییر کند |
+| Verfügbarkeit (A) | دسترسی به داده و سیستم در یک «بازه‌ی زمانی توافق‌شده (vereinbarter Zeitrahmen)» تضمین شود، مثلاً ۹۹٫۹ درصد در ماه طبق قرارداد |
+| Authentifizierung | ویژگی‌های «اصالت، قابل‌بررسی‌بودن و قابل‌اعتمادبودن (Echtheit, Überprüfbarkeit, Vertrauenswürdigkeit)» یک شیء یا شخص، از راه هویتش |
+| Autorisierung | بررسی این‌که آیا اجازه‌ی دسترسی به یک شیء وجود دارد |
+| Nicht-Abstreitbarkeit | هیچ‌کس نتواند کاری را که انجام داده «به‌ناروا انکار کند (unzulässiges Abstreiten)» |
+
+یعنی سه‌گانه‌ی CIA با سه ویژگی دیگر کامل می‌شود: <T id="authentifizierung" short />، <T id="autorisierung" short /> و <T id="nicht-abstreitbarkeit" short />. مثال برای آخری: مشتری نمی‌تواند بگوید «من این سفارش را ثبت نکردم»، چون ثبت با امضای دیجیتال یا لاگ قابل اثبات است.
+
+**برای امتحان:** شش ویژگی را با توضیح یک‌خطی آلمانی بنویس.
+
+### اسلاید ۷۰ · Bedrohungen der Eigenschaften
+
+<De slide="70">Vertraulichkeit – Information Disclosure – Verletzung der Privatsphäre oder Datenpanne</De>
+
+جدول سه ستون دارد: ویژگی، «تهدید (die Bedrohung)» و «ترجمه‌ی آلمانی (die Übersetzung)». هر ویژگی اسلاید ۶۹ یک «ضد» دارد:
+
+| ویژگی | تهدید | ترجمه‌ی اسلاید | معنی فارسی |
+| --- | --- | --- | --- |
+| Vertraulichkeit | Information Disclosure | Verletzung der Privatsphäre oder Datenpanne | افشای اطلاعات، نقض حریم خصوصی یا نشت داده |
+| Integrität | Tampering | Manipulation | دست‌کاری |
+| Verfügbarkeit | Denial of Service | Verweigerung des Dienstes | ازکارانداختن سرویس |
+| Authentifizierung | Spoofing | Identitätsverschleierung | جعل هویت |
+| Autorisierung | Elevation of privilege | Rechteausweitung | افزایش غیرمجاز سطح دسترسی |
+| Nicht-Abstreitbarkeit | Repudiation | Verleugnung | انکار |
+
+ترتیب جدول به ترتیب ویژگی‌هاست، نه به ترتیب حروف. اگر ردیف‌ها را به ترتیب Spoofing، Tampering، Repudiation، Information Disclosure، Denial of Service، Elevation of Privilege مرتب کنی، دقیقاً <T id="stride" short /> به دست می‌آید که اسلاید ۷۶ معرفی می‌کند. پس STRIDE چیزی جز «ضدِ شش ویژگی سیستم امن» نیست.
+
+**برای امتحان:** این جدول را از حفظ بنویس؛ پایه‌ی همه‌ی سؤال‌های STRIDE است.
+
+## روش کار مهاجم: مدل OWASP و زنجیره‌ی کشتار سایبری (اسلاید ۷۱ تا ۷۲)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3c، بخش ۳.۲](../ilv-03c/)
+
+### اسلاید ۷۱ · Vorgehensweise eines Angreifers – High Level Model by OWASP
+
+<De slide="71">Jeder Weg = Risiko</De>
+
+**نمودار بالا** (از نسخه‌ی آلمانی OWASP Top 10 2017) شش ستون از چپ به راست دارد:
+
+- «منابع تهدید (Bedrohungsquellen)»: دو آدمک، یعنی مهاجمان.
+- «بردارهای حمله (Angriffsvektoren)»: سه کادر «Angriff».
+- «آسیب‌پذیری‌ها (Schwachstellen)»: چهار کادر «Schwachstelle».
+- «اقدامات امنیتی (Sicherheitsmaßnahmen)»: کادرهای «Maßnahme»؛ یکی از آسیب‌پذیری‌ها هیچ اقدامی جلویش ندارد.
+- «پیامدهای فنی (technische Auswirkungen)»: استوانه‌هایی با برچسب «Ressource» و «Funktionalität».
+- «پیامدها برای شرکت (Auswirkungen auf das Unternehmen)»: سه کادر «Auswirkung».
+
+خط‌های نقطه‌چین صورتی مسیرهای ممکن را نشان می‌دهند. خط قرمز پررنگ یک حمله‌ی موفق است: از یک مهاجم، از راه یک بردار حمله، به یک آسیب‌پذیری، از کنار اقدامی که کار نکرده یا کافی نبوده، به «کارکرد (Funktionalität)» سیستم و در نهایت به یک پیامد برای شرکت. کادرهای قرمز همان عناصری‌اند که در این حمله درگیرند.
+
+**متن پایین:**
+
+- **«Angreifer»، مهاجمان** به شرکت آسیب می‌زنند و از «راه‌های حمله‌ی مختلف (unterschiedliche Angriffswege)» در یک برنامه استفاده می‌کنند.
+- **«Jeder Weg = Risiko»، هر مسیر یک ریسک است.** بعضی مسیرها آسان‌تر و بعضی سخت‌تر قابل سوءاستفاده‌اند؛ این همان «احتمال (die Wahrscheinlichkeit, likelihood)» است. ریسک مشخص هر مسیر فقط با در نظر گرفتن **همه‌ی** عوامل مربوط قابل تخمین است: مهاجم، بردار، آسیب‌پذیری، اقدام و پیامد.
+
+### اسلاید ۷۲ · Vorgehensweise eines Angreifers – Die Cyber Kill-Chain® by Lockheed Martin
+
+<De slide="72">4. Aufspüren von Sicherheitslücken (Exploitation) – Ausführung des Codes auf dem Zielsystem</De>
+
+<T id="cyber-kill-chain" short /> مدل شرکت Lockheed Martin برای روند یک حمله‌ی هدفمند است. هفت دایره‌ی رنگی با پیکان‌های خمیده از چپ به راست به هم وصل‌اند؛ شماره‌های فرد زیر و شماره‌های زوج بالای دایره‌ها نوشته شده‌اند:
+
+| # | عنوان اسلاید | توضیح اسلاید | فارسی |
+| --- | --- | --- | --- |
+| ۱ | Identifizierung des Ziels (Reconnaissance) | Aufklärung, Ziel, Identifikation und Auswahl | شناسایی: جمع‌آوری اطلاعات، تعیین و انتخاب هدف |
+| ۲ | Vorbereitung des Angriffs (Weaponization) | Wahl der Werkzeuge (z.B. Malware mit Payload) | آماده‌سازی: انتخاب ابزار، مثلاً بدافزار با «محموله (Payload)» |
+| ۳ | Durchführung des Angriffs (Delivery) | Wahl des Mediums (z.B. USB, E-Mail, Webseite) | تحویل: انتخاب رسانه، مثلاً USB، ایمیل یا وب‌سایت |
+| ۴ | Aufspüren von Sicherheitslücken (Exploitation) | Ausführung des Codes auf dem Zielsystem | بهره‌برداری: اجرای کد روی سیستم هدف |
+| ۵ | Implementierung einer Backdoor (Installation) | Installation weiterer Zugriffsmöglichkeiten | نصب «در پشتی» و راه‌های دسترسی بیشتر |
+| ۶ | Fernsteuerung des Zielsystems (Command and control) | Zugriff von außerhalb | کنترل از راه دور سیستم هدف |
+| ۷ | Zielerreichung (Actions on objective) | Zugriff von außerhalb (Exfiltrieren, Zerstören, Privilege-Eskalation) | رسیدن به هدف: بیرون‌کشیدن داده، نابودی، افزایش سطح دسترسی |
+
+مثال کوتاه: مهاجم در LinkedIn کارمندان بخش مالی را پیدا می‌کند (۱)، یک فایل Word با ماکروی مخرب می‌سازد (۲)، آن را به‌عنوان «فاکتور» ایمیل می‌کند (۳)، با باز شدن فایل کدش اجرا می‌شود (۴)، یک برنامه‌ی پنهان نصب می‌کند (۵)، این برنامه به سرور مهاجم وصل می‌شود و فرمان می‌گیرد (۶) و در پایان داده‌های مشتریان بیرون فرستاده می‌شوند (۷).
+
+⚠ عنوان آلمانی مرحله‌ی ۴، «Aufspüren von Sicherheitslücken» یعنی «ردیابی حفره‌ها»، با توضیح زیرش (اجرای کد) جور نیست؛ معنای واقعی Exploitation همان اجرای کد از راه یک حفره است. ترتیب را با نام‌های انگلیسی حفظ کن.
+
+**برای امتحان:** هفت مرحله را به ترتیب با نام انگلیسی و یک توضیح کوتاه آلمانی بنویس.
+
+## مدل‌سازی تهدید: چرا و چیست؟ (اسلاید ۷۳ تا ۷۵)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3c، بخش ۳.۳](../ilv-03c/)
+
+### اسلاید ۷۳ · Der Status-quo
+
+<De slide="73">Was können wir dagegen tun?</De>
+
+«وضع موجود (der Status quo)» در شش نکته، یعنی چرا به یک روش ساختاریافته نیاز داریم:
+
+- «تغییر دائمی چشم‌انداز تهدید (steter Wandel der Bedrohungslandschaft)»: آنچه پارسال امن بود، امسال شاید نباشد.
+- «سناریوها و بردارهای حمله‌ی پیوسته تازه»: مثلاً حمله به زنجیره‌ی تأمین نرم‌افزار که چند سال پیش نادر بود.
+- «عمل در برابر نظریه (Praxis vs. Theorie)»: آنچه در کتاب درست است، در پروژه‌ی واقعی با فشار زمان و بودجه اغلب اجرا نمی‌شود.
+- «فرایندهای توسعه‌ی گوناگون (diverse Entwicklungsprozesse)»: آبشاری، چابک، DevOps؛ یک روش امنیتی باید در همه جا بیفتد.
+- «حرفه‌ای‌شدن <T id="bedrohungsakteur" short />ها (Professionalisierung der Bedrohungsakteure)»: گروه‌های سازمان‌یافته با تقسیم کار و بودجه.
+- «بدافزار به‌عنوان سرویس به‌عنوان مدل کسب‌وکار (Malware-as-a-Service)»: مهاجم لازم نیست خودش بدافزار بنویسد؛ آن را اجاره می‌کند، مثل یک اشتراک ابری. مثال تکمیلی: گروه‌های باج‌افزار که به «همکاران» خود ابزار آماده می‌دهند و از باج سهم می‌برند.
+
+پرسش پایانی با رنگ فیروزه‌ای: «در برابرش چه کاری از دست ما برمی‌آید؟» جواب اسلاید بعد است.
+
+### اسلاید ۷۴ · Bedrohungsmodellierung als Gegengift
+
+<De slide="74">Die Bedrohungsmodellierung bietet … eine strukturierte Methodik, um hypothetische Attacken in jedem Schritt der Kill-Chain zu identifizieren</De>
+
+«مدل‌سازی تهدید به‌عنوان پادزهر (das Gegengift, antidote)». سه چیز ارائه می‌دهد:
+
+1. **یک «روش ساختاریافته (strukturierte Methodik)»** برای پیدا کردن «حمله‌های فرضی (hypothetische Attacken)» در **هر** مرحله‌ی زنجیره‌ی کشتار اسلاید ۷۲؛ تا برای هر مرحله یک مانع وجود داشته باشد.
+2. **یک «شیوه‌ی کار (Vorgehensweise)»** برای به‌کارگیری «راه‌حل‌های آزموده (bewährte Lösungen, Patterns)» به‌عنوان اقدام در جای مناسب؛ مثلاً «جریان داده از مرز اینترنت ← رمزنگاری و احراز هویت».
+3. **«تکنیک‌هایی (Techniken)»** برای اجرای سناریوهای حمله‌ی مختلف در شرایط متغیر با «اصل اگر-چنین-شود-چه (Was-wäre-wenn-Prinzip, what-if principle)»؛ مثلاً «اگر سرویس پرداخت هک شود، چه؟».
+
+### اسلاید ۷۵ · Threat Modeling
+
+<De slide="75">Die Bedrohungsmodellierung ist der Prozess, bei dem Bedrohungen für ein System identifiziert werden.</De>
+
+پنج نکته:
+
+- **«مدل تهدید (das Bedrohungsmodell, threat model)»** مجموعه‌ای از تهدیدهاست که یک سیستم را تحت تأثیر قرار می‌دهند؛ یعنی **خروجی**.
+- **«مدل‌سازی تهدید (die Bedrohungsmodellierung)»** فرایندی است که در آن تهدیدهای یک سیستم شناسایی می‌شوند؛ یعنی **کار**. (<T id="threat-modeling" short />)
+- مدل‌سازی تهدید، مثل امنیت اطلاعات به‌طور کلی، نباید «رویداد یا سرمایه‌گذاری یک‌باره (einmaliges Event / Investment)» دیده شود؛ باید در فرایند توسعه ادغام شود، مثلاً با به‌روزکردن مدل در هر تغییر معماری.
+- می‌توان آن را به‌عنوان «ابزار تحلیل (Analysetool)» برای برنامه‌ها، سیستم‌ها و فرایندهای **موجود** هم به کار برد تا «وضعیت فعلی (IST-Stand)» تهدیدها به دست آید. IST یعنی «هست»، در برابر SOLL یعنی «باید باشد».
+- به‌طور کلی چهار رویکرد هست: «دارایی‌محور (Asset-zentriert)»، «مهاجم‌محور (Angreifer-zentriert)»، «تهدیدمحور (Bedrohungen-zentriert)» و «نرم‌افزارمحور (Software-zentriert)». تفاوتشان در نقطه‌ی شروع است: از چیزی که باارزش است، از کسی که حمله می‌کند، از فهرست تهدیدهای شناخته‌شده، یا از ساختار نرم‌افزار (مثلاً نمودار جریان داده با STRIDE). جدول مثال‌ها در درس 3c است.
+
+**برای امتحان:** فرق «Bedrohungsmodell» و «Bedrohungsmodellierung» را بنویس و چهار رویکرد را نام ببر.
+
+## STRIDE و درخت حمله (اسلاید ۷۶ تا ۸۰)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3c، بخش‌های ۳.۴ تا ۳.۶](../ilv-03c/)
+
+### اسلاید ۷۶ · Threat Modeling – STRIDE – ein Modell mit 6 Kategorien
+
+<De slide="76">Stellt ein Schema zur Klassifikation von bekannten Gefahren dar</De>
+
+سه نکته درباره‌ی <T id="stride" />:
+
+- «چارچوبی برای مدل‌سازی تهدیدها (Framework zur Modellierung von Threats)»، ساخت Microsoft.
+- یک «طرح طبقه‌بندی (Schema zur Klassifikation)» برای «خطرهای شناخته‌شده (bekannte Gefahren)» ارائه می‌دهد؛ یعنی می‌گوید یک تهدید **از چه نوعی** است، نه این‌که چقدر خطرناک است (آن کار DREAD است).
+- STRIDE «سرواژه (das Akronym)» است؛ حرف اول هر کلمه روی اسلاید پررنگ است: <T id="spoofing" short />، <T id="tampering" short />، <T id="repudiation" short />، <T id="information-disclosure" short />، <T id="denial-of-service" short /> و <T id="elevation-of-privilege" short />.
+
+### اسلاید ۷۷ · Threat Modeling – STRIDE – ein Modell mit 6 Kategorien
+
+<De slide="77">„Was kann in dem System, an dem wir arbeiten, schief gehen?“</De>
+
+پرسش راهنما با رنگ فیروزه‌ای: «در سیستمی که روی آن کار می‌کنیم، چه چیزی ممکن است خراب شود؟». جدول زیرش برای هر دسته‌ی STRIDE ترجمه‌ی آلمانی و «هدف امنیتیِ مورد حمله (Angriff auf Schutzziel)» را می‌دهد:
+
+| دسته | ترجمه‌ی آلمانی | Angriff auf Schutzziel | فارسی |
+| --- | --- | --- | --- |
+| Spoofing | Identitätsverschleierung | Authentizität | جعل هویت ← اصالت |
+| Tampering | Manipulation | Integrität | دست‌کاری ← یکپارچگی |
+| Repudiation | Verleugnung | Authentizität bzw. Integrität | انکار ← اصالت یا یکپارچگی |
+| Information disclosure | Verletzung der Privatsphäre / Datenpanne | Vertraulichkeit | افشا ← محرمانگی |
+| Denial of service | Verweigerung des Dienstes | Verfügbarkeit | ازکارانداختن ← دسترس‌پذیری |
+| Elevation of Privilege | Rechteausweitung | Autorisierung | افزایش دسترسی ← مجوزدهی |
+
+⚠ دو تفاوت با اسلایدهای دیگر: (۱) این‌جا برای Spoofing «Authentizität» (اصالت، خود ویژگی) آمده، اسلاید ۷۰ «Authentifizierung» (احراز هویت، فرایند بررسی) گفته بود؛ (۲) برای Repudiation این‌جا «Authentizität bzw. Integrität» آمده، اما اسلایدهای ۷۰ و ۷۹ <T id="nicht-abstreitbarkeit" short /> می‌گویند. منطق: برای این‌که کسی نتواند انکار کند، باید ثابت شود **چه کسی** کاری را کرده (اصالت) و سابقه‌اش **تغییر نکرده** (یکپارچگی). در امتحان، اگر فقط یک جواب خواستند، «Nicht-Abstreitbarkeit» امن‌ترین است.
+
+### اسلاید ۷۸ · STRIDE – per-ELEMENT (nach Microsoft)
+
+<De slide="78">STRIDE – per-ELEMENT (nach Microsoft)</De>
+
+**نمودار بالا** یک <T id="datenflussdiagramm" short /> (DFD) ساده است: «موجودیت خارجی (External entity)» در مستطیل، «فرایند (Process)» در دایره و «محل ذخیره‌ی داده (Data store)» بین دو خط موازی؛ بین هر دو جفت دو پیکان خمیده‌ی «Data flow» در دو جهت.
+
+**راهنمای نمادها در سمت راست («Datenflussdiagramm»):** مستطیل = «Entität»، بیضی = «Prozess»، دو خط موازی = «Datenablage»، خط‌چین = «مناطق اعتماد (Vertrauenszonen)». مرز هر منطقه‌ی اعتماد همان <T id="vertrauensgrenze" short /> است؛ «جریان داده» خودش در راهنما نیامده، اما در نمودار با پیکان رسم شده است.
+
+**جدول پایین**، با X برای هر تهدیدی که برای آن نوع عنصر معنا دارد:
+
+| عنصر DFD | S | T | R | I | D | E |
+| --- | --- | --- | --- | --- | --- | --- |
+| Entität (موجودیت) | X | | X | | | |
+| Datenablage (محل ذخیره‌ی داده) | | X | X | X | X | |
+| Datenfluss (جریان داده) | | X | | X | X | |
+| Prozess (فرایند) | X | X | X | X | X | X |
+
+منطق کوتاه: موجودیت خارجی بیرون از کنترل ماست؛ فقط می‌پرسیم واقعاً همان است که ادعا می‌کند (S) و آیا می‌تواند کارش را انکار کند (R). داده‌ی در حال انتقال را می‌شود تغییر داد، شنود کرد یا قطع کرد (T، I، D). محل ذخیره همان سه را دارد و R را هم، وقتی که در آن لاگ نگه داشته می‌شود. فرایند، یعنی کدِ در حال اجرا، هر شش را دارد. «per-Element» یعنی این سؤال‌ها را برای **تک‌تک** عناصر نمودار می‌پرسی تا هیچ‌کدام از قلم نیفتد.
+
+**برای امتحان:** جدول را از حفظ بکش؛ یادیار: «فرایند همه، جریان TID، ذخیره TRID، موجودیت SR».
+
+### اسلاید ۷۹ · STRIDE – Standard Mitigationsmaßnahmen
+
+<De slide="79">Elevation of Privilege – Autorisierung – ACLs, Rollen- und Berechtigungskonzepte, Reviews, Least Privilege Prinzip</De>
+
+جدول «اقدامات کاهشی استاندارد (Standard-Mitigationsmaßnahmen)» با سه ستون: «خطر (die Gefahr, threat)»، «هدف امنیت اطلاعات (InfoSec-Ziel)» و <T id="mitigation" short />:
+
+| Threat | InfoSec-Ziel | Mitigation | توضیح فارسی |
+| --- | --- | --- | --- |
+| Spoofing | Authentizität | Kerberos-Authentifizierung, digitale Signaturen, PKIs | احراز هویت قوی؛ Kerberos پروتکل احراز هویت با بلیت در شبکه‌های ویندوزی است؛ <T id="pki" short /> هویت را با گواهی ثابت می‌کند |
+| Tampering | Integrität | ACLs, digitale Signaturen | فقط مجازها بنویسند؛ امضا تغییر را آشکار می‌کند |
+| Repudiation | Nicht-Abstreitbarkeit | Logging, digitale Signaturen | لاگ و امضا مدرک می‌سازند |
+| Information Disclosure | Vertraulichkeit | ACLs, Verschlüsselung | فقط مجازها بخوانند؛ رمزنگاری داده را برای بقیه بی‌معنا می‌کند |
+| Denial of Service | Verfügbarkeit | ACLs, Filtering, Quotas | فیلترکردن ترافیک و «سهمیه (die Quote, quota)» برای هر کاربر |
+| Elevation of Privilege | Autorisierung | ACLs, Rollen- und Berechtigungskonzepte, Reviews, Least-Privilege-Prinzip | مفهوم نقش و مجوز، بازبینی دوره‌ای حقوق، <T id="least-privilege" short /> |
+
+ACL یعنی «فهرست کنترل دسترسی (die Zugriffskontrollliste, access control list)»: برای هر منبع می‌گوید چه کسی چه کاری مجاز است. به همین دلیل در پنج ردیف از شش ردیف آمده است؛ فقط Repudiation آن را ندارد. <T id="digitale-signatur" short /> هم در سه ردیف S، T و R تکرار شده است.
+
+**برای امتحان:** برای هر حرف STRIDE یک اقدام استاندارد به آلمانی بنویس.
+
+### اسلاید ۸۰ · Threat Modeling – Weitere Frameworks
+
+<De slide="80">Attack Trees [1] – Schneier, B., 1999</De>
+
+«چارچوب‌های دیگر (weitere Frameworks)»: <T id="angriffsbaum" /> (Attack Tree) که Bruce Schneier در ۱۹۹۹ معرفی کرد. هدف مهاجم ریشه‌ی درخت است و هر شاخه یک راه رسیدن به آن. در مثال، هدف «Open Safe»، یعنی باز کردن گاوصندوق، است؛ زیر هر گره P یعنی «ممکن (possible)» و I یعنی «ناممکن (impossible)»:
+
+- **Pick Lock** (بازکردن قفل با ابزار): I
+- **Learn Combo** (فهمیدن رمز)، با دو زیرشاخه:
+  - Find Written Combo (پیدا کردن رمز نوشته‌شده): I
+  - Get Combo From Target (گرفتن رمز از صاحبش)، با چهار زیرشاخه: Threaten (تهدید): I؛ Blackmail (اخاذی): I؛ Eavesdrop (استراق سمع): گره‌ی **and** با دو فرزند، Listen to Conversation (شنیدن گفت‌وگو): P و Get Target to State Combo (وادار کردن صاحب به گفتن رمز): I؛ Bribe (رشوه): P
+- **Cut Open Safe** (بریدن گاوصندوق): P
+- **Install Improperly** (نصب نادرست گاوصندوق): I
+
+گره‌های عادی «OR» هستند: یک فرزند ممکن کافی است. Eavesdrop یک گره‌ی «AND» است: **هر دو** فرزند لازم‌اند، و چون دومی ناممکن است، کل Eavesdrop ناممکن می‌شود. پس فقط دو مسیر ممکن می‌ماند: Cut Open Safe و از راه Learn Combo ← Get Combo From Target ← Bribe. مدافع حالا می‌داند منابعش را کجا خرج کند؛ مثلاً گاوصندوق محکم‌تر و آموزش کارکنان در برابر رشوه.
+
+## ارزیابی ریسک و DREAD (اسلاید ۸۱ تا ۸۳)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3c، بخش ۳.۷](../ilv-03c/)
+
+### اسلاید ۸۱ · Risikobewertung – Pseudo-quantitative Bewertungsstrategien
+
+<De slide="81">Risiko = Eintrittswahrscheinlichkeit (Likelihood) x Schaden (Impact)</De>
+
+«ارزیابی ریسک (die Risikobewertung)» با «راهبردهای شبه‌کمّی (pseudo-quantitative Bewertungsstrategien)». «شبه» چون عددها تخمینی و ذهنی‌اند، نه اندازه‌گیری دقیق.
+
+- **فرمول:** <T id="risiko" short /> = «احتمال رخداد (die Eintrittswahrscheinlichkeit, likelihood)» × «آسیب (der Schaden, impact)». حمله‌ی محتمل با آسیب کم، و حمله‌ی نادر با آسیب فاجعه‌بار، ممکن است ریسک مشابهی داشته باشند.
+- **پله‌های احتمال طبق BSI** (اداره‌ی فدرال امنیت اطلاعات آلمان):
+  - «sehr wahrscheinlich» (خیلی محتمل): هفته‌ای یک بار یا بیشتر
+  - «wahrscheinlich» (محتمل): ماهی یک بار
+  - «möglich» (ممکن): سالی یک بار
+  - «unwahrscheinlich» (نامحتمل): هر ده سال یا کمتر
+- **سه عامل طبق NIST SP 800-30** (راهنمای ارزیابی ریسک مؤسسه‌ی ملی استاندارد آمریکا): «انگیزه و مهارت منبع تهدید (Motivation und Fertigkeit der Bedrohungsquelle)»؛ «مستقیم‌بودن و پتانسیل آسیب آسیب‌پذیری (Direktheit und Schadenspotenzial der Schwachstelle)»، یعنی آیا مستقیم از بیرون قابل سوءاستفاده است و چقدر می‌تواند آسیب بزند؛ و «میزان اثربخشی اقدامات موجود (Wirkungsgrad existierender Gegenmaßnahmen)».
+
+**برای امتحان:** فرمول ریسک و چهار پله‌ی BSI را به آلمانی بنویس.
+
+### اسلاید ۸۲ · Risikobewertung – Quantitatives Modell - DREAD
+
+<De slide="82">Gibt ein Schema zur Bewertung von Gefahren vor</De>
+
+<T id="dread" />، «مدل کمّی (quantitatives Modell)»:
+
+- «روشی برای ارزیابی خطرها (Vorgehensweise zur Bewertung von Gefahren)»، باز هم از Microsoft.
+- یک «طرح امتیازدهی (Schema zur Bewertung)» ارائه می‌دهد. فرق با STRIDE: STRIDE **دسته‌بندی** می‌کند، DREAD **امتیاز** می‌دهد.
+- سرواژه‌ی پنج عامل: Damage (آسیب)، Reproducibility (تکرارپذیری)، Exploitability (قابلیت بهره‌برداری)، Affected Users (کاربران آسیب‌دیده) و Discoverability (قابلیت کشف).
+
+⚠ عنوان «Quantitatives Modell» است، اما اسلاید ۸۱ کل این روش‌ها را «شبه‌کمّی» نامید؛ عددهای DREAD هم تخمین‌اند و دو نفر ممکن است امتیاز متفاوتی بدهند.
+
+### اسلاید ۸۳ · Risikobewertung – Quantitatives Modell - DREAD
+
+<De slide="83">E Ausnutzbarkeit (Aufwand, Know-How): 00 = Physical access is required … 10 = Attack can be exploited via Internet</De>
+
+جدول «DREAD-Risiko» با «نمونه‌ی رده‌بندی (Beispiel Einstufung)» در سه پله‌ی ۰، ۵ و ۱۰:
+
+| حرف | آلمانی اسلاید | ۰ | ۵ | ۱۰ |
+| --- | --- | --- | --- | --- |
+| D | Schadenspotential (پتانسیل آسیب) | هیچ دارایی‌ای آسیب نمی‌بیند | بعضی دارایی‌ها خوانده می‌شوند | همه‌ی دارایی‌ها لو می‌روند |
+| R | Reproduzierbarkeit (تکرارپذیری) | دسترسی فیزیکی لازم است | یک برنامه‌نویس ماهر می‌تواند تکرارش کند | تکرارش آسان است |
+| E | Ausnutzbarkeit (Aufwand, Know-How) | دسترسی فیزیکی لازم است | دسترسی از شبکه‌ی محلی (LAN) لازم است | از اینترنت قابل بهره‌برداری است |
+| A | Anzahl der betroffenen Benutzer | هیچ کاربری | کمتر از ۵۰٪ کاربران | بیش از ۵۰٪ کاربران |
+| D | Auffindbarkeit (قابلیت کشف) | N/A (قابل اعمال نیست) | آسیب‌پذیری منتشر نشده | آسیب‌پذیری منتشر شده |
+
+جهت مقیاس را به خاطر بسپار: عدد **بالاتر** یعنی ریسک بالاتر؛ یعنی آسیب بیشتر، یا حمله‌ای **آسان‌تر**، دورتر و شناخته‌شده‌تر. «Aufwand, Know-How» کنار E یعنی این عامل تلاش و دانش لازم مهاجم را می‌سنجد. امتیاز نهایی هر تهدید، طبق جدول مثال اسلاید ۸۷، میانگین این پنج عدد است.
+
+**برای امتحان:** پنج عامل را با پله‌های ۰ و ۱۰ هر کدام بنویس.
+
+## مثال کاربردی: از معماری تا اقدام کاهشی (اسلاید ۸۴ تا ۸۸)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3c، بخش ۳.۸](../ilv-03c/)
+
+### اسلاید ۸۴ · Threat Modeling Anwendungsbeispiel – Architektur
+
+<De slide="84">Threat Modeling Anwendungsbeispiel – Architektur</De>
+
+گام اول مثال: «معماری (die Architektur)». دو ناحیه:
+
+- **کادر «Microsoft Azure»** (با آیکون ابر): یک «Storage» (فضای ذخیره‌سازی ابری) که با پیکان دوطرفه به یک «Proxy» وصل است.
+- **کادر آبی «Datacenter»** (با آیکون قفل، یعنی دیتاسنتر خود شرکت): یک «Application» که با پیکان دوطرفه به یک «Database» از نوع SQL وصل است.
+
+Proxy در Azure با پیکان دوطرفه به Application در دیتاسنتر وصل است، و از «Internet» (ابر پایین) یک پیکان یک‌طرفه به Application می‌رسد؛ یعنی کاربران از اینترنت به برنامه وصل می‌شوند. این نمودار هنوز «تصویر معماری» است؛ تهدیدها را نمی‌شود مستقیم از آن خواند، برای همین گام بعد آن را به DFD تبدیل می‌کند.
+
+### اسلاید ۸۵ · Threat Modeling Anwendungsbeispiel – Datenflussdiagram (DFD)
+
+<De slide="85">Datenflussdiagram (DFD)</De>
+
+همان معماری در «Microsoft Threat Modeling Tool» (منبع [9] پایین اسلاید) به <T id="datenflussdiagramm" short /> تبدیل شده است:
+
+- **چپ، داخل خط‌چین قرمز «Vendor Trust Boundary»** (مرز اعتماد فروشنده، یعنی Azure): «Cloud Storage» و «Web Service» (همان Proxy)، با دو جریان HTTPS در دو جهت.
+- **راست، داخل خط‌چین قرمز «Corporate Trust Boundary»** (مرز اعتماد شرکت): «Web Application» و «SQL Database»، با دو جریان JDBC (رابط جاوا برای اتصال به پایگاه داده).
+- **وسط، خط‌چین قرمز منحنی «Internet Boundary»** (مرز اینترنت) که بین دو ناحیه می‌گذرد.
+- **②:** Web Application و Web Service با دو جریان **HTTP**، یعنی رمزنشده، که از مرز اینترنت عبور می‌کنند.
+- **①:** «Human User» (کاربر انسانی) پایین تصویر، بیرون از هر دو مرز، با دو جریان HTTPS به Web Application.
+- دو کادر خالی و تار بالای هر ناحیه احتمالاً عناصر حذف‌شده یا تزئینی‌اند و در تحلیل نقشی ندارند.
+
+<T id="vertrauensgrenze" short />‌ها جایی‌اند که سطح اعتماد عوض می‌شود؛ جریان ② هم از مرز می‌گذرد و هم رمزنشده است. همین نکته در اسلاید ۸۷ آن را به خطرناک‌ترین نقطه تبدیل می‌کند.
+
+### اسلاید ۸۶ · Threat Modeling Anwendungsbeispiel – STRIDE
+
+<De slide="86">Data flowing across HTTP may be sniffed by an attacker.</De>
+
+جدول «STRIDE» برای دو تعامل شماره‌دار، با ستون‌های ID، Interaction، Threat، Category و Description:
+
+| ID | تعامل | تهدید | دسته | توضیح اسلاید به فارسی |
+| --- | --- | --- | --- | --- |
+| ۱ | ① کاربر به برنامه | جریان HTTPS ممکن است قطع شود | Denial of Service | یک عامل خارجی جریان داده‌ی عبوری از مرز اعتماد را، در هر جهت، قطع می‌کند |
+| ۲ | ① کاربر به برنامه | جعل کاربر انسانی به‌عنوان موجودیت مقصد خارجی | Spoofing | مهاجم خودش را جای کاربر جا می‌زند و داده به جای کاربر به دست او می‌رسد |
+| ۳ | ① کاربر به برنامه | کاربر ممکن است دریافت داده را انکار کند | Repudiation | کاربر ادعا می‌کند داده‌ای از فرایند آن سوی مرز اعتماد دریافت نکرده است |
+| ۴ | ② برنامه به پراکسی | «حمله‌ی تکرار (Replay Attack)» | Tampering | بسته‌ها یا پیام‌های بدون «شماره‌ی ترتیب (sequence number)» یا «مهر زمان (timestamp)» گرفته و دوباره فرستاده می‌شوند |
+| ۵ | ② برنامه به پراکسی | «شنود جریان داده (Data Flow Sniffing)» | Information Disclosure | داده‌ای که روی HTTP جریان دارد، ممکن است شنود شود |
+
+دقت کن: تهدیدهای ۲ و ۳ برای کاربر انسانی دقیقاً S و R هستند، همان دو حرفی که جدول اسلاید ۷۸ برای «Entität» علامت زده است؛ و تهدیدهای ۱، ۴ و ۵ روی جریان داده‌اند و در T، I و D قرار می‌گیرند. یعنی مثال دقیقاً STRIDE-per-Element را اجرا کرده است. مثال حمله‌ی تکرار: مهاجم پیام «۱۰۰ یورو به حساب X بریز» را ضبط و ده بار دیگر می‌فرستد.
+
+### اسلاید ۸۷ · Threat Modeling Anwendungsbeispiel – DREAD
+
+<De slide="87">DREAD … Rating (Sort)</De>
+
+همان پنج تهدید، حالا با امتیاز DREAD. پیکان آبی «Sort» بالای ستون Rating یعنی جدول بر اساس امتیاز **از بزرگ به کوچک** مرتب شده است؛ برای همین ترتیب ID دیگر ۱ تا ۵ نیست:
+
+| ID | تهدید | دسته | D | R | E | A | D | Rating |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ۵ | Data Flow Sniffing | Information Disclosure | ۱۰ | ۱۰ | ۱۰ | ۱۰ | ۰ | ۸ |
+| ۴ | Replay Attacks | Tampering | ۱۰ | ۱۰ | ۵ | ۵ | ۵ | ۷ |
+| ۱ | Data Flow HTTPS Is Potentially Interrupted | Denial of Service | ۰ | ۰ | ۵ | ۵ | ۵ | ۵ |
+| ۲ | Spoofing of the Human User | Spoofing | ۵ | ۰ | ۰ | ۱۰ | ۵ | ۴ |
+| ۳ | Human User Potentially Denies Receiving Data | Repudiation | ۰ | ۵ | ۵ | ۵ | ۵ | ۴ |
+
+Rating میانگین پنج عدد است: برای ردیف ۵، (۱۰+۱۰+۱۰+۱۰+۰) ÷ ۵ = ۸؛ برای ردیف ۴، (۱۰+۱۰+۵+۵+۵) ÷ ۵ = ۷. دو ردیف بالا با **کادر قرمز** مشخص شده‌اند: پرخطرترین تهدیدها، و هر دو روی تعامل ②، یعنی همان HTTP رمزنشده از مرز اینترنت.
+
+⚠ ردیف ۱ با قاعده‌ی میانگین نمی‌خواند: (۰+۰+۵+۵+۵) ÷ ۵ = ۳، نه ۵. چهار ردیف دیگر دقیقاً میانگین‌اند. احتمالاً اشتباه تایپی است؛ در درس 3c به‌عنوان سؤال باز آمده است. در امتحان روش میانگین را بنویس.
+
+### اسلاید ۸۸ · Threat Modeling Anwendungsbeispiel – Mitigationsmaßnahmen
+
+<De slide="88">Mitigation techniques: Authorization · Privacy-enhanced protocols · Encryption · Protect secrets · Don't store secrets</De>
+
+گام آخر: «اقدامات کاهشی (Mitigationsmaßnahmen)»، فقط برای دو تهدید پرخطر، در دو ستون:
+
+**Information Disclosure:** طبق تعریف اسلاید وقتی رخ می‌دهد که کاربران مخرب اطلاعاتی را ببینند که برایشان در نظر گرفته نشده؛ آن‌ها حقوق دسترسی را «می‌دزدند» تا آن محتوا را ببینند. پنج تکنیک:
+
+1. «مجوزدهی (Authorization)»: فقط مجازها بخوانند.
+2. «پروتکل‌های حافظ حریم خصوصی (privacy-enhanced protocols)»: مثلاً TLS به جای HTTP.
+3. «رمزنگاری (Encryption)».
+4. «محافظت از اسرار (protect secrets)»: کلیدها و رمزها در گاوصندوق کلید، نه در کد.
+5. «اسرار را ذخیره نکن (don't store secrets)»: چیزی که نگه داشته نشود، لو هم نمی‌رود؛ مثلاً به جای رمز عبور فقط هش آن، یا به جای شماره‌ی کارت فقط یک توکن.
+
+**Tampering:** طبق تعریف اسلاید وقتی است که مهاجمان به فایل‌ها دسترسی پیدا کنند و آن‌ها را تغییر دهند یا پاک کنند؛ معمولاً وقتی حقوق دسترسی ضعیف تخصیص داده شده باشد. پنج تکنیک:
+
+1. «مجوزدهی مناسب (appropriate authorization)».
+2. «کدهای احراز اصالت پیام (Message Authentication Codes, MAC)»: یک برچسب با کلید مخفی که هر تغییری در پیام را آشکار می‌کند، مثل HMAC.
+3. «فهرست‌های کنترل دسترسی (Access Control Lists, ACL)».
+4. «امضای دیجیتال (digital signatures)».
+5. «پروتکل‌های مقاوم در برابر دست‌کاری (tamper-resistant protocols)»: پروتکل‌هایی که یکپارچگی هر پیام را خودشان تضمین می‌کنند، مثل TLS.
+
+ستون Tampering بیشتر از «فایل‌ها» حرف می‌زند، در حالی که تهدید ۴ حمله‌ی تکرار روی جریان داده است. در عمل یک تغییر هر دو تهدید را تا حد زیادی حل می‌کند: تبدیل ارتباط ② به HTTPS یا mTLS؛ برای حمله‌ی تکرار در سطح برنامه هم شماره‌ی ترتیب، مهر زمان یا Nonce لازم است (درس 3c).
+
+**برای امتحان:** کل زنجیره‌ی مثال را به ترتیب توضیح بده: Architektur ← DFD ← STRIDE ← DREAD ← Mitigation.
+
+## PASTA و پایان (اسلاید ۸۹ تا ۹۳)
+جمع‌بندی مفهومی، واژه‌ها و آزمون این بخش: [درس 3c، بخش ۳.۹](../ilv-03c/)
+
+### اسلاید ۸۹ · PASTA
+
+<De slide="89">PASTA</De>
+
+صفحه‌ی جداکننده برای چارچوب <T id="pasta" />. نام کامل از منبع اسلاید ۹۱: «Process for Attack Simulation and Threat Analysis»، یعنی «فرایند شبیه‌سازی حمله و تحلیل تهدید».
+
+### اسلاید ۹۰ · Threat Modeling – Weitere Frameworks
+
+<De slide="90">Stage I - Define objectives … Stage VII - Risk and Impact Analysis</De>
+
+هفت «مرحله (Stage)» با شماره‌ی رومی:
+
+1. **Stage I – Define objectives:** تعریف اهداف کسب‌وکار و امنیت؛ چه چیزی برای شرکت مهم است؟
+2. **Stage II – Define technical scope:** تعیین دامنه‌ی فنی؛ کدام سرورها، شبکه‌ها و نرم‌افزارها جزو برنامه‌اند؟
+3. **Stage III – Application Decomposition:** «تجزیه‌ی برنامه»؛ رسم DFD، مرزهای اعتماد، کاربران، نقش‌ها و دارایی‌ها.
+4. **Stage IV – Threat Analysis:** تحلیل تهدید؛ چه کسانی با چه انگیزه‌ای و چه سناریوهایی؟
+5. **Stage V – Vulnerability and weakness analysis:** تحلیل آسیب‌پذیری و ضعف؛ CVE و CWE و امتیاز CVSS.
+6. **Stage VI – Attack modeling:** مدل‌سازی حمله؛ سطح حمله، درخت حمله و مسیرهای حمله.
+7. **Stage VII – Risk and Impact Analysis:** تحلیل ریسک و اثر کسب‌وکاری، و راهبرد کاهش.
+
+منبع [1] پایین اسلاید، صفحه‌ی Threat Modeling در «Handbook» عمومی GitLab است؛ یعنی GitLab خودش از PASTA استفاده می‌کند. ویژگی اصلی: PASTA «ریسک‌محور» است؛ از اهداف کسب‌وکار شروع و به ریسک کسب‌وکار ختم می‌شود، و ابزارهای دیگر را در خودش جا می‌دهد: DFD در مرحله‌ی III، درخت حمله در مرحله‌ی VI و امتیازدهی ریسک در مرحله‌ی VII.
+
+**برای امتحان:** هفت مرحله را به ترتیب نام ببر و فرق PASTA با STRIDE را در یک جمله بگو: STRIDE طرح دسته‌بندی است، PASTA یک فرایند کامل ریسک‌محور.
+
+### اسلاید ۹۱ · PASTA (Prozessdiagramm, ohne Titel)
+
+<De slide="91">Define the Objectives → … → Risk & Impact Analysis</De>
+
+این اسلاید عنوان ندارد و فقط یک نمودار بزرگ از شرکت VerSprite (سازنده‌ی PASTA) است؛ لینک PDF منبع پایین اسلاید آمده است. متن نمودار در PDF ریز است؛ ساختارش این است: هفت ستون، یکی برای هر مرحله، از چپ به راست با پیکان به هم وصل. هر ستون از بالا به پایین:
+
+- یک آیکون و نام مرحله: «Define the Objectives»، «Define the Technical Scope»، «Decompose the Application»، «Analyze the Threats»، «Vulnerabilities & Weaknesses Analysis»، «Model the Attacks»، «Risk & Impact Analysis».
+- یک کادر «INPUT»: سندهایی که مرحله لازم دارد، مثلاً برای مرحله‌ی I سندهای نیازمندی کسب‌وکار و سیاست‌های امنیتی، و برای مرحله‌ی V گزارش‌های ارزیابی آسیب‌پذیری و استانداردهای CWE، CVE و CVSS.
+- یک کادر آبی با فعالیت‌های شماره‌دار، مثلاً مرحله‌ی I: تعریف اهداف کسب‌وکار، الزامات امنیتی و انطباق، و یک «تحلیل اولیه‌ی اثر بر کسب‌وکار (Business Impact Analysis, BIA)»؛ مرحله‌ی III: رسم DFD و مرزهای اعتماد، شناسایی کاربران و نقش‌ها، دارایی‌ها و نقاط ورود داده؛ مرحله‌ی VI: شناسایی <T id="angriffsflaeche" short />، ساخت درخت حمله و یافتن مسیرهای حمله.
+- یک کادر «OUTPUT»: نتیجه‌ی مرحله، که ورودی مرحله‌های بعد می‌شود؛ مثلاً گزارش BIA از مرحله‌ی I در مرحله‌ی VII دوباره استفاده می‌شود.
+
+پیام نمودار: هر مرحله ورودی مشخص و خروجی مشخص دارد و خروجی‌ها به هم زنجیر می‌شوند؛ برای همین PASTA یک **فرایند** است. فعالیت‌های همه‌ی مرحله‌ها در جدول درس 3c آمده است.
+
+### اسلاید ۹۲ · Empfohlene Unterlagen
+
+<De slide="92">Empfohlene Unterlagen – Threat Modeling</De>
+
+«منابع پیشنهادی (empfohlene Unterlagen)» برای Threat Modeling، شش لینک:
+
+- راهنمای شروع Microsoft Threat Modeling Tool، همان ابزار اسلاید ۸۵.
+- مقاله‌ی مجله‌ی MSDN (نوامبر ۲۰۰۶) درباره‌ی کشف نقص‌های طراحی امنیتی با روش STRIDE.
+- وبلاگ SEI دانشگاه Carnegie Mellon: «Threat Modeling: 12 Available Methods»، مروری بر دوازده روش، از جمله STRIDE، PASTA و درخت حمله.
+- وبلاگ ISC2 (۲۰۲۰) درباره‌ی روش MITRE برای یافتن تهدیدها و گنجاندن اقدامات متقابل.
+- صفحه‌ی «Threat Modeling Process» در OWASP، بخش «گام ۲: تعیین و رتبه‌بندی تهدیدها».
+- یک گزارش PDF از MITRE درباره‌ی مدل‌سازی تهدید سایبری.
+
+برای امتحان لازم نیست لینک‌ها را بلد باشی؛ مقاله‌ی MSDN درباره‌ی STRIDE و صفحه‌ی OWASP برای مطالعه‌ی بیشتر از همه نزدیک‌تر به محتوای اسلایدها هستند.
+
+### اسلاید ۹۳ · Fragen?
+
+<De slide="93">Fragen?</De>
+
+پایان LV 3: «Fragen?» یعنی «سؤالی هست؟». این اسلاید محتوای درسی تازه‌ای ندارد. برای مرور، آزمون‌های [درس 3b](../ilv-03b/) و [درس 3c](../ilv-03c/) را کار کن.
