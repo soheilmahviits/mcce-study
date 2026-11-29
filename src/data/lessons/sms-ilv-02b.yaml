@@ -1,0 +1,483 @@
+lesson: sms-ilv-02b
+course: sms
+title: "LV 2b – Encoding und Kryptographie: Hashfunktionen, symmetrische und asymmetrische Verschlüsselung"
+source: "02_LV.pdf (Secure Microservices ILV, LV 2), Folien 51–71"
+examLang: de
+
+terms:
+  - id: bit
+    de: "das Bit, -s"
+    en: "bit"
+    fa: "بیت"
+    note_fa: "کوچک‌ترین واحد اطلاعات در رایانه؛ فقط یکی از دو مقدار ۰ یا ۱ را دارد."
+    slide: 53
+  - id: byte
+    de: "das Byte, -s"
+    en: "byte"
+    fa: "بایت"
+    note_fa: "هشت بیت پشت سر هم، مثل `01001000`؛ ۲۵۶ مقدار ممکن (۰ تا ۲۵۵). در ASCII هر حرف یک بایت است."
+    slide: 53
+  - id: ascii
+    de: "der ASCII-Code, -s"
+    en: "ASCII (American Standard Code for Information Interchange)"
+    fa: "کد ASCII"
+    note_fa: "جدولی که به هر حرف و علامت یک عدد می‌دهد؛ مثلاً H = 72 = `01001000`. کدهای ۰ تا ۳۱ کاراکترهای کنترلی و غیرقابل‌چاپ‌اند."
+    slide: 54
+  - id: hexadezimal
+    de: "die Hexadezimaldarstellung, -en"
+    en: "hexadecimal (hex)"
+    fa: "نمایش مبنای شانزده (هگز)"
+    note_fa: "هر چهار بیت با یک رقم از 0 تا 9 و a تا f نشان داده می‌شود؛ پس هر بایت دقیقاً دو رقم هگز است، مثلاً H = `48`."
+    slide: 53
+  - id: encoding
+    de: "das Encoding, -s / die Kodierung, -en"
+    en: "encoding"
+    fa: "کدگذاری"
+    note_fa: "نمایش همان داده در قالبی دیگر، بدون کلید و کاملاً برگشت‌پذیر؛ هدف: قابل‌استفاده، خوانا و قابل‌انتقال‌کردن داده، نه پنهان‌کردن آن."
+    slide: 55
+  - id: base64
+    de: "das Base64, –"
+    en: "Base64"
+    fa: "کدگذاری Base64"
+    note_fa: "هر سه بایت (۲۴ بیت) به چهار بخش ۶ بیتی تقسیم و با ۶۴ کاراکتر قابل‌چاپ (A–Z، a–z، 0–9، + و /) نوشته می‌شود؛ = برای پرکردن. «Hello World!» می‌شود `SGVsbG8gV29ybGQh`."
+    slide: 53
+  - id: html-entity
+    de: "die HTML-Entity, -s"
+    en: "HTML entity"
+    fa: "موجودیت HTML"
+    note_fa: "نوشتن کاراکترهای ویژه‌ی HTML به شکل بی‌خطر، مثلاً `<` به شکل `&lt;`؛ تا مرورگر متن کاربر را کد اجرا نکند."
+    slide: 55
+  - id: kryptographie
+    de: "die Kryptographie, –"
+    en: "cryptography"
+    fa: "رمزنگاری"
+    note_fa: "دانش روش‌هایی مثل هش، رمزگذاری و امضا برای تأمین محرمانگی، یکپارچگی، اصالت و انکارناپذیری."
+    slide: 58
+  - id: authentizitaet
+    de: "die Authentizität, –"
+    en: "authenticity"
+    fa: "اصالت"
+    note_fa: "اطمینان از اینکه داده واقعاً از همان فرستنده‌ای آمده که ادعا می‌کند."
+    slide: 58
+  - id: nicht-abstreitbarkeit
+    de: "die Nicht-Abstreitbarkeit, –"
+    en: "non-repudiation"
+    fa: "انکارناپذیری"
+    note_fa: "فرستنده بعداً نمی‌تواند انکار کند که پیام را فرستاده است؛ معمولاً با امضای دیجیتال."
+    slide: 58
+  - id: hashfunktion
+    de: "die Hashfunktion, -en"
+    en: "hash function"
+    fa: "تابع هش (تابع درهم‌ساز)"
+    note_fa: "ورودی با هر اندازه می‌گیرد و خروجی با اندازه‌ی ثابت می‌دهد؛ «اثر انگشت دیجیتال». بدون کلید، یک‌طرفه و مقاوم در برابر برخورد."
+    slide: 59
+  - id: hashwert
+    de: "der Hashwert, -e"
+    en: "hash value / digest"
+    fa: "مقدار هش"
+    note_fa: "خروجی تابع هش؛ طول ثابت دارد، مثلاً MD5 برابر ۱۲۸ بیت (۳۲ رقم هگز) و SHA-1 برابر ۱۶۰ بیت (۴۰ رقم هگز)."
+    slide: 59
+  - id: einwegfunktion
+    de: "die Einwegfunktion, -en"
+    en: "one-way function"
+    fa: "تابع یک‌طرفه"
+    note_fa: "محاسبه در یک جهت آسان است، اما برگرداندن خروجی به ورودی عملاً ناممکن."
+    slide: 59
+  - id: kollisionssicherheit
+    de: "die Kollisionssicherheit, –"
+    en: "collision resistance"
+    fa: "مقاومت در برابر برخورد"
+    note_fa: "عملاً نباید بتوان دو ورودی متفاوت پیدا کرد که هش یکسان دارند. برای MD5 و SHA-1 این ویژگی شکسته شده است."
+    slide: 59
+  - id: verschluesselung
+    de: "die Verschlüsselung, -en"
+    en: "encryption"
+    fa: "رمزگذاری"
+    note_fa: "تبدیل متن آشکار به متن رمزشده با یک کلید؛ بدون کلید درست، برگرداندن عملاً ناممکن است. هدف اصلی: محرمانگی."
+    slide: 60
+  - id: schluessel
+    de: "der Schlüssel, -"
+    en: "key"
+    fa: "کلید"
+    note_fa: "رشته‌ای از بیت‌ها که فقط طرف‌های مجاز دارند و الگوریتم رمزگذاری با آن کار می‌کند؛ الگوریتم عمومی است، امنیت در کلید است."
+    slide: 60
+  - id: klartext
+    de: "der Klartext, -e"
+    en: "plaintext"
+    fa: "متن آشکار"
+    note_fa: "داده‌ی اصلی پیش از رمزگذاری یا پس از رمزگشایی؛ در اسلاید ۶۱: Hello1."
+    slide: 61
+  - id: geheimtext
+    de: "der Geheimtext, -e / das Chiffrat, -e"
+    en: "ciphertext"
+    fa: "متن رمزشده"
+    note_fa: "خروجی رمزگذاری؛ در اسلاید‌ها با واژه‌ی انگلیسی Ciphertext آمده است."
+    slide: 61
+  - id: symmetrische-verschluesselung
+    de: "die symmetrische Verschlüsselung, -en"
+    en: "symmetric encryption"
+    fa: "رمزگذاری متقارن"
+    note_fa: "رمزگذاری و رمزگشایی با یک کلید مشترک. مزیت: سریع. چالش: تبادل کلید و پس‌گرفتن کلید."
+    slide: 60
+  - id: schluesselaustausch
+    de: "der Schlüsselaustausch, -e"
+    en: "key exchange"
+    fa: "تبادل کلید"
+    note_fa: "رساندن کلید مشترک به طرف مقابل از راهی امن؛ مشکل اصلی رمزگذاری متقارن و نقطه‌ی قوت رمزگذاری نامتقارن."
+    slide: 60
+  - id: stream-cipher
+    de: "die Stromchiffre, -n (Stream Cipher)"
+    en: "stream cipher"
+    fa: "رمز جریانی"
+    note_fa: "داده را بیت به بیت یا بایت به بایت با یک جریان کلید ترکیب می‌کند، معمولاً با XOR؛ مثال اسلاید: RC4."
+    slide: 60
+  - id: block-cipher
+    de: "die Blockchiffre, -n (Block Cipher)"
+    en: "block cipher"
+    fa: "رمز قطعه‌ای"
+    note_fa: "متن آشکار را به قطعه‌های هم‌اندازه تقسیم و هر قطعه را رمز می‌کند؛ مثال‌های اسلاید: DES، 3DES و AES."
+    slide: 60
+  - id: xor
+    de: "die XOR-Verknüpfung, -en (exklusives Oder)"
+    en: "XOR (exclusive or)"
+    fa: "یای انحصاری (XOR)"
+    note_fa: "عمل بیتی: اگر دو بیت متفاوت باشند ۱، اگر یکسان باشند ۰. دو بار XOR با همان کلید مقدار اول را برمی‌گرداند. در اسلاید ۶۱ با نماد ⊕."
+    slide: 61
+  - id: aes
+    de: "der Advanced Encryption Standard (AES), –"
+    en: "AES (Advanced Encryption Standard)"
+    fa: "استاندارد رمزگذاری پیشرفته (AES)"
+    note_fa: "رایج‌ترین رمز قطعه‌ای متقارن امروز؛ قطعه‌های ۱۲۸ بیتی و کلید ۱۲۸، ۱۹۲ یا ۲۵۶ بیتی. جانشین DES."
+    slide: 60
+  - id: ecb-modus
+    de: "der ECB-Modus (Electronic Code Book), –"
+    en: "ECB mode (electronic code book)"
+    fa: "حالت ECB"
+    note_fa: "هر قطعه مستقل و با همان کلید رمز می‌شود؛ پس قطعه‌های آشکار یکسان، قطعه‌های رمزشده‌ی یکسان می‌دهند و الگو پیدا می‌ماند (پنگوئن اسلاید ۶۴)."
+    slide: 63
+  - id: initialisierungsvektor
+    de: "der Initialisierungsvektor (IV), -en"
+    en: "initialization vector (IV)"
+    fa: "بردار آغازین (IV)"
+    note_fa: "مقدار تصادفی و غیرسری که با قطعه‌ی اول ترکیب می‌شود؛ در حالت زنجیره‌ای اسلاید ۶۵ (CBC) هر قطعه هم با قطعه‌ی رمزشده‌ی قبلی XOR می‌شود."
+    slide: 65
+  - id: asymmetrische-verschluesselung
+    de: "die asymmetrische Verschlüsselung, -en"
+    en: "asymmetric (public-key) encryption"
+    fa: "رمزگذاری نامتقارن (کلید عمومی)"
+    note_fa: "یک جفت کلید: کلید عمومی و کلید خصوصی. مزیت: تبادل کلید ساده. عیب: کند و مدیریت کلید."
+    slide: 66
+  - id: oeffentlicher-schluessel
+    de: "der öffentliche Schlüssel, - (Public Key)"
+    en: "public key"
+    fa: "کلید عمومی"
+    note_fa: "از کلید خصوصی مشتق می‌شود و می‌تواند به همه داده شود؛ با آن برای صاحبش رمزگذاری می‌کنند یا امضای او را بررسی می‌کنند."
+    slide: 66
+  - id: privater-schluessel
+    de: "der private Schlüssel, - (Private Key)"
+    en: "private key"
+    fa: "کلید خصوصی"
+    note_fa: "فقط نزد صاحبش می‌ماند؛ با آن پیام‌هایی را که با کلید عمومی‌اش رمز شده‌اند باز می‌کند یا امضا می‌سازد."
+    slide: 66
+  - id: rsa
+    de: "das RSA-Verfahren, –"
+    en: "RSA (Rivest–Shamir–Adleman)"
+    fa: "الگوریتم RSA"
+    note_fa: "شناخته‌شده‌ترین الگوریتم نامتقارن، بر پایه‌ی دشواری تجزیه‌ی عددهای بسیار بزرگ؛ در این اسلایدها نامش نیامده و برای شناخت عمومی اضافه شده است."
+  - id: sitzungsschluessel
+    de: "der Sitzungsschlüssel, - (Session Key)"
+    en: "session key"
+    fa: "کلید نشست"
+    note_fa: "کلید متقارن موقتی که فقط برای یک ارتباط ساخته می‌شود؛ در اسلاید ۶۸ Alice آن را با کلید عمومی Bob رمز و ارسال می‌کند."
+    slide: 68
+  - id: hybride-verschluesselung
+    de: "die hybride Verschlüsselung, -en"
+    en: "hybrid encryption"
+    fa: "رمزگذاری ترکیبی"
+    note_fa: "کلید نشست با روش نامتقارن منتقل می‌شود و داده‌ی اصلی با روش متقارن سریع رمز می‌شود؛ راه‌حل اسلاید ۶۸ همین است، هرچند این نام در اسلاید نیامده."
+    slide: 68
+
+questions:
+  - id: tf-01
+    type: tf
+    q: "Die Binär-, Hex- und Base64-Darstellung von „Hello World!“ enthalten dieselbe Information, nur unterschiedlich kodiert."
+    answer: true
+    explain_fa: "اسلاید ۵۳ همان متن را در چهار قالب نشان می‌دهد: متن، دودویی، [[hexadezimal]] و [[base64]]. این همان [[encoding]] است: داده عوض نمی‌شود، فقط شکل نوشتنش."
+    group: encoding
+    slide: 53
+
+  - id: tf-02
+    type: tf
+    q: "Base64 ist ein Verschlüsselungsverfahren, weil der Klartext ohne Schlüssel nicht lesbar ist."
+    answer: false
+    correction: "Base64 ist ein Encoding: Es verwendet keinen Schlüssel, und jeder kann die Daten ohne Geheimnis wieder dekodieren."
+    explain_fa: "[[base64]] فقط هر ۶ بیت را با یک حرف قابل‌چاپ می‌نویسد. هر کسی با یک ابزار ساده مثل CyberChef آن را برمی‌گرداند. پس هیچ محرمانگی‌ای نمی‌دهد."
+    why_tempting_fa: "رشته‌ای مثل `SGVsbG8gV29ybGQh` برای انسان ناخواناست و «رمزی» به نظر می‌رسد؛ اما ناخوانا بودن با رمزگذاری‌شده بودن فرق دارد."
+    group: encoding
+    slide: 53
+
+  - id: tf-03
+    type: tf
+    q: "Wird `<script>` als HTML-Entity zu `&lt;script&gt;` kodiert, kann Encoding auch einem Sicherheitszweck dienen."
+    answer: true
+    explain_fa: "اسلاید ۵۵ با علامت سؤال «امنیت؟» را هم جزو دلایل [[encoding]] می‌آورد. با [[html-entity]] مرورگر متن ورودی کاربر را به شکل متن نشان می‌دهد و آن را کد اجرا نمی‌کند."
+    group: encoding
+    slide: 55
+
+  - id: tf-04
+    type: tf
+    q: "Kryptographische Verfahren dienen laut Folie der Sicherstellung von Vertraulichkeit, Integrität, Authentizität und Nicht-Abstreitbarkeit."
+    answer: true
+    explain_fa: "اسلاید ۵۸ همین چهار هدف را برای [[kryptographie]] می‌آورد: دو هدف از [[cia-triade]] ([[vertraulichkeit]] و [[integritaet]]) به‌علاوه‌ی [[authentizitaet]] و [[nicht-abstreitbarkeit]]. دسترس‌پذیری در این فهرست نیست."
+    slide: 58
+
+  - id: tf-05
+    type: tf
+    q: "Eine Hashfunktion erzeugt einen Hashwert, dessen Länge von der Größe der Eingabe abhängt."
+    answer: false
+    correction: "Eine Hashfunktion nimmt einen Input beliebiger Größe und berechnet einen Hashwert fixer Größe."
+    explain_fa: "چه یک کلمه بدهی و چه یک فایل ده‌گیگابایتی، [[hashwert]] مثلاً با SHA-256 همیشه ۲۵۶ بیت است. برای همین به آن «اثر انگشت» می‌گویند."
+    why_tempting_fa: "در رمزگذاری و کدگذاری، خروجی با بزرگ‌تر شدن ورودی بزرگ‌تر می‌شود؛ هش این‌طور نیست."
+    group: hash
+    slide: 59
+
+  - id: tf-06
+    type: tf
+    q: "Hashfunktionen sind Einwegfunktionen: Aus dem Hashwert lässt sich die ursprüngliche Eingabe praktisch nicht berechnen."
+    answer: true
+    explain_fa: "[[hashfunktion]] یک [[einwegfunktion]] است. هیچ کلیدی برای «رمزگشایی» هش وجود ندارد؛ فقط می‌توان ورودی‌های حدسی را هش کرد و مقایسه کرد."
+    group: hash
+    slide: 59
+
+  - id: tf-07
+    type: tf
+    q: "MD5 und SHA1 gelten laut Folie als sichere Hashverfahren für neue Anwendungen."
+    answer: false
+    correction: "Die Folie nennt die Verwendung unsicherer Methoden wie MD5 und SHA1 als Problem in der Praxis; für beide sind Kollisionen bekannt."
+    explain_fa: "برای MD5 و SHA-1 [[kollisionssicherheit]] شکسته شده است: می‌توان دو فایل متفاوت با هش یکسان ساخت. امروز از خانواده‌ی SHA-2 (مثلاً SHA-256) یا SHA-3 استفاده می‌شود."
+    why_tempting_fa: "مقدارهای MD5 و SHA1 در همان اسلاید به‌عنوان مثال آمده‌اند و هنوز در خیلی ابزارها دیده می‌شوند."
+    group: hash
+    slide: 59
+
+  - id: tf-08
+    type: tf
+    q: "Hashfunktionen werden zur Sicherstellung der Integrität, zum Speichern von Passwort-Hashes und in digitalen Signaturen eingesetzt."
+    answer: true
+    explain_fa: "این سه کاربرد اسلاید ۵۹ است. برای [[integritaet]]: هش فایل دانلودشده را با مقدار منتشرشده مقایسه می‌کنی. برای رمز عبور: به‌جای خود رمز، هش آن ذخیره می‌شود. برای امضا: هش پیام امضا می‌شود، نه کل پیام."
+    group: hash
+    slide: 59
+
+  - id: tf-09
+    type: tf
+    q: "Für das Speichern von Passwörtern ist jede schnelle kryptographische Hashfunktion gleich gut geeignet."
+    answer: false
+    correction: "Die Folie nennt die Verwendung von Hashfunktionen, die nicht für Passwort-Hashing gedacht sind, als Problem; dafür gibt es eigene, absichtlich langsame Verfahren (z. B. Argon2id oder bcrypt)."
+    explain_fa: "هش سریع برای رمز عبور بد است: مهاجم با کارت گرافیک میلیاردها حدس در ثانیه را امتحان می‌کند. برگه‌ی تقلب ذخیره‌ی رمز OWASP، که اسلاید ۵۹ به آن ارجاع می‌دهد، روش‌های عمداً کند با نمک (Salt) مثل Argon2id، scrypt، bcrypt یا PBKDF2 را توصیه می‌کند."
+    why_tempting_fa: "در بیشتر کاربردها «سریع‌تر» یعنی «بهتر»؛ اما برای رمز عبور سرعت به نفع مهاجم است."
+    group: hash
+    slide: 59
+
+  - id: tf-10
+    type: tf
+    q: "Bei der symmetrischen Verschlüsselung wird zum Ver- und Entschlüsseln derselbe Schlüssel verwendet."
+    answer: true
+    explain_fa: "تعریف [[symmetrische-verschluesselung]] در اسلاید ۶۰. در مثال اسلاید، Bob و Alice از قبل یک [[schluessel]] مشترک توافق کرده‌اند."
+    group: symmetrisch
+    slide: 60
+
+  - id: tf-11
+    type: tf
+    q: "Der größte Nachteil der symmetrischen Verschlüsselung ist ihre geringe Geschwindigkeit."
+    answer: false
+    correction: "Symmetrische Verschlüsselung ist schnell; ihre Herausforderungen sind der Schlüsselaustausch und das Zurückziehen von Schlüsseln."
+    explain_fa: "اسلاید ۶۰ سرعت را «مزیت» می‌داند. مشکل این است که کلید مشترک چگونه امن به طرف مقابل برسد ([[schluesselaustausch]]) و اگر لو رفت، چطور از همه پس گرفته شود."
+    why_tempting_fa: "کندی عیب رمزگذاری نامتقارن است؛ ویژگی‌های دو روش جابه‌جا شده‌اند."
+    group: symmetrisch
+    slide: 60
+
+  - id: tf-12
+    type: tf
+    q: "RC4 ist ein Beispiel für eine Blockchiffre, AES ein Beispiel für eine Stromchiffre."
+    answer: false
+    correction: "RC4 ist eine Stromchiffre (Stream Cipher); DES, 3DES und AES sind Blockchiffren (Block Cipher)."
+    explain_fa: "[[stream-cipher]] داده را پیوسته و بیت به بیت رمز می‌کند، مثل RC4. [[block-cipher]] داده را قطعه‌قطعه رمز می‌کند، مثل [[aes]] با قطعه‌های ۱۲۸ بیتی."
+    why_tempting_fa: "هر دو مثال در اسلاید زیر هم آمده‌اند؛ فقط جایشان عوض شده است."
+    group: symmetrisch
+    slide: 60
+
+  - id: tf-13
+    type: tf
+    q: "Passwortmanager und Festplattenverschlüsselung sind typische Einsatzgebiete symmetrischer Verschlüsselung."
+    answer: true
+    explain_fa: "در هر دو حالت همان کسی که رمز می‌کند، بعداً رمزگشایی هم می‌کند؛ پس تبادل کلید لازم نیست و سرعت مهم است. مثال سوم اسلاید ۶۰: فایل ZIP رمزدار."
+    group: symmetrisch
+    slide: 60
+
+  - id: tf-14
+    type: tf
+    q: "Im Stream-Cipher-Beispiel der Folie wird jedes Bit des Klartexts mit dem entsprechenden Bit des Schlüssels per XOR verknüpft."
+    answer: true
+    explain_fa: "در اسلاید ۶۱ کلید `Secret` و [[klartext]] `Hello1` هر دو شش بایت‌اند. بیت به بیت [[xor]] می‌شوند؛ مثلاً حرف اول: `01001000` ⊕ `01010011` = `00011011`."
+    group: stream
+    slide: 61
+
+  - id: tf-15
+    type: tf
+    q: "Der Ciphertext des Stream-Cipher-Beispiels wird in Base64 angegeben, weil Base64 den Ciphertext zusätzlich verschlüsselt."
+    answer: false
+    correction: "Base64 wird verwendet, weil viele Bytes des Ciphertexts keine druckbaren ASCII-Zeichen sind; Base64 macht sie nur darstellbar, es verschlüsselt nicht."
+    explain_fa: "بایت‌های [[geheimtext]] مثل `00000000` یا `00011011` در [[ascii]] کاراکترهای کنترلی‌اند و چاپ نمی‌شوند؛ این همان «Problem» اسلاید ۶۱ است. [[base64]] آنها را به `GwAPHgpF` تبدیل می‌کند تا بشود نوشت و فرستاد."
+    why_tempting_fa: "Base64 بعد از رمزگذاری آمده و خروجی‌اش «رمزی» به نظر می‌رسد؛ اما این مرحله فقط کدگذاری است."
+    group: stream
+    slide: 61
+
+  - id: tf-16
+    type: tf
+    q: "Zum Entschlüsseln im Stream-Cipher-Beispiel wird der Ciphertext erneut mit demselben Schlüssel per XOR verknüpft."
+    answer: true
+    explain_fa: "اسلاید ۶۲ مسیر برگشت را نشان می‌دهد: Base64 را برگردان، بعد با همان کلید دوباره [[xor]] کن تا `Hello1` برگردد. چون (A ⊕ K) ⊕ K = A."
+    group: stream
+    slide: 62
+
+  - id: tf-17
+    type: tf
+    q: "Bei einer Blockchiffre wird der Klartext in Blöcke gleicher Größe aufgesplittet, die nacheinander verschlüsselt werden."
+    answer: true
+    explain_fa: "تعریف [[block-cipher]] در اسلاید ۶۳. اگر قطعه‌ی آخر کوتاه‌تر باشد، معمولاً با پرکردن (Padding) به اندازه‌ی کامل می‌رسد."
+    group: block
+    slide: 63
+
+  - id: tf-18
+    type: tf
+    q: "Im ECB-Modus führen gleiche Klartextblöcke zu unterschiedlichen Ciphertextblöcken, weshalb im Pinguin-Beispiel keine Muster erkennbar sind."
+    answer: false
+    correction: "Im ECB-Modus ergeben gleiche Klartextblöcke gleiche Ciphertextblöcke; deshalb bleiben im verschlüsselten Pinguin-Bild die Umrisse erkennbar."
+    explain_fa: "در [[ecb-modus]] هر قطعه جدا و با همان کلید رمز می‌شود. قطعه‌های سفید یکسان، قطعه‌های رمزشده‌ی یکسان می‌دهند و شکل پنگوئن در اسلاید ۶۴ هنوز پیداست. این نشت اطلاعات است."
+    why_tempting_fa: "انتظار داریم رمزگذاری همه‌چیز را کاملاً تصادفی کند؛ این فقط با حالت‌های زنجیره‌ای و [[initialisierungsvektor]] درست است (اسلاید ۶۵)."
+    group: block
+    slide: 64
+
+  - id: tf-19
+    type: tf
+    q: "Wird ein Initialisierungsvektor verwendet und jeder Klartextblock vor der Verschlüsselung mit dem vorherigen Ciphertextblock verknüpft, sind im verschlüsselten Bild keine Umrisse mehr erkennbar."
+    answer: true
+    explain_fa: "نمودار اسلاید ۶۵ همین حالت زنجیره‌ای (در منابع: CBC) است. چون هر قطعه به قطعه‌های قبلی و به [[initialisierungsvektor]] وابسته است، قطعه‌های آشکار یکسان خروجی متفاوت می‌دهند و تصویر رمزشده مثل نویز است."
+    group: block
+    slide: 65
+
+  - id: tf-20
+    type: tf
+    q: "Bei der asymmetrischen Verschlüsselung wird der Private Key aus dem Public Key abgeleitet."
+    answer: false
+    correction: "Der Public Key wird vom Private Key abgeleitet."
+    explain_fa: "اگر بشود [[privater-schluessel]] را از [[oeffentlicher-schluessel]] حساب کرد، چون کلید عمومی دست همه است، امنیت از بین می‌رود. پس جهت فقط از خصوصی به عمومی است."
+    why_tempting_fa: "کلید عمومی اول منتشر می‌شود و دیده می‌شود، پس به نظر می‌رسد «اولی» است."
+    group: asymmetrisch
+    slide: 66
+
+  - id: tf-21
+    type: tf
+    q: "Bob verschlüsselt eine Nachricht an Alice mit seinem eigenen Private Key, damit nur Alice sie lesen kann."
+    answer: false
+    correction: "Bob verschlüsselt die Nachricht mit Alice’ Public Key; nur Alice kann sie mit ihrem Private Key entschlüsseln."
+    explain_fa: "در اسلاید ۶۶ Alice اول [[oeffentlicher-schluessel]] خودش را به Bob می‌دهد. Bob با آن رمز می‌کند و فقط [[privater-schluessel]] Alice می‌تواند باز کند. اگر Bob با کلید خصوصی خودش رمز کند، هر کسی با کلید عمومی Bob می‌تواند باز کند؛ این منطق امضاست، نه محرمانگی."
+    why_tempting_fa: "«خصوصی» حس امنیت بیشتری می‌دهد، اما برای محرمانگی همیشه با کلید عمومیِ گیرنده رمز می‌شود."
+    group: asymmetrisch
+    slide: 66
+
+  - id: tf-22
+    type: tf
+    q: "Asymmetrische Verschlüsselung vereinfacht den Schlüsselaustausch, ist aber langsam."
+    answer: true
+    explain_fa: "مزیت و عیب [[asymmetrische-verschluesselung]] طبق اسلاید ۶۶. کلید عمومی را می‌شود آزادانه فرستاد، اما محاسبات ریاضی آن بسیار سنگین‌تر از روش متقارن است. عیب دیگر اسلاید: مدیریت کلید."
+    group: asymmetrisch
+    slide: 66
+
+  - id: tf-23
+    type: tf
+    q: "Im Lösungsvorschlag verschlüsselt Alice einen Session Key mit Bobs Public Key und überträgt die große Datei anschließend symmetrisch verschlüsselt."
+    answer: true
+    explain_fa: "این [[hybride-verschluesselung]] است: [[asymmetrische-verschluesselung]] فقط برای رساندن [[sitzungsschluessel]] کوچک، و [[symmetrische-verschluesselung]] سریع برای فایل چندگیگابایتی. این‌طوری از مزیت هر دو روش استفاده می‌شود."
+    group: diskussion
+    slide: 68
+
+  - id: tf-24
+    type: tf
+    q: "Im Lösungsvorschlag wird die große Datei direkt mit Bobs Public Key verschlüsselt, weil asymmetrische Verfahren für große Datenmengen besonders effizient sind."
+    answer: false
+    correction: "Asymmetrische Verfahren sind langsam; deshalb wird nur der Session Key asymmetrisch übertragen und die Datei symmetrisch verschlüsselt."
+    explain_fa: "اسلاید ۶۶ کندی را عیب روش نامتقارن می‌داند. پس در اسلاید ۶۸ فقط [[sitzungsschluessel]] با کلید عمومی Bob رمز می‌شود."
+    why_tempting_fa: "در مرحله‌ی ۴ اسلاید واقعاً چیزی با کلید عمومی Bob رمز می‌شود؛ اما آن چیز کلید نشست است، نه فایل."
+    group: diskussion
+    slide: 68
+
+  - id: tf-25
+    type: tf
+    q: "Stimmen der von Bob berechnete und der übermittelte Hashwert überein, ist laut Folie die Vertraulichkeit sichergestellt."
+    answer: false
+    correction: "Stimmen die Hashwerte überein, ist die Integrität sichergestellt; die Vertraulichkeit sichert die symmetrische Verschlüsselung mit dem Session Key."
+    explain_fa: "در اسلاید ۶۹ هر سازوکار یک هدف دارد: رمزگذاری با کلید نشست → [[vertraulichkeit]]؛ مقایسه‌ی [[hashwert]] → [[integritaet]]."
+    why_tempting_fa: "در همان اسلاید هر دو هدف کنار هم آمده‌اند و مقایسه‌ی هش بعد از رمزگشایی انجام می‌شود."
+    group: diskussion
+    slide: 69
+
+  - id: tf-26
+    type: tf
+    q: "Ohne zusätzliche Maßnahmen kann Bob nicht sicher sein, dass ein ihm übermittelter Public Key tatsächlich von Alice stammt."
+    answer: true
+    explain_fa: "این همان پرسش اسلاید ۷۰ است. کسی که در میانه‌ی مسیر نشسته، می‌تواند کلید عمومی خودش را به جای کلید Alice یا Bob بفرستد. برای همین [[authentizitaet]] به سازوکار دیگری نیاز دارد: امضای دیجیتال و زیرساخت کلید عمومی (PKI)، که طبق اسلاید ۴۸ موضوع بخش بعدی درس است."
+    group: diskussion
+    slide: 70
+
+  - id: rc-01
+    type: recall
+    q: "Erklären Sie den Unterschied zwischen Encoding, Hashing und Verschlüsselung. Gehen Sie auf Schlüssel, Umkehrbarkeit und Zweck ein."
+    model: "Encoding stellt Daten in einem anderen Format dar (z. B. Base64, Hex, HTML-Entities), verwendet keinen Schlüssel und ist von jedem umkehrbar; Zweck: Verwendbarkeit, Datenaustausch zwischen heterogenen Systemen, Speicherung. Hashing berechnet aus einer Eingabe beliebiger Größe einen Wert fixer Größe, verwendet keinen Schlüssel und ist eine Einwegfunktion; Zweck: Integrität, Passwort-Hashes, digitale Signaturen. Verschlüsselung wandelt Klartext mit einem Schlüssel in Ciphertext um und ist nur mit dem passenden Schlüssel umkehrbar; Zweck: Vertraulichkeit."
+    checklist:
+      - "Encoding: kein Schlüssel, für jeden umkehrbar, kein Schutz"
+      - "Hashing: fixe Länge, Einwegfunktion, Integrität"
+      - "Verschlüsselung: Schlüssel nötig, umkehrbar nur mit Schlüssel, Vertraulichkeit"
+      - "je ein Beispiel (z. B. Base64, SHA-256, AES)"
+    explain_fa: "این مهم‌ترین تمایز کل درس است. یک جمله به خاطر بسپار: [[encoding]] = لباس دیگر برای همان داده؛ [[hashfunktion]] = اثر انگشت، برنگشتنی؛ [[verschluesselung]] = گاوصندوق، فقط با کلید باز می‌شود."
+    slide: 55
+
+  - id: rc-02
+    type: recall
+    q: "Vergleichen Sie symmetrische und asymmetrische Verschlüsselung hinsichtlich Schlüssel, Vor- und Nachteilen sowie Einsatzgebieten."
+    model: "Symmetrisch: ein gemeinsamer Schlüssel für Ver- und Entschlüsselung; Vorteil: schnell; Nachteile: Schlüsselaustausch, Zurückziehen von Schlüsseln; Einsatz: Passwortmanager, Festplattenverschlüsselung, ZIP-Dateien; Beispiele: RC4 (Stream), DES, 3DES, AES (Block). Asymmetrisch: Schlüsselpaar aus Public und Private Key, der Public Key wird vom Private Key abgeleitet; Vorteil: einfacher Schlüsselaustausch; Nachteile: langsam, Schlüsselmanagement; Einsatz: Austausch von Schlüsselmaterial, E-Mail-Verschlüsselung (PGP, S/MIME), digitale Signaturen."
+    checklist:
+      - "symmetrisch: gleicher Schlüssel, schnell, Problem Schlüsselaustausch"
+      - "asymmetrisch: Public/Private Key, Public vom Private abgeleitet"
+      - "asymmetrisch: einfacher Schlüsselaustausch, aber langsam"
+      - "je zwei Einsatzgebiete"
+    explain_fa: "دو روش دقیقاً مکمل هم‌اند: مزیت یکی عیب دیگری است. برای همین در عمل [[hybride-verschluesselung]] به کار می‌رود."
+    group: asymmetrisch
+    slide: 66
+
+  - id: rc-03
+    type: recall
+    q: "Alice möchte Bob eine mehrere GB große Datei schicken. Es gab noch keinen Schlüsselaustausch; Vertraulichkeit und Integrität müssen sichergestellt werden. Beschreiben Sie eine Lösung mit symmetrischer und asymmetrischer Verschlüsselung sowie Hashing."
+    model: "1) Alice und Bob erzeugen je ein Schlüsselpaar und tauschen ihre Public Keys aus. 2) Alice erzeugt einen Session Key, verschlüsselt ihn mit Bobs Public Key und sendet ihn. 3) Bob entschlüsselt ihn mit seinem Private Key. 4) Alice berechnet den Hashwert der Datei, hängt ihn an, verschlüsselt das Paket symmetrisch mit dem Session Key und sendet es (Vertraulichkeit). 5) Bob entschlüsselt, berechnet selbst den Hashwert und vergleicht ihn mit dem übermittelten; stimmen sie überein, ist die Integrität sichergestellt. Offen bleibt die Authentizität der Public Keys (Lösung: Signaturen/PKI)."
+    checklist:
+      - "Schlüsselpaare und Austausch der Public Keys"
+      - "Session Key mit Bobs Public Key verschlüsselt"
+      - "große Datei symmetrisch mit Session Key: Vertraulichkeit"
+      - "Hashwert anhängen und vergleichen: Integrität"
+      - "Hinweis auf offene Authentizität"
+    explain_fa: "این پرسش بحث اسلاید ۶۷ است و پاسخش در اسلایدهای ۶۸ و ۶۹. دلیل هر مرحله را بدان: نامتقارن برای کلید چون کند است، متقارن برای فایل چون سریع است، هش برای [[integritaet]]."
+    group: diskussion
+    slide: 69
+
+  - id: rc-04
+    type: recall
+    q: "Nennen Sie die Eigenschaften einer kryptographischen Hashfunktion und zwei Probleme, die in der Praxis auftreten."
+    model: "Eigenschaften: digitaler Fingerabdruck; Input beliebiger Größe, Hashwert fixer Größe; Einwegfunktion; Kollisionssicherheit. Einsatz: Integrität, Passwort-Hashes, digitale Signaturen. Probleme in der Praxis: Verwendung unsicherer Methoden wie MD5 oder SHA1, für die Kollisionen erzeugt werden können; Verwendung von Hashfunktionen für Passwort-Hashing, die dafür nicht gedacht sind (stattdessen z. B. Argon2id oder bcrypt laut OWASP Password Storage Cheat Sheet)."
+    checklist:
+      - "fixe Ausgabelänge bei beliebiger Eingabe"
+      - "Einwegfunktion"
+      - "Kollisionssicherheit"
+      - "unsichere Verfahren MD5/SHA1"
+      - "ungeeignete Hashfunktionen für Passwörter"
+    explain_fa: "چهار ویژگی و دو مشکل اسلاید ۵۹ را حفظ کن. ارتباط را هم ببین: چون [[kollisionssicherheit]] MD5 شکسته، دیگر نمی‌توان با آن [[integritaet]] را تضمین کرد."
+    group: hash
+    slide: 59

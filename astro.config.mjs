@@ -41,6 +41,10 @@ export default defineConfig({
 					label: 'Virtualisierungstechnologien',
 					items: [{ autogenerate: { directory: 'virt' } }],
 				},
+				{
+					label: 'Secure Microservices',
+					items: [{ autogenerate: { directory: 'sms' } }],
+				},
 			],
 		}),
 	],

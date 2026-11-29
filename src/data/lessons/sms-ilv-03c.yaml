@@ -1,0 +1,437 @@
+lesson: sms-ilv-03c
+course: sms
+title: "LV 3c – Threat Modeling: STRIDE, DREAD, Cyber Kill Chain und PASTA"
+source: "03_LV.pdf (Secure Microservices ILV, LV 3), Folien 65–93"
+examLang: de
+
+terms:
+  - id: threat-modeling
+    de: "die Bedrohungsmodellierung, -en"
+    en: "threat modeling"
+    fa: "مدل‌سازی تهدید"
+    note_fa: "فرایند شناسایی تهدیدهای یک سیستم؛ نتیجه‌اش «مدل تهدید» است، یعنی مجموعه‌ی تهدیدهایی که آن سیستم را تحت تأثیر قرار می‌دهند. باید بخشی از فرایند توسعه باشد، نه یک کار یک‌باره."
+    slide: 75
+  - id: stride
+    de: "das STRIDE-Modell, -e"
+    en: "STRIDE"
+    fa: "مدل STRIDE"
+    note_fa: "چارچوب مایکروسافت برای طبقه‌بندی تهدیدهای شناخته‌شده در شش دسته: Spoofing، Tampering، Repudiation، Information Disclosure، Denial of Service و Elevation of Privilege."
+    slide: 76
+  - id: spoofing
+    de: "die Identitätsverschleierung (Spoofing)"
+    en: "spoofing"
+    fa: "جعل هویت"
+    note_fa: "مهاجم خودش را جای کس یا چیز دیگری جا می‌زند. به ویژگی اصالت (Authentizität) حمله می‌کند؛ اقدام استاندارد: احراز هویت با Kerberos، امضای دیجیتال، PKI."
+    slide: 77
+  - id: tampering
+    de: "die Manipulation (Tampering)"
+    en: "tampering"
+    fa: "دست‌کاری"
+    note_fa: "تغییر غیرمجاز داده یا کد. به یکپارچگی (Integrität) حمله می‌کند؛ اقدام استاندارد: ACL و امضای دیجیتال."
+    slide: 77
+  - id: repudiation
+    de: "die Verleugnung (Repudiation)"
+    en: "repudiation"
+    fa: "انکار"
+    note_fa: "کسی کاری را که انجام داده انکار می‌کند و نمی‌توان خلافش را ثابت کرد. اسلاید ۷۹ ویژگی هدف را انکارناپذیری می‌داند (اسلاید ۷۷: اصالت یا یکپارچگی)؛ اقدام استاندارد: لاگ‌گیری و امضای دیجیتال."
+    slide: 79
+  - id: information-disclosure
+    de: "die Verletzung der Privatsphäre / Datenpanne (Information Disclosure)"
+    en: "information disclosure"
+    fa: "افشای اطلاعات"
+    note_fa: "اطلاعات به دست کسی می‌رسد که حق دیدنش را ندارد. به محرمانگی (Vertraulichkeit) حمله می‌کند؛ اقدام استاندارد: ACL و رمزنگاری."
+    slide: 77
+  - id: denial-of-service
+    de: "die Verweigerung des Dienstes (Denial of Service, DoS)"
+    en: "denial of service (DoS)"
+    fa: "محروم‌سازی از سرویس"
+    note_fa: "سرویس برای کاربران مجاز در دسترس نیست یا کیفیتش افت می‌کند. به دسترس‌پذیری (Verfügbarkeit) حمله می‌کند؛ اقدام استاندارد: ACL، فیلترکردن و سهمیه (Quotas)."
+    slide: 77
+  - id: elevation-of-privilege
+    de: "die Rechteausweitung (Elevation of Privilege)"
+    en: "elevation of privilege"
+    fa: "ارتقای سطح دسترسی"
+    note_fa: "کاربر یا فرایند به حقوقی بیشتر از آنچه به او داده شده می‌رسد. به مجوزدهی (Autorisierung) حمله می‌کند؛ اقدام استاندارد: ACL، مفهوم نقش و دسترسی، بازبینی و اصل کمترین دسترسی (Least Privilege)."
+    slide: 77
+  - id: dread
+    de: "das DREAD-Modell, -e"
+    en: "DREAD"
+    fa: "مدل DREAD"
+    note_fa: "روش مایکروسافت برای امتیازدهی به تهدیدها با پنج عامل: Damage، Reproducibility، Exploitability، Affected Users، Discoverability؛ هر عامل در مثال اسلایدها ۰، ۵ یا ۱۰ می‌گیرد."
+    slide: 82
+  - id: datenflussdiagramm
+    de: "das Datenflussdiagramm (DFD), -e"
+    en: "data flow diagram (DFD)"
+    fa: "نمودار جریان داده"
+    note_fa: "نمودار سیستم با چهار عنصر: موجودیت خارجی (مستطیل)، فرایند (دایره)، محل ذخیره‌ی داده (دو خط موازی) و جریان داده (پیکان)؛ به‌علاوه‌ی مرزهای اعتماد با خط‌چین."
+    slide: 78
+  - id: vertrauensgrenze
+    de: "die Vertrauensgrenze, -n"
+    en: "trust boundary"
+    fa: "مرز اعتماد"
+    note_fa: "خط‌چینی در DFD که بخش‌هایی با سطح اعتماد متفاوت را جدا می‌کند؛ در اسلاید ۷۸ با نام Vertrauenszonen آمده است. هر جریان داده‌ای که از این مرز عبور کند، نامزد جدی تهدید است."
+    slide: 85
+  - id: cyber-kill-chain
+    de: "die Cyber Kill Chain, -s"
+    en: "cyber kill chain"
+    fa: "زنجیره‌ی کشتار سایبری"
+    note_fa: "مدل Lockheed Martin برای روند کار مهاجم در هفت مرحله: Reconnaissance، Weaponization، Delivery، Exploitation، Installation، Command and Control، Actions on Objectives."
+    slide: 72
+  - id: pasta
+    de: "PASTA (Process for Attack Simulation and Threat Analysis)"
+    en: "PASTA (Process for Attack Simulation and Threat Analysis)"
+    fa: "پاستا، فرایند شبیه‌سازی حمله و تحلیل تهدید"
+    note_fa: "چارچوب مدل‌سازی تهدید ریسک‌محور در هفت مرحله، از تعریف اهداف کسب‌وکار تا تحلیل ریسک و اثر."
+    slide: 90
+  - id: mitigation
+    de: "die Mitigationsmaßnahme, -n"
+    en: "mitigation"
+    fa: "اقدام کاهشی"
+    note_fa: "اقدامی که احتمال یا اثر یک تهدید را کم می‌کند؛ در آلمانی اسلایدها هم Mitigation و هم Gegenmaßnahme یا Sicherheitsvorkehrung (Control) دیده می‌شود."
+    slide: 79
+  - id: angriffsbaum
+    de: "der Angriffsbaum, -bäume"
+    en: "attack tree"
+    fa: "درخت حمله"
+    note_fa: "روش Schneier (۱۹۹۹): هدف مهاجم ریشه‌ی درخت است و شاخه‌ها راه‌های رسیدن به آن؛ هر گره ممکن (P) یا ناممکن (I) علامت می‌خورد و گره AND فقط وقتی ممکن است که همه‌ی فرزندانش ممکن باشند."
+    slide: 80
+
+questions:
+  - id: tf-01
+    type: tf
+    q: "STRIDE ist ein von Microsoft stammendes Schema zur Klassifikation bekannter Gefahren; das Akronym steht für Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service und Elevation of Privilege."
+    answer: true
+    explain_fa: "طبق اسلاید ۷۶، [[stride]] یک چارچوب طبقه‌بندی است، نه روش امتیازدهی. هر حرف یک دسته‌ی تهدید است و هر دسته به یک ویژگی امنیتی حمله می‌کند. روش امتیازدهی مایکروسافت [[dread]] است."
+    slide: 76
+
+  - id: tf-02
+    type: tf
+    q: "Laut Folien richtet sich Tampering in erster Linie gegen das Schutzziel Vertraulichkeit."
+    answer: false
+    correction: "Tampering (Manipulation) richtet sich gegen die Integrität; gegen die Vertraulichkeit richtet sich Information Disclosure."
+    explain_fa: "[[tampering]] یعنی داده یا پیام تغییر داده شود؛ این به [[integritaet]] آسیب می‌زند. اگر مهاجم فقط بخواند و چیزی را تغییر ندهد، [[information-disclosure]] است که به [[vertraulichkeit]] حمله می‌کند."
+    why_tempting_fa: "در یک حمله‌ی واقعی مهاجم اغلب هم می‌خواند و هم تغییر می‌دهد، پس دو دسته در ذهن قاطی می‌شوند. ملاک ساده: «خواندن» یعنی I، «نوشتن یا تغییر» یعنی T."
+    group: stride-schutzziele
+    slide: 77
+
+  - id: tf-03
+    type: tf
+    q: "Spoofing bedeutet Identitätsverschleierung und greift laut Folien das Schutzziel Authentizität an; als Standard-Mitigation werden u. a. Kerberos-Authentifizierung, digitale Signaturen und PKIs genannt."
+    answer: true
+    explain_fa: "در [[spoofing]] مهاجم خودش را جای کاربر یا سرویس دیگری جا می‌زند. دفاع این است که هویت قابل اثبات شود: [[authentifizierung]] با Kerberos، [[digitale-signatur]] و زیرساخت کلید عمومی (PKI) که گواهی‌ها را صادر و تأیید می‌کند. اسلاید ۷۰ ویژگی مقابل را Authentifizierung می‌نامد و اسلایدهای ۷۷ و ۷۹ Authentizität."
+    group: stride-mitigation
+    slide: 79
+
+  - id: tf-04
+    type: tf
+    q: "Elevation of Privilege verletzt laut Folien das Schutzziel Authentizität; als typische Mitigation nennen die Folien Kerberos-Authentifizierung und PKIs."
+    answer: false
+    correction: "Elevation of Privilege verletzt die Autorisierung; Mitigationen sind ACLs, Rollen- und Berechtigungskonzepte, Reviews und das Least-Privilege-Prinzip."
+    explain_fa: "در [[elevation-of-privilege]] هویت مهاجم معمولاً درست است؛ مشکل این است که به کاری بیش از سهمش دسترسی پیدا می‌کند. پس ویژگی آسیب‌دیده [[autorisierung]] است، نه اصالت. دفاع: کنترل دسترسی، نقش‌ها، بازبینی و اصل کمترین دسترسی."
+    why_tempting_fa: "احراز هویت و مجوزدهی هر دو «کنترل دسترسی» به نظر می‌رسند. فرق را این‌طور به خاطر بسپار: احراز هویت می‌پرسد «تو کی هستی؟» و مجوزدهی می‌پرسد «اجازه داری این کار را بکنی؟». S به اولی حمله می‌کند و E به دومی."
+    group: stride-schutzziele
+    slide: 79
+
+  - id: tf-05
+    type: tf
+    q: "Repudiation bezeichnet das unzulässige Abstreiten durchgeführter Aktionen; als Standard-Mitigation nennen die Folien Logging und digitale Signaturen."
+    answer: true
+    explain_fa: "برای مقابله با [[repudiation]] باید مدرک داشت: [[protokollierung]] نشان می‌دهد چه کسی چه زمانی چه کرده و [[digitale-signatur]] ثابت می‌کند پیام واقعاً از فرستنده آمده. نتیجه ویژگی [[nicht-abstreitbarkeit]] است."
+    group: stride-mitigation
+    slide: 79
+
+  - id: tf-06
+    type: tf
+    q: "Als Standard-Mitigation gegen Denial of Service nennen die Folien vor allem Verschlüsselung und digitale Signaturen."
+    answer: false
+    correction: "Gegen Denial of Service nennen die Folien ACLs, Filtering und Quotas; Verschlüsselung ist die Standard-Mitigation gegen Information Disclosure."
+    explain_fa: "[[denial-of-service]] به [[verfuegbarkeit]] حمله می‌کند؛ رمزنگاری جلوی سیل درخواست‌ها را نمی‌گیرد. باید درخواست‌های ناخواسته را فیلتر کرد و برای هر مشتری سهمیه گذاشت، مثلاً محدودیت نرخ درخواست در API."
+    why_tempting_fa: "رمزنگاری و امضا در جدول اسلاید ۷۹ چند بار تکرار شده‌اند و آدم فکر می‌کند همه‌جا جواب‌اند؛ اما در ردیف DoS اصلاً نیامده‌اند."
+    group: stride-mitigation
+    slide: 79
+
+  - id: tf-07
+    type: tf
+    q: "Laut Standard-Mitigationstabelle der Folien richtet sich Repudiation gegen das InfoSec-Ziel Verfügbarkeit."
+    answer: false
+    correction: "Laut Folie 79 richtet sich Repudiation gegen die Nicht-Abstreitbarkeit; Folie 77 nennt als angegriffenes Schutzziel Authentizität bzw. Integrität."
+    explain_fa: "[[repudiation]] یعنی انکار یک عمل؛ این به [[nicht-abstreitbarkeit]] آسیب می‌زند. اسلاید ۷۷ به‌جای آن «اصالت یا یکپارچگی» را آورده، چون انکارناپذیری روی این دو بنا شده: باید ثابت شود چه کسی بوده و سابقه تغییر نکرده است. دسترس‌پذیری هدف [[denial-of-service]] است."
+    why_tempting_fa: "در کلمه‌ی STRIDE، حرف R کنار D قرار ندارد ولی در فهرست شش ویژگی، جای سطرها به‌راحتی جابه‌جا می‌شود. هر ردیف را با یک جمله‌ی ساده حفظ کن: «انکار ← انکارناپذیری»."
+    group: stride-schutzziele
+    slide: 79
+
+  - id: tf-08
+    type: tf
+    q: "Ein Angreifer, der unverschlüsselten HTTP-Verkehr zwischen zwei Diensten mitliest, verwirklicht eine Bedrohung der STRIDE-Kategorie Information Disclosure."
+    answer: true
+    explain_fa: "این دقیقاً تهدید شماره‌ی ۵ در مثال اسلاید ۸۶ است (Data Flow Sniffing): داده روی HTTP بین Web Application و Proxy رد و بدل می‌شود و قابل شنود است. مهاجم فقط می‌خواند، پس [[information-disclosure]]. اقدام کاهشی: رمزنگاری، مثلاً HTTPS یا mTLS بین میکروسرویس‌ها."
+    group: stride-zuordnung
+    slide: 86
+
+  - id: tf-09
+    type: tf
+    q: "Im Anwendungsbeispiel der Folien wird das erneute Einspielen abgefangener Nachrichten ohne Sequenznummer oder Zeitstempel (Replay-Angriff) der Kategorie Spoofing zugeordnet."
+    answer: false
+    correction: "Im Anwendungsbeispiel wird der Replay-Angriff der Kategorie Tampering zugeordnet."
+    explain_fa: "در اسلاید ۸۶، تهدید شماره‌ی ۴ (Replay Attacks) در دسته‌ی [[tampering]] آمده است: پیام‌های بدون شماره‌ی ترتیب یا مهر زمان را می‌توان گرفت و دوباره فرستاد و با این کار جریان داده‌ی سیستم دست‌کاری می‌شود. اقدام‌های کاهشی اسلاید ۸۸ هم برای Tampering‌اند، مثلاً کدهای احراز اصالت پیام (MAC) و پروتکل‌های مقاوم در برابر دست‌کاری."
+    why_tempting_fa: "در حمله‌ی تکرار، مهاجم پیام کس دیگری را می‌فرستد و این شبیه جعل هویت به نظر می‌رسد. اما اسلایدها آن را دست‌کاری جریان داده می‌دانند؛ در امتحان طبق اسلاید جواب بده."
+    group: stride-zuordnung
+    slide: 86
+
+  - id: tf-10
+    type: tf
+    q: "Nach dem STRIDE-per-Element-Schema der Folien sind Prozesse für alle sechs STRIDE-Kategorien anfällig."
+    answer: true
+    explain_fa: "در جدول اسلاید ۷۸ فقط ردیف «Prozess» در هر شش ستون علامت دارد. فرایند کد اجرا می‌کند، هویت دارد، داده می‌خواند و می‌نویسد و حقوق دسترسی دارد؛ پس هر شش نوع تهدید به آن می‌خورد."
+    group: stride-per-element
+    slide: 78
+
+  - id: tf-11
+    type: tf
+    q: "Nach dem STRIDE-per-Element-Schema der Folien ist eine externe Entität vor allem durch Tampering und Information Disclosure bedroht."
+    answer: false
+    correction: "Für eine externe Entität sind laut Folie 78 Spoofing und Repudiation relevant."
+    explain_fa: "موجودیت خارجی، مثلاً کاربر انسانی یا سیستم بیرونی، خارج از کنترل ماست؛ پس فقط می‌پرسیم «آیا واقعاً همان است که ادعا می‌کند؟» ([[spoofing]]) و «آیا می‌تواند کارش را انکار کند؟» ([[repudiation]]). در مثال اسلاید ۸۶ هم تهدیدهای ۲ و ۳ درباره‌ی Human User دقیقاً همین دو دسته‌اند."
+    why_tempting_fa: "T و I برای محل ذخیره‌ی داده و جریان داده علامت خورده‌اند و در جدول درست زیر ردیف Entität قرار دارند؛ چشم به‌راحتی ستون را اشتباه می‌خواند."
+    group: stride-per-element
+    slide: 78
+
+  - id: tf-12
+    type: tf
+    q: "Die Cyber Kill Chain von Lockheed Martin beschreibt die Vorgehensweise eines Angreifers in sieben Phasen, beginnend mit der Reconnaissance und endend mit Actions on Objectives."
+    answer: true
+    explain_fa: "[[cyber-kill-chain]] با شناسایی هدف (Reconnaissance) شروع می‌شود و با رسیدن به هدف (Actions on Objectives)، مثلاً بیرون‌کشیدن یا نابودکردن داده، تمام می‌شود. ترتیب کامل: Reconnaissance، Weaponization، Delivery، Exploitation، Installation، Command and Control، Actions on Objectives."
+    group: kill-chain
+    slide: 72
+
+  - id: tf-13
+    type: tf
+    q: "In der Cyber Kill Chain folgt die Phase Delivery unmittelbar auf die Reconnaissance; erst danach wird in der Weaponization die Malware mit Payload zusammengestellt."
+    answer: false
+    correction: "Die Reihenfolge lautet Reconnaissance, Weaponization, Delivery: Zuerst wird das Werkzeug (z. B. Malware mit Payload) vorbereitet, dann über ein Medium wie E-Mail, USB oder Webseite zugestellt."
+    explain_fa: "منطق ترتیب ساده است: اول هدف را می‌شناسی، بعد سلاح را می‌سازی، بعد آن را می‌فرستی. چیزی را که هنوز ساخته نشده نمی‌توان تحویل داد."
+    why_tempting_fa: "در زبان روزمره «تحویل» بعد از «شناسایی» طبیعی به نظر می‌رسد و واژه‌ی Weaponization کمتر آشناست؛ برای همین جای مرحله‌ی ۲ و ۳ جابه‌جا حفظ می‌شود."
+    group: kill-chain
+    slide: 72
+
+  - id: tf-14
+    type: tf
+    q: "Die Installation einer Backdoor ist in der Cyber Kill Chain der letzte Schritt; danach ist der Angriff abgeschlossen."
+    answer: false
+    correction: "Installation ist Phase 5; danach folgen Command and Control (Fernsteuerung des Zielsystems) und Actions on Objectives (Zielerreichung)."
+    explain_fa: "در‌پشتی (Backdoor) فقط راه برگشت مهاجم را باز نگه می‌دارد. بعد از آن مهاجم از بیرون سیستم را کنترل می‌کند (مرحله‌ی ۶) و سپس به هدف اصلی‌اش می‌رسد (مرحله‌ی ۷)، مثلاً بیرون‌کشیدن داده."
+    why_tempting_fa: "نصب بدافزار در ذهن ما «اوج» حمله است؛ اما برای مهاجم تازه ابزار کار آماده شده و هدف اصلی هنوز انجام نشده است."
+    group: kill-chain
+    slide: 72
+
+  - id: tf-15
+    type: tf
+    q: "Laut Folien soll Threat Modeling in den Entwicklungsprozess integriert und nicht als einmaliges Event betrachtet werden."
+    answer: true
+    explain_fa: "اسلاید ۷۵ [[threat-modeling]] را مثل امنیت اطلاعات به‌طور کلی یک کار مداوم می‌داند. با هر تغییر معماری، مثلاً یک میکروسرویس یا جریان داده‌ی جدید، تهدیدهای تازه‌ای به وجود می‌آیند و مدل تهدید باید به‌روز شود."
+    group: threat-modeling-grundlagen
+    slide: 75
+
+  - id: tf-16
+    type: tf
+    q: "Threat Modeling eignet sich laut Folien ausschließlich für neue Systeme in der Designphase; für bereits bestehende Applikationen ist es ungeeignet."
+    answer: false
+    correction: "Threat Modeling kann laut Folien auch als Analysetool für bereits bestehende Applikationen, Systeme und Prozesse eingesetzt werden, um einen IST-Stand der Bedrohungen zu erhalten."
+    explain_fa: "مدل‌سازی تهدید در مرحله‌ی طراحی ارزان‌ترین است، اما اسلاید ۷۵ صریحاً می‌گوید برای سیستم‌های موجود هم به کار می‌رود تا وضعیت فعلی تهدیدها (IST-Stand) روشن شود."
+    why_tempting_fa: "بیشتر منابع تأکید می‌کنند که «هر چه زودتر بهتر»؛ از این جمله به‌اشتباه نتیجه گرفته می‌شود که بعداً دیگر فایده ندارد."
+    group: threat-modeling-grundlagen
+    slide: 75
+
+  - id: tf-17
+    type: tf
+    q: "Die Folien unterscheiden vier Ansätze zur Bedrohungsmodellierung: Asset-zentriert, Angreifer-zentriert, Bedrohungen-zentriert und Software-zentriert."
+    answer: true
+    explain_fa: "این چهار رویکرد نقطه‌ی شروع تحلیل را تعیین می‌کنند: از دارایی‌های ارزشمند، از مهاجم و انگیزه‌اش، از فهرست تهدیدهای شناخته‌شده، یا از ساختار نرم‌افزار، مثلاً با [[datenflussdiagramm]] و STRIDE-per-Element."
+    group: threat-modeling-grundlagen
+    slide: 75
+
+  - id: tf-18
+    type: tf
+    q: "DREAD ist ein von Microsoft stammendes Schema zur Bewertung von Gefahren; die Faktoren sind Damage, Reproducibility, Exploitability, Affected Users und Discoverability."
+    answer: true
+    explain_fa: "STRIDE تهدید را دسته‌بندی می‌کند و [[dread]] به آن امتیاز می‌دهد. پنج عامل به آلمانی: Schadenspotential، Reproduzierbarkeit، Ausnutzbarkeit، Anzahl der betroffenen Benutzer و Auffindbarkeit."
+    group: dread
+    slide: 82
+
+  - id: tf-19
+    type: tf
+    q: "Bei DREAD steht das zweite D für Denial of Service."
+    answer: false
+    correction: "Das zweite D in DREAD steht für Discoverability (Auffindbarkeit); das erste D für Damage (Schadenspotential)."
+    explain_fa: "در [[dread]] هر پنج حرف «عامل امتیازدهی»اند، نه دسته‌ی تهدید. Discoverability می‌پرسد پیدا کردن این آسیب‌پذیری چقدر آسان است؛ در مثال اسلاید ۸۳، آسیب‌پذیری منتشرشده ۱۰ می‌گیرد."
+    why_tempting_fa: "Denial of Service از STRIDE در ذهن تازه است و هر دو مدل از مایکروسافت‌اند؛ برای همین حرف‌های دو کلمه با هم قاطی می‌شوند."
+    group: dread
+    slide: 82
+
+  - id: tf-20
+    type: tf
+    q: "Im Beispiel der Folien ergibt sich die DREAD-Bewertung als Durchschnitt der fünf Einzelwerte; so erhält Data Flow Sniffing mit 10, 10, 10, 10 und 0 den Wert 8."
+    answer: true
+    explain_fa: "(۱۰ + ۱۰ + ۱۰ + ۱۰ + ۰) ÷ ۵ = ۸. همین قاعده برای Replay Attacks هم جواب می‌دهد: (۱۰ + ۱۰ + ۵ + ۵ + ۵) ÷ ۵ = ۷. اسلایدها فرمول را صریح نمی‌نویسند؛ از اعداد جدول اسلاید ۸۷ به دست می‌آید."
+    group: dread
+    slide: 87
+
+  - id: tf-21
+    type: tf
+    q: "In der DREAD-Beispieleinstufung der Folien erhält die Ausnutzbarkeit den Wert 10, wenn für den Angriff physischer Zugriff erforderlich ist."
+    answer: false
+    correction: "Physischer Zugriff ergibt bei der Ausnutzbarkeit den Wert 0; den Wert 10 erhält ein Angriff, der über das Internet ausgenutzt werden kann (5 = Zugriff über LAN nötig)."
+    explain_fa: "منطق: هر چه حمله آسان‌تر باشد، امتیاز و در نتیجه ریسک بیشتر است. اگر مهاجم باید فیزیکی کنار دستگاه باشد، تعداد مهاجمان ممکن خیلی کم است؛ اگر از اینترنت ممکن باشد، هر کسی در دنیا می‌تواند امتحان کند."
+    why_tempting_fa: "دسترسی فیزیکی «خطرناک‌ترین» نوع دسترسی به نظر می‌رسد، چون مهاجم کنترل کامل پیدا می‌کند؛ اما DREAD در این ستون آسانی بهره‌برداری را می‌سنجد، نه شدت آن."
+    group: dread
+    slide: 83
+
+  - id: tf-22
+    type: tf
+    q: "Laut DREAD-Beispieleinstufung der Folien erhält die Auffindbarkeit den Wert 10, wenn die Schwachstelle bereits veröffentlicht wurde."
+    answer: true
+    explain_fa: "طبق اسلاید ۸۳: ۰ یعنی قابل اعمال نیست (N/A)، ۵ یعنی آسیب‌پذیری منتشر نشده و ۱۰ یعنی منتشر شده است. وقتی یک [[schwachstelle]] عمومی شد، پیدا کردنش برای هر مهاجمی آسان است."
+    group: dread
+    slide: 83
+
+  - id: tf-23
+    type: tf
+    q: "Im Anwendungsbeispiel werden die Threats nach der DREAD-Bewertung aufsteigend sortiert, damit zuerst die Bedrohungen mit dem geringsten Risiko behandelt werden."
+    answer: false
+    correction: "Die Threats werden absteigend nach Rating sortiert; die beiden höchsten (Data Flow Sniffing mit 8 und Replay Attacks mit 7) werden markiert und erhalten Mitigationsmaßnahmen."
+    explain_fa: "هدف امتیازدهی اولویت‌بندی است: منابع محدودند، پس اول خطرناک‌ترین تهدیدها را درمان می‌کنی. در اسلاید ۸۷ دو ردیف بالا با کادر قرمز مشخص شده‌اند و اسلاید ۸۸ دقیقاً برای همین دو، یعنی Information Disclosure و Tampering، اقدام کاهشی می‌دهد."
+    why_tempting_fa: "در جدول، شماره‌های ID به ترتیب ۵، ۴، ۱، ۲، ۳ آمده‌اند و ممکن است فکر کنی ترتیب بر اساس چیز دیگری است؛ ستون Rating با فلش Sort نشان می‌دهد که از بزرگ به کوچک مرتب شده است."
+    group: anwendungsbeispiel
+    slide: 87
+
+  - id: tf-24
+    type: tf
+    q: "Im Datenflussdiagramm des Anwendungsbeispiels kommunizieren Web Application und Web Service über HTTPS, weshalb dort Data Flow Sniffing als Bedrohung entfällt."
+    answer: false
+    correction: "Zwischen Web Application und Web Service (Proxy) wird HTTP verwendet; deshalb wird Data Flow Sniffing (Information Disclosure) als Bedrohung mit der höchsten DREAD-Bewertung identifiziert."
+    explain_fa: "در DFD اسلاید ۸۵، جریان شماره‌ی ۲ بین Web Application و Web Service برچسب HTTP دارد و از Internet Boundary هم رد می‌شود. ارتباط رمزنشده روی یک [[vertrauensgrenze]] دقیقاً همان جایی است که شنود ممکن است. فقط ارتباط کاربر با برنامه (جریان ۱) و ارتباط داخل مرز فروشنده HTTPS است."
+    why_tempting_fa: "بیشتر پیکان‌های نمودار برچسب HTTPS دارند و انتظار داری همه‌جا رمزنگاری باشد؛ نکته‌ی آموزشی مثال دقیقاً همین یک جریان HTTP است."
+    group: anwendungsbeispiel
+    slide: 85
+
+  - id: tf-25
+    type: tf
+    q: "Im Datenflussdiagramm des Anwendungsbeispiels werden Vertrauensgrenzen als gestrichelte Linien dargestellt, z. B. Vendor Trust Boundary, Corporate Trust Boundary und Internet Boundary."
+    answer: true
+    explain_fa: "در اسلاید ۸۵ سه [[vertrauensgrenze]] با خط‌چین قرمز دیده می‌شود: مرز فروشنده (Cloud Storage و Web Service در Azure)، مرز شرکت (Web Application و SQL Database در دیتاسنتر) و مرز اینترنت. تهدیدها بیشتر روی جریان‌هایی پیدا می‌شوند که از این مرزها عبور می‌کنند."
+    group: anwendungsbeispiel
+    slide: 85
+
+  - id: tf-26
+    type: tf
+    q: "PASTA umfasst sieben Stages, beginnend mit Define objectives und endend mit Risk and Impact Analysis."
+    answer: true
+    explain_fa: "هفت مرحله‌ی [[pasta]]: ۱. تعریف اهداف، ۲. تعریف دامنه‌ی فنی، ۳. تجزیه‌ی برنامه، ۴. تحلیل تهدید، ۵. تحلیل آسیب‌پذیری و ضعف، ۶. مدل‌سازی حمله، ۷. تحلیل ریسک و اثر. شروع از اهداف کسب‌وکار و پایان با ریسک کسب‌وکار، PASTA را ریسک‌محور می‌کند."
+    group: pasta
+    slide: 90
+
+  - id: tf-27
+    type: tf
+    q: "Im High Level Model von OWASP stellt jeder Weg von der Bedrohungsquelle über Angriffsvektor, Schwachstelle und Sicherheitsmaßnahme bis zur Auswirkung auf das Unternehmen ein Risiko dar."
+    answer: true
+    explain_fa: "شعار اسلاید ۷۱ همین است: «هر مسیر = یک ریسک». بعضی مسیرها آسان‌ترند و بعضی سخت‌تر (احتمال) و ریسک واقعی فقط با در نظر گرفتن همه‌ی عوامل تخمین زده می‌شود. مسیر قرمز در نمودار از یک [[schwachstelle]] می‌گذرد که اقدام امنیتی‌اش ناکافی است."
+    slide: 71
+
+  - id: tf-28
+    type: tf
+    q: "Laut Folien ist Sicherheit ein quantifizierbares Maß, das sich mit DREAD exakt bestimmen lässt."
+    answer: false
+    correction: "Laut Folie 69 ist Sicherheit kein quantifizierbares Maß; Modelle wie DREAD oder Risiko = Eintrittswahrscheinlichkeit × Schaden liefern nur eine pseudo-quantitative Einstufung zur Priorisierung."
+    explain_fa: "عددهای DREAD تخمین‌های تقریبی‌اند (۰، ۵ یا ۱۰) و دو نفر ممکن است به یک تهدید امتیاز متفاوتی بدهند. فایده‌شان مقایسه و اولویت‌بندی تهدیدهاست، نه اندازه‌گیری دقیق «میزان امنیت». اسلاید ۸۱ هم عنوان «راهبردهای ارزیابی شبه‌کمّی» دارد."
+    why_tempting_fa: "اسلاید ۸۲ عنوان «Quantitatives Modell – DREAD» دارد و خروجی‌اش عدد است؛ اما اسلاید ۶۹ با علامت تعجب می‌گوید امنیت قابل اندازه‌گیری نیست."
+    slide: 69
+
+  - id: tf-29
+    type: tf
+    q: "Laut Folien gilt Risiko = Eintrittswahrscheinlichkeit × Schaden; nach BSI gilt ein Ereignis, das etwa einmal pro Monat eintritt, als „wahrscheinlich“."
+    answer: true
+    explain_fa: "پله‌های BSI در اسلاید ۸۱: «خیلی محتمل» یعنی هفته‌ای یک بار یا بیشتر، «محتمل» یعنی ماهی یک بار، «ممکن» یعنی سالی یک بار، «نامحتمل» یعنی هر ده سال یا کمتر. [[risiko]] حاصل‌ضرب احتمال و میزان آسیب است."
+    slide: 81
+
+  - id: tf-30
+    type: tf
+    q: "In einem Angriffsbaum nach Schneier ist ein UND-verknüpfter Knoten bereits dann möglich, wenn eines seiner Kindknoten möglich ist."
+    answer: false
+    correction: "Ein UND-Knoten ist nur möglich, wenn alle Kindknoten möglich sind; im Beispiel ist Eavesdrop unmöglich, weil Listen to Conversation (P) mit Get Target to State Combo (I) verknüpft ist."
+    explain_fa: "در [[angriffsbaum]] گره‌های عادی OR هستند: یکی از راه‌ها کافی است. گره AND یعنی مهاجم باید همه‌ی کارها را انجام دهد؛ اگر یکی ناممکن باشد، کل شاخه ناممکن است. در مثال اسلاید ۸۰ فقط دو راه ممکن برای بازکردن گاوصندوق می‌ماند: بریدن گاوصندوق و رشوه‌دادن."
+    why_tempting_fa: "منطق OR که در بیشتر گره‌های درخت هست، در ذهن به همه‌ی گره‌ها تعمیم داده می‌شود؛ علامت کوچک and زیر Eavesdrop به‌راحتی دیده نمی‌شود."
+    slide: 80
+
+  - id: rc-01
+    type: recall
+    q: "Nennen Sie die sechs STRIDE-Kategorien und ordnen Sie jeder Kategorie das angegriffene Schutzziel sowie eine Standard-Mitigation zu."
+    model: "Spoofing (Identitätsverschleierung) – Authentizität – Kerberos-Authentifizierung, digitale Signaturen, PKIs. Tampering (Manipulation) – Integrität – ACLs, digitale Signaturen. Repudiation (Verleugnung) – Nicht-Abstreitbarkeit (Folie 77: Authentizität bzw. Integrität) – Logging, digitale Signaturen. Information Disclosure (Verletzung der Privatsphäre / Datenpanne) – Vertraulichkeit – ACLs, Verschlüsselung. Denial of Service (Verweigerung des Dienstes) – Verfügbarkeit – ACLs, Filtering, Quotas. Elevation of Privilege (Rechteausweitung) – Autorisierung – ACLs, Rollen- und Berechtigungskonzepte, Reviews, Least-Privilege-Prinzip."
+    checklist:
+      - "Spoofing – Authentizität – Kerberos, digitale Signaturen, PKI"
+      - "Tampering – Integrität – ACLs, digitale Signaturen"
+      - "Repudiation – Nicht-Abstreitbarkeit – Logging, digitale Signaturen"
+      - "Information Disclosure – Vertraulichkeit – ACLs, Verschlüsselung"
+      - "Denial of Service – Verfügbarkeit – ACLs, Filtering, Quotas"
+      - "Elevation of Privilege – Autorisierung – ACLs, Rollenkonzepte, Least Privilege"
+    explain_fa: "این جدول قلب درس است. ترفند حفظ کردن: سه حرف وسط کلمه، یعنی T، I و D، همان سه‌گانه‌ی CIA هستند به ترتیب I، C و A؛ سه حرف دیگر، یعنی S، R و E، سه ویژگی تکمیلی اسلاید ۶۹ هستند: اصالت یا احراز هویت، [[nicht-abstreitbarkeit]] و [[autorisierung]]."
+    group: stride-schutzziele
+    slide: 79
+
+  - id: rc-02
+    type: recall
+    q: "Ordnen Sie die folgenden Bedrohungen eines Microservice-Shops jeweils einer STRIDE-Kategorie zu: a) Ein Angreifer verwendet ein gestohlenes Token und tritt als anderer Benutzer auf. b) Ein Kunde bestreitet eine Bestellung, und es gibt keine Logs. c) Ein Bot überflutet die API mit Anfragen. d) Ein normaler Benutzer ruft erfolgreich einen Admin-Endpunkt auf. e) Ein Datenbank-Backup liegt öffentlich lesbar im Storage. f) Ein Angreifer ändert den Preis im Request an den Bestellservice."
+    model: "a) Spoofing – Angriff auf die Authentizität. b) Repudiation – fehlende Nicht-Abstreitbarkeit, Gegenmaßnahme Logging/Signaturen. c) Denial of Service – Angriff auf die Verfügbarkeit, Gegenmaßnahme Filtering/Quotas. d) Elevation of Privilege – Verletzung der Autorisierung. e) Information Disclosure – Verletzung der Vertraulichkeit. f) Tampering – Verletzung der Integrität."
+    checklist:
+      - "a) Spoofing"
+      - "b) Repudiation"
+      - "c) Denial of Service"
+      - "d) Elevation of Privilege"
+      - "e) Information Disclosure"
+      - "f) Tampering"
+    explain_fa: "برای هر سناریو یک سؤال بپرس: «هویت جعل شده؟» (S)، «چیزی تغییر کرده؟» (T)، «کسی می‌تواند انکار کند؟» (R)، «کسی چیزی دیده که نباید؟» (I)، «سرویس از دسترس خارج شده؟» (D)، «کسی بیش از سهمش اجازه گرفته؟» (E). مورد d را با a قاطی نکن: در d کاربر با هویت واقعی خودش وارد شده و مشکل [[autorisierung]] است."
+    group: stride-zuordnung
+    slide: 77
+
+  - id: rc-03
+    type: recall
+    q: "Nennen Sie die sieben Phasen der Cyber Kill Chain nach Lockheed Martin in der richtigen Reihenfolge und beschreiben Sie jede Phase kurz."
+    model: "1. Reconnaissance (Identifizierung des Ziels): Aufklärung, Identifikation und Auswahl des Ziels. 2. Weaponization (Vorbereitung des Angriffs): Wahl der Werkzeuge, z. B. Malware mit Payload. 3. Delivery (Durchführung des Angriffs): Wahl des Mediums, z. B. USB, E-Mail, Webseite. 4. Exploitation: Ausnutzen einer Sicherheitslücke, Ausführung des Codes auf dem Zielsystem. 5. Installation (Implementierung einer Backdoor): Installation weiterer Zugriffsmöglichkeiten. 6. Command and Control (Fernsteuerung des Zielsystems): Zugriff von außerhalb. 7. Actions on Objectives (Zielerreichung): z. B. Exfiltrieren, Zerstören, Privilege-Eskalation."
+    checklist:
+      - "1. Reconnaissance – Aufklärung und Auswahl des Ziels"
+      - "2. Weaponization – Werkzeug/Malware mit Payload vorbereiten"
+      - "3. Delivery – Zustellung über E-Mail, USB, Webseite"
+      - "4. Exploitation – Code wird auf dem Zielsystem ausgeführt"
+      - "5. Installation – Backdoor bzw. weitere Zugriffsmöglichkeiten"
+      - "6. Command and Control und 7. Actions on Objectives"
+    explain_fa: "داستان را مثل یک دزدی تصور کن: خانه را شناسایی می‌کنی، ابزار می‌سازی، به در خانه می‌رسانی، قفل را باز می‌کنی، یک کلید یدکی جا می‌گذاری، از بیرون ارتباط را حفظ می‌کنی و در پایان اموال را می‌بری. اسلاید ۷۴ می‌گوید [[threat-modeling]] باید برای هر مرحله‌ی این زنجیره حمله‌های فرضی را پیدا کند؛ هر چه زودتر زنجیره قطع شود، بهتر."
+    group: kill-chain
+    slide: 72
+
+  - id: rc-04
+    type: recall
+    q: "Erklären Sie das DREAD-Modell: Wofür stehen die fünf Buchstaben, wie werden die Faktoren laut Folien eingestuft und wie wird im Anwendungsbeispiel die Bewertung berechnet und verwendet?"
+    model: "DREAD ist ein Bewertungsschema von Microsoft: Damage (Schadenspotential), Reproducibility (Reproduzierbarkeit), Exploitability (Ausnutzbarkeit: Aufwand, Know-how), Affected Users (Anzahl der betroffenen Benutzer) und Discoverability (Auffindbarkeit). Jeder Faktor wird mit 0, 5 oder 10 eingestuft, z. B. Ausnutzbarkeit 0 = physischer Zugriff nötig, 5 = Zugriff über LAN, 10 = über das Internet ausnutzbar; Auffindbarkeit 10 = Schwachstelle veröffentlicht. Das Rating ist der Durchschnitt der fünf Werte, z. B. Data Flow Sniffing (10+10+10+10+0)/5 = 8. Die Threats werden absteigend nach Rating sortiert, und für die höchsten (Sniffing 8, Replay 7) werden Mitigationsmaßnahmen festgelegt."
+    checklist:
+      - "Damage, Reproducibility, Exploitability, Affected Users, Discoverability"
+      - "Skala je Faktor 0 / 5 / 10"
+      - "ein Beispiel für eine Einstufung, z. B. Exploitability: physisch / LAN / Internet"
+      - "Rating = Durchschnitt der fünf Werte"
+      - "absteigend sortieren und die höchsten Threats zuerst mitigieren"
+    explain_fa: "[[dread]] جواب سؤال «اول کدام تهدید را درمان کنیم؟» است. STRIDE فهرست تهدیدها را می‌دهد، DREAD هر تهدید را امتیاز می‌دهد، و فقط تهدیدهای بالای فهرست به مرحله‌ی [[mitigation]] می‌روند. توجه: اسلایدها فرمول میانگین را صریح نمی‌نویسند و یک ردیف جدول (ID 1) با آن نمی‌خواند؛ بخش «سؤالات باز» را ببین."
+    group: dread
+    slide: 87
+
+  - id: rc-05
+    type: recall
+    q: "Nennen Sie die sieben Stages des Threat-Modeling-Frameworks PASTA in der richtigen Reihenfolge."
+    model: "Stage I: Define objectives (Geschäfts-, Sicherheits- und Compliance-Ziele, vorläufige Business Impact Analysis). Stage II: Define technical scope (Anwendungsgrenzen und Abhängigkeiten). Stage III: Application Decomposition (Datenflussdiagramme, Vertrauensgrenzen, Benutzer und Rollen, Einstiegspunkte). Stage IV: Threat Analysis. Stage V: Vulnerability and weakness analysis (z. B. mit CWE, CVE, CVSS). Stage VI: Attack modeling (Angriffsfläche, Angriffsbäume, Angriffspfade). Stage VII: Risk and Impact Analysis (Business Impact, Restrisiko, Mitigationsstrategie)."
+    checklist:
+      - "I Define objectives"
+      - "II Define technical scope"
+      - "III Application Decomposition"
+      - "IV Threat Analysis"
+      - "V Vulnerability and weakness analysis"
+      - "VI Attack modeling und VII Risk and Impact Analysis"
+    explain_fa: "[[pasta]] مثل یک قیف است: از اهداف کسب‌وکار شروع می‌کند، سیستم را تکه‌تکه می‌کند، تهدید و آسیب‌پذیری را پیدا می‌کند، حمله را شبیه‌سازی می‌کند (با [[angriffsbaum]] و [[angriffsflaeche]]) و دوباره به زبان کسب‌وکار، یعنی ریسک و اثر، برمی‌گردد. جمله‌ی حفظی: «هدف، دامنه، تجزیه، تهدید، آسیب‌پذیری، حمله، ریسک»."
+    group: pasta
+    slide: 90

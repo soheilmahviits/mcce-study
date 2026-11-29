@@ -1,0 +1,480 @@
+lesson: sms-ilv-01b
+course: sms
+title: "LV 1b – Microservice Patterns"
+source: "01_LV.pdf (SECIL-ILV 01 – Microservices Patterns), Folien 31–61; inhaltsgleich wiederholt in 02_LV.pdf, Folien 2–31"
+examLang: de
+
+terms:
+  - id: 4-plus-1-view-model
+    de: "das 4+1-Sichtenmodell, –"
+    en: "4+1 view model"
+    fa: "مدل دیدهای ۴+۱"
+    note_fa: "چهار دید (منطقی، پیاده‌سازی، فرایند، استقرار) که هر کدام یک جنبه‌ی معماری را توصیف می‌کنند، به‌علاوه‌ی سناریوها (+1) که این دیدها را «زنده» می‌کنند."
+    slide: 34
+  - id: shared-library
+    de: "die gemeinsam genutzte Bibliothek (Shared Library), -en"
+    en: "shared library"
+    fa: "کتابخانه‌ی مشترک"
+    note_fa: "کدی که چند سرویس با هم استفاده می‌کنند؛ مجاز اما خطرناک، چون سرویس‌ها را به هم گره می‌زند. فقط برای کارکردهایی که (تقریباً) هرگز تغییر نمی‌کنند."
+    slide: 36
+  - id: decompose-pattern
+    de: "das Zerlegungsmuster (Decompose Pattern), -"
+    en: "decomposition pattern"
+    fa: "الگوی تجزیه"
+    note_fa: "شکستن سیستم به میکروسرویس‌ها بر اساس توانمندی‌های کسب‌وکار (Business Capability) یا زیردامنه‌ها (Sub-domain، DDD)، نه بر اساس لایه‌های فنی."
+    slide: 40
+  - id: business-capability
+    de: "die Geschäftsfähigkeit (Business Capability), -en"
+    en: "business capability"
+    fa: "توانمندی کسب‌وکار"
+    note_fa: "کاری که کسب‌وکار انجام می‌دهد تا ارزش بسازد؛ مثال بیمه: مدیریت خسارت، صورت‌حساب، انطباق با مقررات. معمولاً پایدار است."
+    slide: 40
+  - id: domain-driven-design
+    de: "das Domain-Driven Design (DDD), –"
+    en: "domain-driven design (DDD)"
+    fa: "طراحی دامنه‌محور"
+    note_fa: "رویکردی در توسعه‌ی نرم‌افزار که مدل‌سازی و طراحی را بر دامنه‌ی کسب‌وکار زیرین بنا می‌کند."
+    slide: 41
+  - id: subdomain
+    de: "die Unterdomäne (Sub-domain), -n"
+    en: "subdomain"
+    fa: "زیردامنه"
+    note_fa: "بخش مشخص و قابل‌مدیریتی از یک دامنه‌ی کسب‌وکار پیچیده که مستقل بررسی و پیاده‌سازی می‌شود؛ خودش یک میکروسرویس است یا بخشی از آنها را در بر دارد."
+    slide: 41
+  - id: api-composition
+    de: "das API-Composition-Pattern, -s"
+    en: "API composition pattern"
+    fa: "الگوی ترکیب API"
+    note_fa: "یک API Composer پرس‌وجو را با فراخوانی چند سرویس تأمین‌کننده انجام می‌دهد و نتیجه‌ها را در حافظه کنار هم می‌گذارد."
+    slide: 44
+  - id: cqrs
+    de: "die Command Query Responsibility Segregation (CQRS), –"
+    en: "command query responsibility segregation (CQRS)"
+    fa: "تفکیک مسئولیت فرمان و پرس‌وجو"
+    note_fa: "فرمان‌ها (تغییر وضعیت) و پرس‌وجوها (خواندن وضعیت) با مدل‌های جدا اداره می‌شوند تا هر کدام مستقل بهینه و مقیاس داده شوند."
+    slide: 45
+  - id: synchrone-kommunikation
+    de: "die synchrone Kommunikation, -en"
+    en: "synchronous communication"
+    fa: "ارتباط همگام"
+    note_fa: "کلاینت درخواست می‌فرستد، منتظر پاسخ می‌ماند و در این مدت مسدود است؛ مثال: HTTP با REST یا gRPC."
+    slide: 47
+  - id: asynchrone-kommunikation
+    de: "die asynchrone Kommunikation, -en"
+    en: "asynchronous communication"
+    fa: "ارتباط ناهمگام"
+    note_fa: "کلاینت درخواست می‌فرستد و منتظر نمی‌ماند؛ پاسخ اگر بیاید بعداً می‌آید؛ مثال: ارتباط مبتنی بر پیام."
+    slide: 47
+  - id: rest
+    de: "der Representational State Transfer (REST), –"
+    en: "REST (representational state transfer)"
+    fa: "رِست (انتقال حالت بازنمایی‌شده)"
+    note_fa: "سبک معماری روی HTTP؛ منبع (Resource) معمولاً یک شیء کسب‌وکار مثل مشتری است؛ GET می‌خواند، POST می‌سازد، PUT به‌روز می‌کند."
+    slide: 49
+  - id: messaging
+    de: "das Messaging, –"
+    en: "messaging"
+    fa: "پیام‌رسانی"
+    note_fa: "سبک ارتباط ناهمگام با پیام (Header و Body) از راه کانال‌ها؛ معمولاً با یک Message Broker، اما بدون Broker هم شدنی است."
+    slide: 50
+  - id: message-broker
+    de: "der Message Broker, -"
+    en: "message broker"
+    fa: "کارگزار پیام"
+    note_fa: "واسطی بین سرویس‌ها که پیام‌ها را می‌گیرد، نگه می‌دارد و به مصرف‌کننده‌ها می‌رساند؛ مثال‌های رایج: RabbitMQ، Apache Kafka."
+    slide: 50
+  - id: point-to-point-channel
+    de: "der Point-to-Point-Channel, -s"
+    en: "point-to-point channel"
+    fa: "کانال نقطه‌به‌نقطه"
+    note_fa: "هر پیام دقیقاً به یک مصرف‌کننده می‌رسد."
+    slide: 50
+  - id: publish-subscribe-channel
+    de: "der Publish-Subscribe-Channel, -s"
+    en: "publish-subscribe channel"
+    fa: "کانال انتشار و اشتراک"
+    note_fa: "هر پیام به همه‌ی مصرف‌کننده‌های مشترک می‌رسد (ارتباط یک‌به‌چند)."
+    slide: 50
+  - id: service-discovery
+    de: "die Service Discovery, –"
+    en: "service discovery"
+    fa: "کشف سرویس"
+    note_fa: "پیدا کردن اطلاعات شبکه‌ای (IP و پورت) نمونه‌های فعلی یک سرویس، به‌ویژه در ابر که نمونه‌ها مدام ساخته و حذف می‌شوند."
+    slide: 54
+  - id: service-registry
+    de: "die Service Registry, -s"
+    en: "service registry"
+    fa: "رجیستری سرویس"
+    note_fa: "پایگاه‌داده‌ای با اطلاعات شبکه‌ای سرویس‌ها که با شروع و توقف هر نمونه به‌روز می‌شود."
+    slide: 54
+  - id: acid
+    de: "die ACID-Transaktion, -en"
+    en: "ACID transaction"
+    fa: "تراکنش ACID"
+    note_fa: "Atomic (همه یا هیچ)، Consistency (فقط داده‌ی معتبر ذخیره می‌شود)، Isolation (تراکنش‌ها روی هم اثر ندارند)، Durability (داده‌ی نوشته‌شده از دست نمی‌رود)."
+    slide: 56
+  - id: saga
+    de: "das Saga-Pattern, -s"
+    en: "saga pattern"
+    fa: "الگوی ساگا"
+    note_fa: "دنباله‌ای از تراکنش‌های محلی که با پیام‌رسانی ناهمگام هماهنگ می‌شوند؛ در خطا، گام‌های جبرانی تغییرات قبلی را برمی‌گردانند."
+    slide: 56
+  - id: kompensierende-transaktion
+    de: "die kompensierende Transaktion, -en"
+    en: "compensating transaction"
+    fa: "تراکنش جبرانی"
+    note_fa: "گامی که اثر یک تراکنش محلیِ قبلاً انجام‌شده را از نظر منطقی خنثی می‌کند، مثلاً «لغو سفارش» به‌جای «ساخت سفارش»."
+    slide: 56
+  - id: transactional-outbox
+    de: "das Transactional-Outbox-Pattern, -s"
+    en: "transactional outbox pattern"
+    fa: "الگوی صندوق خروجی تراکنشی"
+    note_fa: "در اسلایدها فقط حوزه‌ی «Transactional messaging» نام برده شده؛ این الگو از همان حوزه است: پیام در همان تراکنش محلی در جدول outbox نوشته و بعد جداگانه به Broker فرستاده می‌شود."
+    slide: 55
+  - id: api-gateway
+    de: "das API-Gateway, -s"
+    en: "API gateway"
+    fa: "دروازه‌ی API"
+    note_fa: "تنها نقطه‌ی ورود کلاینت‌های بیرونی: مسیریابی، بررسی احراز هویت (توکن)، سرآیندهای امنیتی، پنهان‌کردن زیرساخت داخلی؛ عیب: نیاز به دسترس‌پذیری بسیار بالا."
+    slide: 58
+  - id: circuit-breaker
+    de: "der Circuit Breaker, -"
+    en: "circuit breaker"
+    fa: "قطع‌کننده‌ی مدار"
+    note_fa: "پراکسی جلوی یک سرویس که موفقیت و شکست درخواست‌ها را می‌شمارد و بعد از رسیدن به نرخ خطای مشخص، درخواست‌ها را برای مدتی (Timeout) فوراً رد می‌کند."
+    slide: 60
+
+questions:
+  - id: tf-01
+    type: tf
+    q: "Das 4+1-Sichtenmodell beschreibt eine Softwarearchitektur mit vier Sichten; die zusätzliche Szenarien-Sicht zeigt, wie die Elemente der Sichten zusammenspielen, um Anfragen zu bearbeiten."
+    answer: true
+    explain_fa: "طبق اسلاید ۳۴، [[4-plus-1-view-model]] چهار دید دارد که هر کدام جنبه‌ای از معماری و عناصر خاص خود را توصیف می‌کند. «+1» دید «Animate» یا سناریوهاست: نشان می‌دهد عناصر دیدهای مختلف برای پاسخ به یک درخواست چطور با هم کار می‌کنند."
+    group: view-model
+    slide: 34
+
+  - id: tf-02
+    type: tf
+    q: "In der Deployment-Sicht des 4+1-Sichtenmodells bestehen die Elemente aus Klassen und Packages."
+    answer: false
+    correction: "Klassen und Packages sind die Elemente der logischen Sicht; die Deployment-Sicht enthält Maschinen und Prozesse, ihre Beziehungen sind das Networking."
+    explain_fa: "نمودار اسلاید ۳۴: دید منطقی = آنچه توسعه‌دهنده می‌نویسد (کلاس و پکیج)؛ دید پیاده‌سازی = خروجی سیستم ساخت (ماژول‌های JAR، اجزای WAR یا فایل اجرایی)؛ دید فرایند = اجزای در حال اجرا (فرایندها و ارتباط بین‌فرایندی)؛ دید استقرار = فرایندها روی «ماشین‌ها» با شبکه."
+    why_tempting_fa: "در زبان روزمره «استقرار» با کد و پکیج‌ها گره خورده است («پکیج را مستقر کن»)؛ اما در این مدل، استقرار درباره‌ی ماشین‌ها و شبکه است."
+    group: view-model
+    slide: 34
+
+  - id: tf-03
+    type: tf
+    q: "Loose Coupling erlaubt es Microservices, sich eine gemeinsame Datenbank zu teilen, solange alle Zugriffe dokumentiert sind."
+    answer: false
+    correction: "Loose Coupling verbietet das Teilen von Datenbanken; alle Interaktionen geschehen über Schnittstellen (APIs)."
+    explain_fa: "اسلاید ۳۵ با علامت تعجب می‌گوید [[lose-kopplung]] «اشتراک پایگاه‌داده را ممنوع می‌کند!». مستندسازی کمکی نمی‌کند: ساختار جدول‌ها بخشی از پیاده‌سازی است و اگر سرویس دیگری مستقیم به آن دست بزند، دیگر نمی‌توان پیاده‌سازی را بی‌خبر از مصرف‌کننده‌ها عوض کرد. راه درست: [[database-per-service]]."
+    why_tempting_fa: "در شرکت‌ها «مستند کن و بعد استفاده کن» برای خیلی چیزها کافی است و پایگاه‌داده‌ی مشترک ساده‌ترین راه اشتراک داده به نظر می‌رسد."
+    group: loose-coupling
+    slide: 35
+
+  - id: tf-04
+    type: tf
+    q: "Loose Coupling ermöglicht es, die Implementierung eines Services auszutauschen, ohne die Clients anpassen zu müssen."
+    answer: true
+    explain_fa: "چون طبق اسلاید ۳۵ همه‌ی تعامل‌ها از راه [[api]] انجام می‌شود، کلاینت فقط قرارداد را می‌شناسد. مثلاً می‌توان سرویس را از جاوا به Go بازنویسی کرد یا پایگاه‌داده‌اش را عوض کرد؛ تا وقتی API همان است، کلاینت چیزی نمی‌فهمد."
+    group: loose-coupling
+    slide: 35
+
+  - id: tf-05
+    type: tf
+    q: "Shared Libraries sind in Microservice-Architekturen laut Folien grundsätzlich verboten, weil sie Services koppeln."
+    answer: false
+    correction: "Shared Libraries sind grundsätzlich noch möglich, aber Vorsicht vor dem Coupling; sie sollten nur für Funktionen eingesetzt werden, die sich (so gut wie) niemals ändern."
+    explain_fa: "اسلاید ۳۶ [[shared-library]] را ممنوع نمی‌کند، بلکه هشدار می‌دهد: اگر کتابخانه تغییر کند، همه‌ی سرویس‌هایی که از آن استفاده می‌کنند باید دوباره ساخته شوند. پس فقط برای چیزهای پایدار، مثلاً یک کلاس «مبلغ پولی»، مناسب است."
+    why_tempting_fa: "جمله‌ی قبلی، یعنی ممنوعیت اشتراک پایگاه‌داده، در ذهن است و آدم آن را به کتابخانه‌ها هم تعمیم می‌دهد."
+    group: shared-library
+    slide: 36
+
+  - id: tf-06
+    type: tf
+    q: "Ändert sich eine Shared Library, müssen alle Services, die sie verwenden, neu gebaut werden."
+    answer: true
+    explain_fa: "این دقیقاً مثال اسلاید ۳۶ برای خطر «Coupling» است. [[shared-library]] داخل آرتیفکت هر سرویس قرار می‌گیرد؛ تغییر آن یعنی ساخت، آزمون و انتشار دوباره‌ی همه‌ی سرویس‌های وابسته، شبیه همان «همه یا هیچ» در [[monolith]]."
+    group: shared-library
+    slide: 36
+
+  - id: tf-07
+    type: tf
+    q: "Laut Folien ist die Anzahl der Codezeilen die beste Metrik, um zu entscheiden, ob ein Service „micro“ genug ist."
+    answer: false
+    correction: "Größe ist grundsätzlich keine gute Metrik; ein Microservice sollte von einem kleinen Team mit minimaler Management-Zeit und minimaler Abstimmungszeit mit anderen Teams entwickelbar sein."
+    explain_fa: "اسلاید ۳۶: معیار درست، سازمانی است نه عددی. اگر یک تیم کوچک بتواند سرویس را بدون جلسه‌های هماهنگی دائمی با تیم‌های دیگر توسعه دهد و منتشر کند، اندازه درست است. این با [[conways-law]] جور است."
+    why_tempting_fa: "خود واژه‌ی «میکرو» اندازه را به ذهن می‌آورد و تعداد خط کد ساده‌ترین عدد قابل اندازه‌گیری است."
+    group: shared-library
+    slide: 36
+
+  - id: tf-08
+    type: tf
+    q: "Patterns sind Schablonen für Problemlösungen, die meist schon viele Erfahrungswerte – auch zur Security – enthalten."
+    answer: true
+    explain_fa: "اسلاید ۳۷: الگوها قالب حل مسئله‌اند، یافتن راه‌حل را سریع می‌کنند و تجربه‌ی زیادی در خود دارند؛ اسلاید عمداً «حتی امنیت!» را اضافه کرده، چون موضوع این درس میکروسرویس‌های امن است. مثال: [[api-gateway]] بررسی توکن را در یک نقطه متمرکز می‌کند."
+    slide: 37
+
+  - id: tf-09
+    type: tf
+    q: "Patterns sollten laut Folien ausschließlich in der Phase der Architekturentwicklung angewendet werden."
+    answer: false
+    correction: "Patterns sollten in den verschiedensten Phasen angewendet werden: Entwicklung der Architektur, Softwareentwicklung, Testing, Betrieb usw."
+    explain_fa: "اسلاید ۳۷ چهار مرحله را نام می‌برد و با «و غیره» تمام می‌کند. نمودار کنار اسلاید هم نشان می‌دهد الگو در همه‌ی سطح‌ها هست، از Clean Code و الگوهای طراحی تا سبک‌ها و الگوهای معماری. در درس هم [[circuit-breaker]] الگوی دوران بهره‌برداری است، نه فقط طراحی."
+    why_tempting_fa: "بیشتر الگوهای این درس «الگوی معماری» نام دارند؛ پس آدم فکر می‌کند فقط هنگام طراحی معماری کاربرد دارند."
+    slide: 37
+
+  - id: tf-10
+    type: tf
+    q: "Ein Vorteil des Business-Capability-Patterns ist, dass Geschäftsfähigkeiten meist stabil sind, was zu einer insgesamt stabileren Systemarchitektur führt."
+    answer: true
+    explain_fa: "اسلاید ۴۰: فناوری‌ها و فرایندهای داخلی مدام عوض می‌شوند، اما اینکه یک بیمه «خسارت را مدیریت می‌کند» یا «صورت‌حساب صادر می‌کند» سال‌ها ثابت می‌ماند. اگر مرز سرویس‌ها روی [[business-capability]] باشد، مرزها هم پایدار می‌مانند."
+    group: decompose
+    slide: 40
+
+  - id: tf-11
+    type: tf
+    q: "Beim Sub-domain-Pattern wird ein System entlang technischer Schichten wie Benutzeroberfläche, Geschäftslogik und Datenbank in Services zerlegt."
+    answer: false
+    correction: "Beim Sub-domain-Pattern (DDD) wird eine komplexe Geschäftsdomäne in kleinere, handhabbare Unterdomänen zerlegt; Services werden um Geschäftsfähigkeiten bzw. Sub-domains statt um technische Gegebenheiten gestaltet."
+    explain_fa: "اسلاید ۴۱ تجزیه را بر اساس [[subdomain]] در [[domain-driven-design]] توضیح می‌دهد و اسلاید ۴۲ صریحاً می‌گوید سرویس‌ها حول توانمندی‌های کسب‌وکار یا زیردامنه‌ها طراحی می‌شوند، «به‌جای جهت‌گیری بر اساس شرایط فنی». تقسیم لایه‌ای فنی همان چیزی است که [[conways-law]] درباره‌اش هشدار می‌دهد."
+    why_tempting_fa: "معماری سه‌لایه‌ای (UI، منطق، داده) رایج‌ترین تقسیم‌بندی است که در دوره‌های برنامه‌نویسی یاد گرفته می‌شود."
+    group: decompose
+    slide: 42
+
+  - id: tf-12
+    type: tf
+    q: "Beim API-Composition-Pattern löst ein API Composer Abfragen an mehrere Provider-Services aus und führt die Ergebnisse anschließend zusammen."
+    answer: true
+    explain_fa: "نمودار اسلاید ۴۴: کلاینت `query()` را روی API Composer صدا می‌زند و او `queryA()`، `queryB()` و `queryC()` را روی سه سرویس تأمین‌کننده اجرا می‌کند. [[api-composition]] ساده‌ترین راه برای پرس‌وجویی است که داده‌اش، به خاطر [[database-per-service]]، در چند سرویس پخش است."
+    group: querying
+    slide: 44
+
+  - id: tf-13
+    type: tf
+    q: "Bei CQRS werden Lese- und Schreiboperationen über dasselbe Datenmodell abgewickelt, damit beide stets gemeinsam skaliert werden."
+    answer: false
+    correction: "Bei CQRS werden Commands und Queries getrennt behandelt; durch separate Lese- und Schreibmodelle lassen sich beide unabhängig voneinander optimieren und skalieren."
+    explain_fa: "اسلاید ۴۵: [[cqrs]] مسئولیت خواندن و نوشتن را جدا می‌کند. فرمان‌ها وضعیت را تغییر می‌دهند و پرس‌وجوها فقط وضعیت را می‌خوانند. با مدل‌های جدا می‌توان منطق یکی را عوض کرد بی‌آنکه دیگری آسیب ببیند؛ نتیجه: کارایی، انعطاف، مقیاس‌پذیری و نگه‌داری‌پذیری بهتر."
+    why_tempting_fa: "در برنامه‌های معمولی همیشه یک مدل داده برای همه‌چیز داریم و «یکپارچگی» حس امنیت می‌دهد؛ اما ایده‌ی CQRS دقیقاً شکستن همین عادت است."
+    group: querying
+    slide: 45
+
+  - id: tf-14
+    type: tf
+    q: "Im CQRS-Beispiel der Folien abonniert ein Order History Service Events anderer Services und hält für Abfragen eine eigene View-Datenbank."
+    answer: true
+    explain_fa: "در نمودار اسلاید ۴۵ سرویس‌های سفارش، آشپزخانه، تحویل و حسابداری رویدادهایشان (Order events، Ticket events و …) را منتشر می‌کنند. Event Handlerهای Order History Service آنها را می‌گیرند و در Order History View database ذخیره می‌کنند؛ پرس‌وجوهایی مثل `findOrderHistory()` فقط از همین پایگاه‌داده‌ی خواندنی جواب داده می‌شوند."
+    group: querying
+    slide: 45
+
+  - id: tf-15
+    type: tf
+    q: "gRPC wird in den Folien als Beispiel für asynchrone, nachrichtenbasierte Kommunikation genannt."
+    answer: false
+    correction: "HTTP, z. B. REST oder gRPC, ist laut Folien ein Beispiel für synchrone Kommunikation; Beispiel für asynchrone Kommunikation ist die nachrichtenbasierte Kommunikation."
+    explain_fa: "اسلاید ۴۷: در [[synchrone-kommunikation]] کلاینت درخواست می‌فرستد، منتظر می‌ماند و مسدود می‌شود؛ مثال: HTTP با REST یا gRPC. در [[asynchrone-kommunikation]] کلاینت منتظر نمی‌ماند یا اصلاً پاسخی انتظار ندارد؛ مثال: ارتباط مبتنی بر پیام."
+    why_tempting_fa: "gRPC از Protocol Buffers استفاده می‌کند که در همان اسلاید زیر «قالب پیام» آمده، و امکان استریم هم دارد؛ پس با «پیام» و «ناهمگام» تداعی می‌شود."
+    group: kommunikation
+    slide: 47
+
+  - id: tf-16
+    type: tf
+    q: "Avro und Protocol Buffers sind binäre Nachrichtenformate, JSON und XML dagegen menschenlesbare."
+    answer: true
+    explain_fa: "طبق اسلاید ۴۷ پیام‌ها قالب و ویژگی‌های تعریف‌شده دارند. JSON و XML متنی‌اند و انسان می‌تواند بخواندشان؛ Avro و Protocol Buffers دودویی‌اند، کوچک‌تر و سریع‌تر پردازش می‌شوند اما بدون ابزار خوانا نیستند."
+    group: kommunikation
+    slide: 47
+
+  - id: tf-17
+    type: tf
+    q: "Die Interaktionsart Publish/Subscribe ist laut Folien eine synchrone One-to-One-Interaktion."
+    answer: false
+    correction: "Publish/Subscribe ist eine asynchrone One-to-Many-Interaktion; die synchrone One-to-One-Interaktion ist Request/Response."
+    explain_fa: "جدول اسلاید ۴۸ دو بُعد دارد: یک‌به‌یک یا یک‌به‌چند، و همگام یا ناهمگام. همگام و یک‌به‌یک = Request/Response. ناهمگام و یک‌به‌یک = Asynchronous request/response و One-way notifications. ناهمگام و یک‌به‌چند = Publish/subscribe و Publish/async responses. خانه‌ی همگام و یک‌به‌چند خالی است."
+    why_tempting_fa: "Publish/Subscribe اولین نام آشنا در جدول است و جای خانه‌ها به‌راحتی قاطی می‌شود؛ کلید: «انتشار» یعنی برای چند گیرنده، و ناشر منتظر کسی نمی‌ماند."
+    group: kommunikation
+    slide: 48
+
+  - id: tf-18
+    type: tf
+    q: "Bei REST erstellt POST eine neue Ressource, PUT aktualisiert eine Ressource und GET fragt ein Objekt ab."
+    answer: true
+    explain_fa: "این سه فعل HTTP در اسلاید ۴۹ آمده‌اند. در [[rest]] منبع (Resource) معمولاً یک شیء کسب‌وکار یا فهرستی از آنهاست، مثلاً مشتری. در اسلاید ۲۹ DELETE هم برای حذف در کنار این سه آمده است (CRUD)."
+    group: kommunikation
+    slide: 49
+
+  - id: tf-19
+    type: tf
+    q: "Messaging setzt zwingend einen Message Broker voraus; eine brokerlose Architektur ist nicht möglich."
+    answer: false
+    correction: "Messaging verwendet üblicherweise einen Message Broker zwischen den Services; brokerless ist jedoch auch möglich."
+    explain_fa: "اسلاید ۵۰: [[messaging]] معمولاً از یک [[message-broker]] بین سرویس‌ها استفاده می‌کند، اما «بدون Broker هم ممکن است»؛ در آن حالت سرویس‌ها پیام‌ها را مستقیم برای هم می‌فرستند. Broker پیام‌ها را نگه می‌دارد و فرستنده و گیرنده را از هم جدا می‌کند، اما خودش یک جزء اضافه برای نگه‌داری است."
+    why_tempting_fa: "در عمل تقریباً همه‌ی مثال‌ها (RabbitMQ، Kafka) Broker دارند و «معمولاً» به «همیشه» تبدیل می‌شود."
+    group: messaging
+    slide: 50
+
+  - id: tf-20
+    type: tf
+    q: "Eine Nachricht besteht aus Header und Body; der Header enthält Name-Value-Paare, die den Body beschreiben, sowie eine ID."
+    answer: true
+    explain_fa: "ساختار پیام در اسلاید ۵۰: سرآیند (Header) با جفت‌های نام و مقدار و یک شناسه، و بدنه (Body) با محتوای اصلی. نمودار دوم همان اسلاید نشان می‌دهد چرا شناسه مهم است: سرویس پاسخ را با CorrelationId برابر با MessageId درخواست، به Reply channel می‌فرستد تا کلاینت بفهمد پاسخ مال کدام درخواست است."
+    group: messaging
+    slide: 50
+
+  - id: tf-21
+    type: tf
+    q: "Ein Point-to-Point-Channel stellt jede Nachricht allen Consumers bereit."
+    answer: false
+    correction: "Ein Point-to-Point-Channel liefert eine Nachricht an genau einen Consumer; beim Publish-Subscribe-Channel wird jede Nachricht allen Consumers bereitgestellt."
+    explain_fa: "اسلاید ۵۰ دو نوع کانال دارد. [[point-to-point-channel]] مثل صف یک باجه است: هر پیام را دقیقاً یک مصرف‌کننده برمی‌دارد، مناسب برای فرمان‌ها. [[publish-subscribe-channel]] مثل یک خبرنامه است: هر مشترک یک نسخه می‌گیرد، مناسب برای رویدادها."
+    why_tempting_fa: "«نقطه‌به‌نقطه» می‌تواند این حس را بدهد که پیام به «همه‌ی نقطه‌ها» می‌رسد؛ اما منظور یک نقطه به یک نقطه است."
+    group: messaging
+    slide: 50
+
+  - id: tf-22
+    type: tf
+    q: "Das Auswahlkriterium Durability bei Message Brokern beschreibt, ob ein Client auch Nachrichten erhält, die während seiner Abwesenheit bereitgestellt wurden."
+    answer: true
+    explain_fa: "این تعریف اسلاید ۵۱ است. آن را با Persistence قاطی نکن: Persistence می‌پرسد آیا Broker پیام‌ها را روی دیسک می‌نویسد یا فقط در حافظه نگه می‌دارد. سایر معیارها: زبان‌های پشتیبانی‌شده، استانداردها (AMQP، STOMP)، ترتیب پیام، تضمین تحویل، مقیاس‌پذیری، تأخیر و مصرف‌کننده‌های هم‌زمان."
+    group: messaging
+    slide: 51
+
+  - id: tf-23
+    type: tf
+    q: "Bei der Server-side Discovery fragt der Client selbst die Service Registry ab und wählt eine Instanz des Zielservices aus."
+    answer: false
+    correction: "Das beschreibt die Client-side Discovery; bei der Server-side Discovery übernimmt die Deployment-Infrastruktur, z. B. Docker oder Kubernetes, das Service Discovery DNS-basiert."
+    explain_fa: "اسلاید ۵۴ دو نوع اصلی [[service-discovery]] را جدا می‌کند. نوع ۱: سرویس‌ها و کلاینت‌ها مستقیم با [[service-registry]] کار می‌کنند (Self-Registration و Client-side discovery). نوع ۲: زیرساخت استقرار این کار را انجام می‌دهد (3rd Party Registration با یک Registrar و Server-side Discovery بر پایه‌ی DNS)."
+    why_tempting_fa: "در هر دو نوع یک رجیستری هست و «کلاینت سرویس را پیدا می‌کند»؛ تفاوت فقط در این است که چه کسی از رجیستری می‌پرسد."
+    group: discovery
+    slide: 54
+
+  - id: tf-24
+    type: tf
+    q: "Beim Self-Registration-Pattern registriert sich ein Service selbst mit IP-Adresse und Health-Check-URL in der Service Registry."
+    answer: true
+    explain_fa: "طبق اسلاید ۵۴، در Self-Registration خود نمونه‌ی سرویس هنگام شروع، نشانی IP و یک URL برای بررسی سلامت (Health-Check) را در [[service-registry]] ثبت می‌کند و هنگام توقف حذف می‌کند. نمودار اسلاید نشان می‌دهد چرا لازم است: نمونه‌ها IP پویا دارند و پیوسته ساخته و حذف می‌شوند."
+    group: discovery
+    slide: 54
+
+  - id: tf-25
+    type: tf
+    q: "Eine Saga ist eine einzige verteilte ACID-Transaktion, die alle beteiligten Microservices gleichzeitig sperrt."
+    answer: false
+    correction: "Eine Saga ist eine Sequenz lokaler Transaktionen, die durch asynchrones Messaging koordiniert wird; schlägt eine Transaktion fehl, werden kompensierende Schritte ausgeführt."
+    explain_fa: "اسلاید ۵۶: وقتی مونولیت را به میکروسرویس‌ها مهاجرت می‌دهی، تراکنش‌های [[acid]] آن احتمالاً بین چند سرویس تقسیم می‌شوند. [[saga]] به‌جای یک قفل بزرگ، هر سرویس را با تراکنش محلی خودش کار می‌کند و با پیام یا رویداد، تراکنش محلی بعدی را راه می‌اندازد."
+    why_tempting_fa: "هدف ساگا هم سازگاری داده بین چند سرویس است، پس آدم فکر می‌کند همان تراکنش توزیع‌شده‌ی کلاسیک است؛ اما ساگا عمداً قفل سراسری ندارد."
+    group: saga
+    slide: 56
+
+  - id: tf-26
+    type: tf
+    q: "Schlägt in einer Saga eine lokale Transaktion fehl, werden kompensierende Schritte ausgeführt, um die bereits durchgeführten Änderungen rückgängig zu machen."
+    answer: true
+    explain_fa: "این قلب [[saga]] است (اسلاید ۵۶). چون تراکنش‌های محلی قبلی واقعاً commit شده‌اند، نمی‌توان آنها را rollback کرد؛ به‌جایش یک [[kompensierende-transaktion]] اجرا می‌شود، مثلاً «رزرو انبار را آزاد کن» یا «پول را برگردان»."
+    group: saga
+    slide: 56
+
+  - id: tf-27
+    type: tf
+    q: "Das „I“ in ACID steht für Integrity und bedeutet, dass nur gültige Daten gespeichert werden."
+    answer: false
+    correction: "Das „I“ steht für Isolation: Transaktionen beeinflussen sich nicht gegenseitig; dass nur gültige Daten gespeichert werden, beschreibt Consistency."
+    explain_fa: "اسلاید ۵۶ چهار حرف [[acid]] را این‌طور معنی می‌کند: Atomic (همه یا هیچ)، Consistency (فقط داده‌ی معتبر ذخیره می‌شود)، Isolation (تراکنش‌ها روی هم اثر ندارند)، Durability (داده‌ی نوشته‌شده از دست نمی‌رود)."
+    why_tempting_fa: "Integrity (یکپارچگی) هم با I شروع می‌شود و در امنیت اطلاعات واژه‌ای بسیار رایج است؛ تعریف دوم هم واقعاً در اسلاید هست، اما برای حرف C."
+    group: saga
+    slide: 56
+
+  - id: tf-28
+    type: tf
+    q: "Ein API Gateway übernimmt oft IT-Security-Aufgaben, z. B. die Prüfung der Authentifizierung per Token und das Setzen von Security-Headern, und verdeckt den Aufbau der internen Infrastruktur."
+    answer: true
+    explain_fa: "اسلاید ۵۸ وظایف [[api-gateway]] را می‌شمارد: مسیریابی درخواست‌ها، وظایف امنیتی مثل بررسی احراز هویت (توکن) و تنظیم سرآیندهای امنیتی، و پنهان‌کردن ساختار داخلی. برای همین «بیش از یک reverse proxy ساده» است و «باید بسیار امن باشد!»."
+    group: gateway
+    slide: 58
+
+  - id: tf-29
+    type: tf
+    q: "Als Nachteil des API Gateways nennen die Folien, dass es die Anzahl der API-Aufrufe zwischen mobilem Client und Backend erhöht."
+    answer: false
+    correction: "Als Nachteil nennen die Folien die hohe Verfügbarkeitsanforderung an eine einzelne Komponente; die Zahl der Aufrufe über das langsame Netz sinkt sogar, da der Client nur noch einen Aufruf an das Gateway sendet."
+    explain_fa: "نمودار اسلاید ۵۹: بدون دروازه، اپ موبایل از راه اینترنت کند چهار فراخوانی جدا (getOrder، getDelivery، getBill، getTicket) می‌فرستد. با [[api-gateway]] فقط یک فراخوانی getOrderDetails روی اینترنت می‌رود و دروازه بقیه را در شبکه‌ی داخلی سریع (LAN) انجام می‌دهد. عیب واقعی طبق اسلاید ۵۸: یک جزء با نیاز دسترس‌پذیری بسیار بالا."
+    why_tempting_fa: "یک «ایستگاه اضافه» در مسیر حس می‌دهد که درخواست‌ها بیشتر می‌شوند؛ اما از دید کلاینت تعداد فراخوانی‌ها کمتر می‌شود."
+    group: gateway
+    slide: 59
+
+  - id: tf-30
+    type: tf
+    q: "Ein Circuit Breaker weist Anfragen für eine gewisse Zeit ab, sobald eine bestimmte Fehlerrate erreicht ist."
+    answer: true
+    explain_fa: "اسلاید ۶۰: [[circuit-breaker]] یک پراکسی جلوی سرویس اصلی است که تعداد درخواست‌های موفق و ناموفق را می‌شمارد. با رسیدن به نرخ خطای مشخص، درخواست‌ها برای مدتی (Timeout) رد می‌شوند. این‌طور دروازه منتظر سرویس بی‌پاسخ نمی‌ماند و منابعش تمام نمی‌شود. در خطا، بسته به مورد، یا خطا برمی‌گردد یا یک مقدار جایگزین (Fallback)."
+    group: gateway
+    slide: 60
+
+  - id: rc-01
+    type: recall
+    q: "Erklären Sie das SAGA-Pattern und begründen Sie, warum es in Microservice-Architekturen benötigt wird."
+    model: "Problem: Bei der Migration eines Monolithen werden ACID-Transaktionen potenziell auf mehrere Microservices mit jeweils eigener Datenbank aufgeteilt; eine einzelne ACID-Transaktion über alle Services ist nicht mehr möglich, und ohne vorsichtiges Vorgehen werden die Daten inkonsistent. Lösung: Eine Saga ist eine Sequenz lokaler Transaktionen, koordiniert durch asynchrones Messaging. Jede lokale Transaktion veröffentlicht eine Nachricht oder ein Event, das die nächste lokale Transaktion startet. Schlägt eine Transaktion fehl, führt die Saga kompensierende Schritte aus, die die bereits durchgeführten Änderungen rückgängig machen."
+    checklist:
+      - "Problem: ACID-Transaktionen werden auf mehrere Services aufgeteilt"
+      - "Saga = Sequenz lokaler Transaktionen"
+      - "Koordination über asynchrones Messaging, Nachricht/Event startet nächsten Schritt"
+      - "Fehlerfall: kompensierende Schritte machen Änderungen rückgängig"
+    explain_fa: "مثال برای حفظ کردن: سفارش غذا. ۱) سرویس سفارش، سفارش را با وضعیت «در انتظار» می‌سازد و رویداد می‌فرستد. ۲) سرویس آشپزخانه بلیت می‌سازد. ۳) سرویس حسابداری کارت را شارژ می‌کند و شکست می‌خورد. حالا گام‌های جبرانی: آشپزخانه بلیت را لغو می‌کند و سفارش «رد شد» می‌شود. پیش‌شرط همه‌ی این‌ها [[database-per-service]] است؛ با [[shared-database]] یک تراکنش [[acid]] معمولی کافی بود."
+    group: saga
+    slide: 56
+
+  - id: rc-02
+    type: recall
+    q: "Welche Aufgaben übernimmt ein API Gateway im External-API-Pattern, und welcher Nachteil ist damit verbunden?"
+    model: "Ohne API Gateway verbinden sich viele unterschiedliche Clients direkt mit vielen APIs, was zahlreiche Nachteile hat und auch die Informationssicherheitsziele bedroht. Das API Gateway ist für das Routen der Anfragen zuständig, übernimmt oftmals IT-Security-Aufgaben wie die Prüfung der Authentifizierung (Token) und das Setzen von Security-Headern und verdeckt den Aufbau der internen Infrastruktur. Es ist mehr als nur ein Reverse Proxy und muss sehr sicher sein. Zudem reduziert es die Zahl der Aufrufe über das langsame externe Netz (ein Aufruf statt vieler). Nachteil: hohe Verfügbarkeitsanforderung an eine einzelne Komponente."
+    checklist:
+      - "Routing der Anfragen"
+      - "Security: Token-Prüfung, Security-Header"
+      - "verdeckt die interne Infrastruktur, mehr als ein Reverse Proxy"
+      - "ein Aufruf statt vieler über das externe Netz"
+      - "Nachteil: hohe Verfügbarkeitsanforderung an eine Komponente"
+    explain_fa: "این الگو پل بین بخش معماری و بخش امنیت درس است: اسلاید ۵۸ صریحاً می‌گوید دسترسی مستقیم به سرویس‌ها «اهداف امنیت اطلاعات را هم تهدید می‌کند». [[api-gateway]] سطح حمله را به یک نقطه‌ی کنترل‌شده کم می‌کند، اما همان نقطه حالا حیاتی است؛ پس باید با چند نمونه و یک [[circuit-breaker]] در برابر سرویس‌های خراب محافظت شود."
+    group: gateway
+    slide: 58
+
+  - id: rc-03
+    type: recall
+    q: "Erklären Sie die zwei grundsätzlichen Arten der Service Discovery und nennen Sie die zugehörigen Patterns."
+    model: "Service Discovery dient dazu, Informationen zu Services zu finden, vor allem in der Cloud. Grundlage ist meist eine Service Registry, eine Datenbank mit Netzwerkinformationen zu den Services, die beim Start und Stopp von Services aktuell gehalten wird. Art 1: Services und Clients interagieren direkt mit der Service Registry – Patterns: Self-Registration (Service registriert sich selbst mit IP und Health-Check-URL) und Client-side Discovery (Client fragt die Registry ab und wählt eine Instanz). Art 2: Die Deployment-Infrastruktur erledigt das Service Discovery, z. B. Docker oder Kubernetes (DNS-basiert) – Patterns: 3rd Party Registration (meist über einen Registrar als Teil der Plattform) und Server-side Discovery (DNS-basiert)."
+    checklist:
+      - "Zweck: Netzwerkinformationen zu Services finden, v. a. in der Cloud"
+      - "Service Registry als Datenbank, bei Start/Stopp aktuell gehalten"
+      - "Art 1: Self-Registration und Client-side Discovery"
+      - "Art 2: Deployment-Infrastruktur, 3rd Party Registration und Server-side Discovery"
+    explain_fa: "برای حفظ کردن بپرس «چه کسی ثبت می‌کند و چه کسی می‌پرسد؟» در نوع ۱ هر دو کار با خود برنامه‌هاست: سرویس خودش ثبت می‌کند و کلاینت خودش می‌پرسد. در نوع ۲ هر دو با پلتفرم است: Registrar پلتفرم ثبت می‌کند و DNS یا روتر پلتفرم جواب می‌دهد. در Kubernetes کافی است به نام یک Service وصل شوی؛ این [[service-discovery]] سمت سرور است."
+    group: discovery
+    slide: 54
+
+  - id: rc-04
+    type: recall
+    q: "Vergleichen Sie das API-Composition-Pattern und CQRS als Patterns für Abfragen in einer Microservice-Architektur."
+    model: "Beide lösen das Problem, dass bei dezentralisierter Datenhaltung die Daten einer Abfrage über mehrere Services verteilt sind. Beim API-Composition-Pattern implementiert ein API Composer die Abfrage, indem er Abfragen an mehrere Provider-Services auslöst und die Ergebnisse zusammenführt; das ist einfach, erzeugt aber bei jeder Abfrage mehrere Aufrufe. Bei CQRS werden Commands, die den Zustand verändern, und Queries, die ihn abfragen, getrennt behandelt; ein eigenes Lesemodell, z. B. eine View-Datenbank, wird über Events der anderen Services aktuell gehalten. Lese- und Schreibmodell lassen sich so unabhängig optimieren und skalieren; CQRS wird häufig in komplexen Systemen für höhere Skalierbarkeit und Wartbarkeit eingesetzt."
+    checklist:
+      - "gemeinsames Problem: Daten über mehrere Services verteilt"
+      - "API Composition: Composer ruft Provider auf und führt Ergebnisse zusammen"
+      - "CQRS: Trennung von Commands und Queries, separate Modelle"
+      - "CQRS: Lesemodell über Events aktualisiert, unabhängig skalierbar"
+    explain_fa: "[[api-composition]] را با «پرسیدن در لحظه» به خاطر بسپار و [[cqrs]] را با «آماده‌کردن جواب از قبل». اولی ساده است اما اگر یکی از سرویس‌ها کند یا خراب باشد، کل پرس‌وجو کند یا ناقص می‌شود. دومی سریع و مقیاس‌پذیر است، اما پیچیده‌تر است و نمای خواندنی کمی دیرتر به‌روز می‌شود."
+    group: querying
+    slide: 45
+
+  - id: rc-05
+    type: recall
+    q: "Nennen Sie sechs Kriterien, die bei der Auswahl eines Message Brokers beachtet werden sollten."
+    model: "Unterstützte Programmiersprachen; unterstützte Messaging-Standards (z. B. AMQP, STOMP); Message Ordering – bleibt die Reihenfolge erhalten?; Delivery Guarantees – welche Zustellgarantien gibt der Broker?; Persistence – werden Nachrichten auf Disk geschrieben oder nur im Speicher gehalten?; Durability – erhält ein Client Nachrichten, die in seiner Abwesenheit bereitgestellt wurden?; Skalierbarkeit; Latenz; gleichzeitige Konsumenten."
+    checklist:
+      - "Programmiersprachen und Messaging-Standards (AMQP, STOMP)"
+      - "Message Ordering und Delivery Guarantees"
+      - "Persistence und Durability"
+      - "Skalierbarkeit, Latenz, gleichzeitige Konsumenten"
+    explain_fa: "نه معیار اسلاید ۵۱ را در سه گروه به خاطر بسپار: سازگاری (زبان، استاندارد)، اطمینان‌پذیری (ترتیب، تضمین تحویل، ماندگاری روی دیسک، دریافت پیام‌های زمان غیبت) و کارایی (مقیاس‌پذیری، تأخیر، مصرف‌کننده‌های هم‌زمان). گروه وسط به پرسش اسلاید ۵۲ ربط دارد: [[asynchrone-kommunikation]] فقط وقتی اطمینان‌پذیری را بالا می‌برد که [[message-broker]] پیام‌ها را واقعاً نگه دارد."
+    group: messaging
+    slide: 51

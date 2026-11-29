@@ -1,0 +1,548 @@
+---
+title: "3c · Threat Modeling: STRIDE, DREAD, Cyber Kill Chain, PASTA"
+description: "مدل‌سازی تهدید چیست، مهاجم طبق زنجیره‌ی کشتار سایبری چگونه پیش می‌رود، تهدیدها با STRIDE چطور دسته‌بندی و با DREAD چطور امتیازدهی می‌شوند، مثال کامل اسلایدها از معماری تا اقدام کاهشی، و هفت مرحله‌ی PASTA."
+sidebar:
+  order: 8
+---
+import { T, De, Explain, Quiz, TermTable, LessonHeader } from '~/components/lesson';
+
+<LessonHeader lesson="sms-ilv-03c" minutes={110} />
+
+## ۰. پیش‌آزمون — Vortest
+
+قبل از خواندن درس، به هر سؤال در ذهنت یا روی کاغذ جواب بده و بعد پاسخ را باز کن. حدس اشتباه اشکالی ندارد؛ همین تلاش برای حدس‌زدن باعث می‌شود توضیح بعدی بهتر در ذهنت بنشیند.
+
+<details>
+<summary>مهاجمی ترافیک <bdi>HTTP</bdi> بین دو میکروسرویس را شنود می‌کند. این تهدید در کدام حرف <bdi>STRIDE</bdi> قرار می‌گیرد؟</summary>
+
+حرف <bdi>I</bdi>، یعنی <T id="information-disclosure" short />؛ مهاجم فقط می‌خواند و چیزی را تغییر نمی‌دهد. این دقیقاً پرخطرترین تهدید مثال اسلایدهاست. در بخش ۳.۴ و ۳.۸ توضیح داده شده.
+
+</details>
+
+<details>
+<summary>کاربری عادی با توکن معتبر خودش یک اندپوینت مخصوص مدیر را صدا می‌زند و جواب می‌گیرد. جعل هویت است یا چیز دیگر؟</summary>
+
+جعل هویت نیست، چون هویتش واقعی است. او به حقوقی بیش از سهمش رسیده: <T id="elevation-of-privilege" short /> که به مجوزدهی حمله می‌کند. در بخش ۳.۴ توضیح داده شده.
+
+</details>
+
+<details>
+<summary>در <T id="cyber-kill-chain" short /> کدام مرحله زودتر است: ساختن بدافزار یا فرستادن آن با ایمیل؟</summary>
+
+ساختن (<bdi>Weaponization</bdi>، مرحله‌ی ۲) قبل از فرستادن (<bdi>Delivery</bdi>، مرحله‌ی ۳) است. در بخش ۳.۲ توضیح داده شده.
+
+</details>
+
+<details>
+<summary>در <bdi>DREAD</bdi> اگر حمله‌ای فقط با دسترسی فیزیکی ممکن باشد، امتیاز «قابلیت بهره‌برداری» بالاست یا پایین؟</summary>
+
+پایین (۰). هر چه حمله آسان‌تر و از راه دورتر ممکن باشد، امتیاز بالاتر است؛ از اینترنت یعنی ۱۰. در بخش ۳.۷ توضیح داده شده.
+
+</details>
+
+<details>
+<summary>آیا مدل‌سازی تهدید فقط برای سیستم‌هایی است که هنوز ساخته نشده‌اند؟</summary>
+
+نه. طبق اسلاید ۷۵ برای سیستم‌های موجود هم به کار می‌رود تا وضعیت فعلی تهدیدها روشن شود، و اصلاً باید بخشی دائمی از فرایند توسعه باشد. در بخش ۳.۳ توضیح داده شده.
+
+</details>
+
+## ۱. اهداف یادگیری — Lernziele
+
+- <De>Erklären Sie, was Threat Modeling ist und warum es in den Entwicklungsprozess integriert werden soll.</De>
+
+  تعریف مدل تهدید و مدل‌سازی تهدید، سه چیزی که مدل‌سازی تهدید ارائه می‌دهد و چهار رویکرد آن را می‌گویی.
+
+- <De>Beschreiben Sie die Vorgehensweise eines Angreifers anhand des OWASP-Modells und der Cyber Kill Chain.</De>
+
+  مسیر «منبع تهدید ← بردار حمله ← آسیب‌پذیری ← اثر» و هفت مرحله‌ی زنجیره‌ی کشتار را به ترتیب توضیح می‌دهی.
+
+- <De>Nennen Sie die STRIDE-Kategorien, das jeweils angegriffene Schutzziel und Standard-Mitigationen.</De>
+
+  جدول شش‌سطری <bdi>STRIDE</bdi> را از حفظ می‌نویسی و هر مثال واقعی را به حرف درستش نسبت می‌دهی.
+
+- <De>Wenden Sie STRIDE-per-Element auf ein Datenflussdiagramm an.</De>
+
+  می‌دانی هر عنصر نمودار جریان داده در برابر کدام حرف‌ها آسیب‌پذیر است و مرز اعتماد چرا مهم است.
+
+- <De>Bewerten und priorisieren Sie Bedrohungen mit DREAD.</De>
+
+  پنج عامل را می‌شناسی، مقیاس ۰/۵/۱۰ را به کار می‌بری، میانگین را حساب می‌کنی و تهدیدها را مرتب می‌کنی.
+
+- <De>Nennen Sie weitere Frameworks wie Attack Trees und PASTA.</De>
+
+  منطق <bdi>AND</bdi>/<bdi>OR</bdi> درخت حمله و هفت مرحله‌ی <bdi>PASTA</bdi> را می‌گویی.
+
+## ۲. نمای کلی — Überblick
+
+تا اینجا در این فصل یاد گرفتی چه چیزی باید محافظت شود (دارایی‌ها و هدف‌های امنیتی). این درس سؤال بعدی را جواب می‌دهد: **چه چیزی ممکن است خراب شود، چقدر بد است و اول کدام را درست کنیم؟** پاسخ اسلایدها یک زنجیره‌ی روشن است: نگاه مهاجم را بشناس (<bdi>OWASP</bdi>، <T id="cyber-kill-chain" short />)، سیستم را با <T id="datenflussdiagramm" short /> رسم کن، تهدیدها را با <T id="stride" short /> پیدا کن، آنها را با <T id="dread" short /> امتیاز بده و برای بالاترین‌ها <T id="mitigation" short /> تعیین کن.
+
+| بخش | اسلایدها | پرسش اصلی |
+| --- | --- | --- |
+| ۳.۱ | ۶۵ تا ۷۰ | سیستم «امن» چه ویژگی‌هایی دارد و چه تهدیدی به هر کدام می‌خورد؟ |
+| ۳.۲ | ۷۱ و ۷۲ | مهاجم چگونه پیش می‌رود؟ |
+| ۳.۳ | ۷۳ تا ۷۵ | مدل‌سازی تهدید چیست و چرا لازم است؟ |
+| ۳.۴ | ۷۶، ۷۷ و ۷۹ | <bdi>STRIDE</bdi>: شش دسته، ویژگی هدف و اقدام استاندارد |
+| ۳.۵ | ۷۸ | نمودار جریان داده و <bdi>STRIDE</bdi> برای هر عنصر |
+| ۳.۶ | ۸۰ | درخت حمله |
+| ۳.۷ | ۸۱ تا ۸۳ | ارزیابی ریسک و <bdi>DREAD</bdi> |
+| ۳.۸ | ۸۴ تا ۸۸ | مثال کامل: معماری ← <bdi>DFD</bdi> ← <bdi>STRIDE</bdi> ← <bdi>DREAD</bdi> ← اقدام کاهشی |
+| ۳.۹ | ۸۹ تا ۹۳ | <bdi>PASTA</bdi> و منابع پیشنهادی |
+
+## ۳. توضیح اصلی — Kernerklärung
+
+### ۳.۱ از ویژگی‌های امنیتی به تهدیدها (<bdi>Folien 65–70</bdi>)
+
+اسلاید ۶۵ فقط عنوان بخش است: <bdi>Einführung Threat Modeling</bdi>. اسلایدهای ۶۶ تا ۶۸ مفاهیم پایه را تکرار می‌کنند که در درس دیگری از همین فصل کامل توضیح داده شده‌اند: <T id="informationssicherheit" short />، <T id="informationswert" short /> (دیجیتال، غیرمادی، کاغذی)، <T id="bedrohung" short />، <T id="schwachstelle" short /> و <T id="cia-triade" short />. اینجا فقط یک نکته را به خاطر بسپار: در نمودار ون اسلاید ۶۶، <T id="risiko" short /> در وسط جایی است که دارایی، تهدید و آسیب‌پذیری هم‌پوشانی دارند.
+
+**شش ویژگی یک سیستم «امن» (اسلاید ۶۹).** اسلاید سه‌گانه‌ی <bdi>CIA</bdi> را با سه ویژگی دیگر کامل می‌کند:
+
+| ویژگی | معنا |
+| --- | --- |
+| <T id="vertraulichkeit" short /> (<bdi>C</bdi>) | محافظت در برابر دسترسی غیرمجاز به اطلاعات |
+| <T id="integritaet" short /> (<bdi>I</bdi>) | داده نباید بی‌آنکه کسی متوجه شود تغییر کند |
+| <T id="verfuegbarkeit" short /> (<bdi>A</bdi>) | دسترسی به داده و سیستم در بازه‌ی زمانی توافق‌شده تضمین شود |
+| <T id="authentifizierung" short /> | اصالت، قابل‌بررسی‌بودن و قابل‌اعتمادبودن یک شیء یا شخص، از طریق هویتش |
+| <T id="autorisierung" short /> | بررسی اینکه آیا اجازه‌ی دسترسی به یک شیء وجود دارد |
+| <T id="nicht-abstreitbarkeit" /> | هیچ‌کس نتواند کاری را که انجام داده به‌ناحق انکار کند |
+
+<De slide="69">Sicherheit ist kein quantifizierbares Maß!</De>
+
+این جمله را جدی بگیر: هیچ عددی نمی‌گوید سیستم «۸۰ درصد امن» است. عددهایی که بعداً در <bdi>DREAD</bdi> می‌بینی فقط برای **اولویت‌بندی** تهدیدها هستند، نه برای اندازه‌گیری امنیت.
+
+**یک تهدید برای هر ویژگی (اسلاید ۷۰).** نکته‌ی هوشمندانه‌ی این اسلاید این است که هر ویژگی دقیقاً «ضد» خودش را دارد، و این شش ضد همان شش حرف <bdi>STRIDE</bdi> هستند:
+
+| ویژگی | تهدید | ترجمه‌ی آلمانی اسلاید |
+| --- | --- | --- |
+| محرمانگی | <bdi>Information Disclosure</bdi> | <bdi>Verletzung der Privatsphäre oder Datenpanne</bdi> |
+| یکپارچگی | <bdi>Tampering</bdi> | <bdi>Manipulation</bdi> |
+| دسترس‌پذیری | <bdi>Denial of Service</bdi> | <bdi>Verweigerung des Dienstes</bdi> |
+| احراز هویت | <bdi>Spoofing</bdi> | <bdi>Identitätsverschleierung</bdi> |
+| مجوزدهی | <bdi>Elevation of Privilege</bdi> | <bdi>Rechteausweitung</bdi> |
+| انکارناپذیری | <bdi>Repudiation</bdi> | <bdi>Verleugnung</bdi> |
+
+<Explain q="چرا دانستن «ضدِ» هر ویژگی برای پیدا کردن تهدیدها مفید است؟ / Warum hilft die Zuordnung Eigenschaft–Bedrohung beim Finden von Threats?">
+چون فهرست ویژگی‌ها کامل و کوتاه است. به‌جای اینکه بپرسی «چه حمله‌ای ممکن است؟» (سؤالی بی‌پایان)، برای هر بخش سیستم شش سؤال مشخص می‌پرسی: آیا کسی می‌تواند هویت جعل کند؟ داده را تغییر دهد؟ کارش را انکار کند؟ چیزی ببیند؟ سرویس را از کار بیندازد؟ حقوق بیشتری بگیرد؟ اگر هر شش ویژگی حفظ شوند، سیستم طبق این تعریف امن است؛ پس شش سؤال تقریباً همه‌ی حالت‌ها را پوشش می‌دهند. این ایده‌ی اصلی <T id="stride" short /> است.
+</Explain>
+
+### ۳.۲ مهاجم چگونه پیش می‌رود؟ مدل <bdi>OWASP</bdi> و زنجیره‌ی کشتار سایبری (<bdi>Folien 71–72</bdi>)
+
+**مدل سطح بالای <T id="owasp" short /> (اسلاید ۷۱).** نمودار اسلاید از چپ به راست شش ستون دارد:
+
+```text
+Bedrohungsquellen → Angriffsvektoren → Schwachstellen → Sicherheitsmaßnahmen → Technische Auswirkungen → Auswirkungen auf das Unternehmen
+(منبع تهدید)        (بردار حمله)        (آسیب‌پذیری)      (اقدام امنیتی)         (اثر فنی)                (اثر بر سازمان)
+```
+
+مهاجمان از مسیرهای مختلفی در یک برنامه استفاده می‌کنند تا به سازمان آسیب بزنند. مسیر قرمز در نمودار از یک آسیب‌پذیری عبور می‌کند که اقدام امنیتی‌اش کار نکرده و در نهایت به یک «کارکرد» و سپس به سازمان آسیب می‌زند. پیام اصلی:
+
+<De slide="71">Jeder Weg = Risiko</De>
+
+بعضی مسیرها آسان‌ترند و بعضی سخت‌تر؛ این همان «احتمال» است. ریسک مشخص هر مسیر فقط با در نظر گرفتن همه‌ی عوامل مربوط قابل تخمین است.
+
+**زنجیره‌ی کشتار سایبری <bdi>Lockheed Martin</bdi> (اسلاید ۷۲).** این مدل روند یک حمله‌ی هدفمند را در هفت مرحله‌ی پشت‌سرهم نشان می‌دهد. ترتیب را حتماً حفظ کن:
+
+| # | نام انگلیسی | عنوان آلمانی اسلاید | چه اتفاقی می‌افتد؟ |
+| --- | --- | --- | --- |
+| ۱ | <bdi>Reconnaissance</bdi> | <bdi>Identifizierung des Ziels</bdi> | شناسایی، تعیین و انتخاب هدف |
+| ۲ | <bdi>Weaponization</bdi> | <bdi>Vorbereitung des Angriffs</bdi> | انتخاب ابزار، مثلاً بدافزار با <bdi>Payload</bdi> |
+| ۳ | <bdi>Delivery</bdi> | <bdi>Durchführung des Angriffs</bdi> | انتخاب رسانه‌ی تحویل: <bdi>USB</bdi>، ایمیل، وب‌سایت |
+| ۴ | <bdi>Exploitation</bdi> | <bdi>Aufspüren von Sicherheitslücken</bdi> | اجرای کد روی سیستم هدف از راه یک <T id="schwachstelle" short /> |
+| ۵ | <bdi>Installation</bdi> | <bdi>Implementierung einer Backdoor</bdi> | نصب راه‌های دسترسی بیشتر (در پشتی) |
+| ۶ | <bdi>Command and Control</bdi> | <bdi>Fernsteuerung des Zielsystems</bdi> | کنترل سیستم هدف از بیرون |
+| ۷ | <bdi>Actions on Objectives</bdi> | <bdi>Zielerreichung</bdi> | رسیدن به هدف: بیرون‌کشیدن داده، نابودی، افزایش سطح دسترسی |
+
+**مثال از دنیای میکروسرویس.** مهاجم در <bdi>GitHub</bdi> و <bdi>LinkedIn</bdi> می‌گردد و می‌فهمد شرکت از کدام کتابخانه‌ها استفاده می‌کند (۱). یک بسته‌ی آلوده با نامی شبیه یک کتابخانه‌ی واقعی می‌سازد (۲) و آن را در یک مخزن عمومی منتشر می‌کند (۳). وقتی <bdi>pipeline</bdi> ساخت آن را نصب می‌کند، کدش داخل یک کانتینر اجرا می‌شود (۴)، یک فرایند پنهان می‌گذارد (۵)، به سرور مهاجم وصل می‌شود (۶) و رمزهای دیتابیس را بیرون می‌فرستد (۷).
+
+<Explain q="چرا قطع زنجیره در مراحل اول ارزش بیشتری دارد؟ / Warum lohnt es sich, die Kill Chain früh zu unterbrechen?">
+چون هر مرحله به مرحله‌ی قبلی وابسته است. اگر مهاجم نتواند بدافزارش را تحویل دهد (مثلاً چون فقط بسته‌های امضاشده از مخزن داخلی نصب می‌شوند)، مراحل ۴ تا ۷ اصلاً رخ نمی‌دهند. هر چه دیرتر جلوی حمله گرفته شود، آسیب بیشتری رخ داده است: در مرحله‌ی ۷ داده دیگر بیرون رفته. اسلاید ۷۴ هم می‌گوید مدل‌سازی تهدید باید حمله‌های فرضی را در **هر** مرحله‌ی زنجیره پیدا کند تا برای هر مرحله یک مانع وجود داشته باشد.
+</Explain>
+
+**برای امتحان.** عنوان آلمانی مرحله‌ی ۴ در اسلاید کمی گمراه‌کننده است (<bdi>Aufspüren von Sicherheitslücken</bdi>، یعنی «ردیابی حفره‌ها»)، اما توضیح زیرش، یعنی اجرای کد روی سیستم هدف، معنای واقعی <bdi>Exploitation</bdi> است. اگر ترتیب را پرسیدند، به نام‌های انگلیسی تکیه کن.
+
+### ۳.۳ مدل‌سازی تهدید به‌عنوان پادزهر (<bdi>Folien 73–75</bdi>)
+
+**وضعیت فعلی (اسلاید ۷۳).** چرا یک روش ساختاریافته لازم است؟ چشم‌انداز تهدید دائماً تغییر می‌کند و سناریوها و بردارهای حمله‌ی تازه پیوسته اضافه می‌شوند؛ بین نظریه و عمل فاصله هست؛ فرایندهای توسعه متنوع‌اند؛ <T id="bedrohungsakteur" short />ها حرفه‌ای شده‌اند و حتی «بدافزار به‌عنوان سرویس» (<bdi>Malware-as-a-Service</bdi>) یک مدل کسب‌وکار شده است. اسلاید با این سؤال تمام می‌شود: چه کاری از دست ما برمی‌آید؟
+
+**جواب (اسلاید ۷۴).** مدل‌سازی تهدید سه چیز ارائه می‌دهد:
+
+1. یک روش ساختاریافته برای پیدا کردن حمله‌های فرضی در هر مرحله‌ی <T id="cyber-kill-chain" short />؛
+2. یک شیوه‌ی کار برای به‌کارگیری راه‌حل‌های اثبات‌شده (<bdi>Patterns</bdi>) به‌عنوان اقدام در جای مناسب؛
+3. تکنیک‌هایی برای اجرای سناریوهای حمله‌ی مختلف در شرایط متغیر با اصل «اگر چنین شود، چه؟» (<bdi>Was-wäre-wenn-Prinzip</bdi>).
+
+**تعریف (اسلاید ۷۵).**
+
+<De slide="75">Die Bedrohungsmodellierung ist der Prozess, bei dem Bedrohungen für ein System identifiziert werden.</De>
+
+یعنی <T id="threat-modeling" /> یک **فرایند** است و خروجی‌اش یک **مدل تهدید** (<bdi>Bedrohungsmodell</bdi>)، یعنی مجموعه‌ای از تهدیدهایی که یک سیستم را تحت تأثیر قرار می‌دهند. اسلاید دو نکته‌ی مهم دیگر هم دارد:
+
+- مدل‌سازی تهدید، مثل امنیت اطلاعات به‌طور کلی، **رویداد یا سرمایه‌گذاری یک‌باره نیست** و باید در فرایند توسعه ادغام شود.
+- برای برنامه‌ها، سیستم‌ها و فرایندهای **موجود** هم به‌عنوان ابزار تحلیل به کار می‌رود تا وضعیت فعلی تهدیدها (<bdi>IST-Stand</bdi>) به دست آید.
+
+**چهار رویکرد.** اسلاید چهار نقطه‌ی شروع را از هم جدا می‌کند:
+
+| رویکرد | از کجا شروع می‌کنی؟ | مثال |
+| --- | --- | --- |
+| <bdi>Asset-zentriert</bdi> | از دارایی‌های ارزشمند | «داده‌ی پرداخت مشتری کجاها جریان دارد؟» |
+| <bdi>Angreifer-zentriert</bdi> | از مهاجم، انگیزه و توانش | «یک گروه باج‌افزاری چه می‌خواهد؟» |
+| <bdi>Bedrohungen-zentriert</bdi> | از فهرست تهدیدهای شناخته‌شده | «کدام تهدیدهای <bdi>OWASP Top 10</bdi> به ما مربوط‌اند؟» |
+| <bdi>Software-zentriert</bdi> | از ساختار نرم‌افزار | رسم <bdi>DFD</bdi> و اعمال <bdi>STRIDE</bdi> روی هر عنصر |
+
+**چهار سؤال پایه (تکمیلی، خارج از اسلایدها).** در منابع رایج، از جمله کارهای <bdi>Adam Shostack</bdi> از مایکروسافت، مدل‌سازی تهدید با چهار سؤال خلاصه می‌شود: روی چه چیزی کار می‌کنیم؟ چه چیزی ممکن است خراب شود؟ در برابرش چه می‌کنیم؟ آیا کارمان خوب بود؟ اسلایدها فقط سؤال دوم را صریحاً می‌آورند (اسلاید ۷۷)؛ اما مثال کامل بخش ۳.۸ دقیقاً همین چهار گام را طی می‌کند: معماری و <bdi>DFD</bdi> (سؤال ۱)، <bdi>STRIDE</bdi> (سؤال ۲)، <bdi>DREAD</bdi> و اقدام کاهشی (سؤال ۳). در امتحان این چهار سؤال را فقط به‌عنوان دانش اضافه بیاور.
+
+### ۳.۴ <bdi>STRIDE</bdi>: شش دسته‌ی تهدید (<bdi>Folien 76, 77, 79</bdi>)
+
+**شهود.** فکر کن نگهبان یک ساختمان اداری هستی. شش نوع اتفاق بد ممکن است: کسی با کارت جعلی وارد شود (<bdi>S</bdi>)، کسی پرونده‌ای را دست‌کاری کند (<bdi>T</bdi>)، کسی بگوید «من این نامه را امضا نکردم» و دفتر ورود و خروجی نباشد (<bdi>R</bdi>)، کسی از روی شانه‌ی دیگری اطلاعات محرمانه بخواند (<bdi>I</bdi>)، کسی ورودی را با جمعیت مسدود کند (<bdi>D</bdi>)، یا کارمند ساده‌ای کلید اتاق مدیر را بردارد (<bdi>E</bdi>).
+
+**تعریف دقیق (اسلاید ۷۶).** <T id="stride" /> چارچوبی از مایکروسافت برای مدل‌سازی تهدید است و یک طرح **طبقه‌بندی** برای خطرهای شناخته‌شده ارائه می‌دهد.
+
+<De slide="76">Stellt ein Schema zur Klassifikation von bekannten Gefahren dar</De>
+
+سؤال راهنمای اسلاید ۷۷:
+
+<De slide="77">„Was kann in dem System, an dem wir arbeiten, schief gehen?“</De>
+
+**جدول اصلی.** ستون «ویژگی مورد حمله» از اسلاید ۷۷ (<bdi>Angriff auf Schutzziel</bdi>) و اسلاید ۷۹ (<bdi>InfoSec-Ziel</bdi>) آمده و ستون اقدام استاندارد از اسلاید ۷۹:
+
+| حرف | تهدید | ترجمه‌ی آلمانی | ویژگی مورد حمله | اقدام کاهشی استاندارد (اسلاید ۷۹) |
+| --- | --- | --- | --- | --- |
+| <bdi>S</bdi> | <T id="spoofing" short /> | <bdi>Identitätsverschleierung</bdi> | <bdi>Authentizität</bdi> (اصالت) | <bdi>Kerberos</bdi>-<bdi>Authentifizierung</bdi>، امضای دیجیتال، <bdi>PKI</bdi> |
+| <bdi>T</bdi> | <T id="tampering" short /> | <bdi>Manipulation</bdi> | <bdi>Integrität</bdi> (یکپارچگی) | <bdi>ACL</bdi>، امضای دیجیتال |
+| <bdi>R</bdi> | <T id="repudiation" short /> | <bdi>Verleugnung</bdi> | اسلاید ۷۷: <bdi>Authentizität bzw. Integrität</bdi>؛ اسلاید ۷۹: <bdi>Nicht-Abstreitbarkeit</bdi> | <bdi>Logging</bdi>، امضای دیجیتال |
+| <bdi>I</bdi> | <T id="information-disclosure" short /> | <bdi>Verletzung der Privatsphäre / Datenpanne</bdi> | <bdi>Vertraulichkeit</bdi> (محرمانگی) | <bdi>ACL</bdi>، رمزنگاری |
+| <bdi>D</bdi> | <T id="denial-of-service" short /> | <bdi>Verweigerung des Dienstes</bdi> | <bdi>Verfügbarkeit</bdi> (دسترس‌پذیری) | <bdi>ACL</bdi>، فیلترکردن، سهمیه (<bdi>Quotas</bdi>) |
+| <bdi>E</bdi> | <T id="elevation-of-privilege" short /> | <bdi>Rechteausweitung</bdi> | <bdi>Autorisierung</bdi> (مجوزدهی) | <bdi>ACL</bdi>، مفهوم نقش و دسترسی، بازبینی، اصل کمترین دسترسی |
+
+**یک نکته‌ی ظریف درباره‌ی نام ویژگی‌ها.** برای <bdi>S</bdi>، اسلاید ۷۰ ویژگی را <bdi>Authentifizierung</bdi> (احراز هویت، یعنی فرایند بررسی) می‌نامد و اسلایدهای ۷۷ و ۷۹ <bdi>Authentizität</bdi> (اصالت، یعنی خود ویژگی). برای <bdi>R</bdi>، اسلایدهای ۷۰ و ۷۹ <T id="nicht-abstreitbarkeit" short /> را می‌آورند و اسلاید ۷۷ «اصالت یا یکپارچگی». منطقش این است: برای اینکه کسی نتواند کاری را انکار کند، باید ثابت شود **چه کسی** آن را کرده (اصالت) و سابقه‌ی آن **تغییر نکرده** (یکپارچگی). اگر در امتحان فقط یک جواب خواستند، <bdi>Nicht-Abstreitbarkeit</bdi> امن‌ترین انتخاب است.
+
+**هر اقدام کاهشی چه می‌کند؟**
+
+- <bdi>ACL</bdi> (فهرست کنترل دسترسی، <bdi>Access Control List</bdi>) برای هر منبع مشخص می‌کند چه کسی چه کاری مجاز است؛ برای همین در پنج ردیف از شش ردیف آمده است.
+- <T id="digitale-signatur" short /> هم هویت فرستنده را ثابت می‌کند (<bdi>S</bdi>)، هم تغییر را آشکار می‌کند (<bdi>T</bdi>)، هم انکار را سخت می‌کند (<bdi>R</bdi>).
+- <T id="protokollierung" short /> مدرک می‌سازد: چه کسی، کی، چه کرد (<bdi>R</bdi>).
+- <T id="verschluesselung" short /> داده را برای خواننده‌ی غیرمجاز بی‌معنا می‌کند (<bdi>I</bdi>).
+- فیلترکردن و سهمیه جلوی سیل درخواست‌ها را می‌گیرند (<bdi>D</bdi>)؛ در میکروسرویس‌ها معمولاً محدودیت نرخ (<bdi>Rate Limiting</bdi>) در <T id="api-gateway" short />.
+- اصل کمترین دسترسی (<bdi>Least Privilege</bdi>) یعنی هر کاربر یا سرویس فقط همان حقوقی را دارد که واقعاً لازم دارد (<bdi>E</bdi>).
+
+**برای امتحان: نسبت‌دادن یک مثال به حرف درست.** این جدول کوچک را تمرین کن؛ برای هر مثال بپرس «کدام ویژگی آسیب دیده؟»
+
+| مثال در یک سیستم میکروسرویسی | حرف |
+| --- | --- |
+| سرویس <bdi>A</bdi> بدون <bdi>mTLS</bdi> به سرویس <bdi>B</bdi> وصل می‌شود و مهاجم خودش را جای <bdi>B</bdi> جا می‌زند | <bdi>S</bdi> |
+| مهاجم مقدار <bdi>price</bdi> را در درخواست سفارش تغییر می‌دهد | <bdi>T</bdi> |
+| مشتری می‌گوید سفارش را ثبت نکرده و هیچ لاگی وجود ندارد | <bdi>R</bdi> |
+| پیام خطای <bdi>API</bdi> کل <bdi>Stack Trace</bdi> و نام جدول‌های دیتابیس را نشان می‌دهد | <bdi>I</bdi> |
+| یک ربات با میلیون‌ها درخواست، سرویس جست‌وجو را از کار می‌اندازد | <bdi>D</bdi> |
+| کاربر عادی با تغییر <bdi>role=admin</bdi> در توکن بدون امضا، به اندپوینت مدیر دسترسی پیدا می‌کند | <bdi>E</bdi> |
+
+<Explain q="فرق Spoofing و Elevation of Privilege چیست، وقتی در هر دو کسی به چیزی می‌رسد که نباید؟ / Worin unterscheiden sich Spoofing und Elevation of Privilege?">
+در <T id="spoofing" short /> مهاجم **هویت** دیگری را به دست می‌آورد یا جعل می‌کند؛ سیستم فکر می‌کند با شخص دیگری حرف می‌زند. پس ویژگی آسیب‌دیده اصالت است و دفاع، احراز هویت قوی است. در <T id="elevation-of-privilege" short /> هویت مهاجم درست تشخیص داده شده، اما او **حقوقی** بیش از سهمش می‌گیرد؛ پس <T id="autorisierung" short /> شکسته است و دفاع، بررسی دسترسی روی هر شیء و اصل کمترین دسترسی است. سؤال تشخیص: «آیا سیستم درباره‌ی اینکه او کیست اشتباه کرده، یا درباره‌ی اینکه چه اجازه‌ای دارد؟»
+</Explain>
+
+### ۳.۵ نمودار جریان داده و <bdi>STRIDE</bdi> برای هر عنصر (<bdi>Folie 78</bdi>)
+
+برای اعمال منظم <bdi>STRIDE</bdi>، سیستم را اول به شکل یک <T id="datenflussdiagramm" /> رسم می‌کنی. اسلاید ۷۸ نمادها را نشان می‌دهد:
+
+| عنصر | نماد | مثال |
+| --- | --- | --- |
+| موجودیت خارجی (<bdi>External entity</bdi> / <bdi>Entität</bdi>) | مستطیل | کاربر انسانی، سیستم یک شریک تجاری |
+| فرایند (<bdi>Process</bdi> / <bdi>Prozess</bdi>) | دایره یا بیضی | یک میکروسرویس، یک وب‌اپلیکیشن |
+| محل ذخیره‌ی داده (<bdi>Data store</bdi> / <bdi>Datenablage</bdi>) | دو خط موازی | دیتابیس، فضای ذخیره‌سازی فایل، صف پیام |
+| جریان داده (<bdi>Data flow</bdi> / <bdi>Datenfluss</bdi>) | پیکان | یک درخواست <bdi>HTTPS</bdi>، یک اتصال <bdi>JDBC</bdi> |
+| مرز اعتماد (<bdi>Vertrauenszone</bdi>) | خط‌چین | مرز اینترنت با شبکه‌ی داخلی |
+
+<T id="vertrauensgrenze" /> جایی است که سطح اعتماد عوض می‌شود. هر جریان داده‌ای که از آن رد شود، اولین جایی است که باید دنبال تهدید بگردی.
+
+**جدول <bdi>STRIDE-per-Element</bdi> (طبق مایکروسافت، اسلاید ۷۸).** همه‌ی شش حرف برای همه‌ی عناصر معنا ندارند:
+
+| عنصر <bdi>DFD</bdi> | <bdi>S</bdi> | <bdi>T</bdi> | <bdi>R</bdi> | <bdi>I</bdi> | <bdi>D</bdi> | <bdi>E</bdi> |
+| --- | --- | --- | --- | --- | --- | --- |
+| موجودیت (<bdi>Entität</bdi>) | ✓ | | ✓ | | | |
+| محل ذخیره‌ی داده (<bdi>Datenablage</bdi>) | | ✓ | ✓ | ✓ | ✓ | |
+| جریان داده (<bdi>Datenfluss</bdi>) | | ✓ | | ✓ | ✓ | |
+| فرایند (<bdi>Prozess</bdi>) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+منطق هر ردیف:
+
+- **موجودیت خارجی** بیرون از کنترل ماست؛ فقط می‌پرسیم واقعاً همان است که ادعا می‌کند (<bdi>S</bdi>) و آیا می‌تواند کارش را انکار کند (<bdi>R</bdi>).
+- **محل ذخیره‌ی داده** هویت ندارد و کد اجرا نمی‌کند، پس <bdi>S</bdi> و <bdi>E</bdi> ندارد؛ اما داده‌اش می‌تواند تغییر کند، لو برود یا پر و از دسترس خارج شود. <bdi>R</bdi> اینجا به این دلیل آمده که اگر محل ذخیره لاگ‌ها باشد، دست‌کاری آن انکار را ممکن می‌کند.
+- **جریان داده** فقط داده در حال انتقال است: می‌توان آن را تغییر داد، شنود کرد یا قطع کرد.
+- **فرایند** همه‌چیز دارد: هویت، کد، داده و حقوق دسترسی؛ پس هر شش تهدید.
+
+<Explain q="چرا STRIDE-per-Element کار را سریع‌تر و کامل‌تر می‌کند؟ / Warum ist STRIDE-per-Element effizienter?">
+بدون این جدول برای هر عنصر شش سؤال می‌پرسی و بعضی جواب‌ها بی‌معنا هستند، مثلاً «آیا دیتابیس می‌تواند هویت جعل کند؟». جدول فقط ترکیب‌های معنادار را نگه می‌دارد، پس زمان کمتری هدر می‌رود؛ و چون کار برای هر عنصر DFD تکرار می‌شود، هیچ عنصری از قلم نمی‌افتد. در یک سیستم با ده‌ها <T id="microservice" short /> که هر کدام دیتابیس و صف خودشان را دارند، همین نظم است که مدل‌سازی تهدید را عملی می‌کند. ابزارهایی مثل <bdi>Microsoft Threat Modeling Tool</bdi> که منبع اسلاید ۸۵ است، همین کار را خودکار انجام می‌دهند.
+</Explain>
+
+### ۳.۶ چارچوب‌های دیگر: درخت حمله (<bdi>Folie 80</bdi>)
+
+<T id="angriffsbaum" /> را <bdi>Bruce Schneier</bdi> در سال ۱۹۹۹ معرفی کرد. هدف مهاجم ریشه‌ی درخت است و هر شاخه یک راه رسیدن به آن. مثال اسلاید، باز کردن یک گاوصندوق است (<bdi>P</bdi> = ممکن، <bdi>I</bdi> = ناممکن):
+
+```text
+Open Safe
+├── Pick Lock (I)
+├── Learn Combo
+│   ├── Find Written Combo (I)
+│   └── Get Combo From Target
+│       ├── Threaten (I)
+│       ├── Blackmail (I)
+│       ├── Eavesdrop  ── AND ──┬── Listen to Conversation (P)
+│       │                        └── Get Target to State Combo (I)
+│       └── Bribe (P)
+├── Cut Open Safe (P)
+└── Install Improperly (I)
+```
+
+گره‌های عادی <bdi>OR</bdi> هستند: یک فرزند ممکن کافی است. گره <bdi>Eavesdrop</bdi> یک گره <bdi>AND</bdi> است: مهاجم باید **هم** گفت‌وگو را بشنود **و هم** کاری کند که صاحب گاوصندوق رمز را بگوید؛ چون دومی ناممکن است، کل شاخه ناممکن است. نتیجه: فقط دو مسیر ممکن می‌ماند، بریدن گاوصندوق و رشوه‌دادن. مدافع حالا می‌داند منابعش را کجا خرج کند.
+
+### ۳.۷ ارزیابی ریسک و <bdi>DREAD</bdi> (<bdi>Folien 81–83</bdi>)
+
+پیدا کردن تهدیدها نصف کار است؛ معمولاً ده‌ها تهدید پیدا می‌شود و نمی‌توان همه را هم‌زمان درمان کرد. پس باید آنها را **مرتب** کرد.
+
+**راهبردهای شبه‌کمّی (اسلاید ۸۱).**
+
+<De slide="81">Risiko = Eintrittswahrscheinlichkeit (Likelihood) x Schaden (Impact)</De>
+
+اسلاید دو منبع برای تخمین می‌آورد. پله‌های احتمال طبق <bdi>BSI</bdi> (اداره‌ی فدرال امنیت اطلاعات آلمان):
+
+| سطح | تکرار |
+| --- | --- |
+| <bdi>sehr wahrscheinlich</bdi> (خیلی محتمل) | هفته‌ای یک بار یا بیشتر |
+| <bdi>wahrscheinlich</bdi> (محتمل) | ماهی یک بار |
+| <bdi>möglich</bdi> (ممکن) | سالی یک بار |
+| <bdi>unwahrscheinlich</bdi> (نامحتمل) | هر ده سال یا کمتر |
+
+و سه عامل طبق <bdi>NIST SP 800-30</bdi>: انگیزه و مهارت منبع تهدید، مستقیم‌بودن و پتانسیل آسیب آسیب‌پذیری، و میزان اثربخشی اقدام‌های امنیتی موجود.
+
+**<T id="dread" /> (اسلایدهای ۸۲ و ۸۳).** روش دیگری از مایکروسافت که یک طرح **امتیازدهی** برای خطرها می‌دهد:
+
+<De slide="82">Gibt ein Schema zur Bewertung von Gefahren vor</De>
+
+| حرف | انگلیسی | آلمانی اسلاید | ۰ | ۵ | ۱۰ |
+| --- | --- | --- | --- | --- | --- |
+| <bdi>D</bdi> | <bdi>Damage</bdi> | <bdi>Schadenspotential</bdi> | هیچ دارایی آسیب نمی‌بیند | بعضی دارایی‌ها خوانده می‌شوند | همه‌ی دارایی‌ها لو می‌روند |
+| <bdi>R</bdi> | <bdi>Reproducibility</bdi> | <bdi>Reproduzierbarkeit</bdi> | دسترسی فیزیکی لازم است | برنامه‌نویس ماهر می‌تواند تکرار کند | تکرارش آسان است |
+| <bdi>E</bdi> | <bdi>Exploitability</bdi> | <bdi>Ausnutzbarkeit (Aufwand, Know-How)</bdi> | دسترسی فیزیکی لازم است | دسترسی از <bdi>LAN</bdi> لازم است | از اینترنت قابل بهره‌برداری است |
+| <bdi>A</bdi> | <bdi>Affected Users</bdi> | <bdi>Anzahl der betroffenen Benutzer</bdi> | هیچ کاربری | کمتر از نیمی از کاربران | بیش از نیمی از کاربران |
+| <bdi>D</bdi> | <bdi>Discoverability</bdi> | <bdi>Auffindbarkeit</bdi> | قابل اعمال نیست (<bdi>N/A</bdi>) | آسیب‌پذیری منتشر نشده | آسیب‌پذیری منتشر شده |
+
+**امتیاز نهایی چطور حساب می‌شود؟** اسلایدها فرمول را صریح نمی‌نویسند، اما جدول مثال (اسلاید ۸۷) نشان می‌دهد که امتیاز (<bdi>Rating</bdi>) **میانگین** پنج عدد است:
+
+```text
+Rating = (D + R + E + A + D) / 5
+Data Flow Sniffing:  (10 + 10 + 10 + 10 + 0) / 5 = 8
+Replay Attacks:      (10 + 10 +  5 +  5 + 5) / 5 = 7
+```
+
+سپس تهدیدها بر اساس <bdi>Rating</bdi> **از بزرگ به کوچک** مرتب می‌شوند و بالاترین‌ها اول درمان می‌شوند.
+
+<Explain q="چرا در DREAD هر چه حمله آسان‌تر باشد، امتیاز بیشتر است؟ / Warum bedeutet ein hoher DREAD-Wert ein höheres Risiko?">
+چون <bdi>DREAD</bdi> در واقع دو نیمه‌ی فرمول ریسک را تخمین می‌زند. <bdi>Damage</bdi> و <bdi>Affected Users</bdi> «اثر» را می‌سنجند؛ <bdi>Reproducibility</bdi>، <bdi>Exploitability</bdi> و <bdi>Discoverability</bdi> «احتمال» را، چون حمله‌ای که آسان، تکرارپذیر، از اینترنت ممکن و منتشرشده است، احتمالاً زودتر رخ می‌دهد. پس عدد بالا یعنی هم آسیب زیاد و هم احتمال زیاد. ضعف روش: عددها ذهنی‌اند و دو نفر ممکن است امتیاز متفاوتی بدهند؛ برای همین اسلاید ۸۱ آن را «شبه‌کمّی» می‌نامد.
+</Explain>
+
+### ۳.۸ مثال کامل: از معماری تا اقدام کاهشی (<bdi>Folien 84–88</bdi>)
+
+این مثال کل زنجیره‌ی درس را یک‌جا نشان می‌دهد. پنج گام را دنبال کن.
+
+**گام ۱: معماری (اسلاید ۸۴).** سیستم دو بخش دارد. در <bdi>Microsoft Azure</bdi> یک <bdi>Storage</bdi> با یک <bdi>Proxy</bdi> در ارتباط است. در دیتاسنتر شرکت یک <bdi>Application</bdi> با یک دیتابیس <bdi>SQL</bdi> کار می‌کند. <bdi>Application</bdi> با <bdi>Proxy</bdi> در <bdi>Azure</bdi> حرف می‌زند و کاربران از اینترنت به <bdi>Application</bdi> وصل می‌شوند.
+
+**گام ۲: نمودار جریان داده (اسلاید ۸۵).** همان معماری با ابزار مدل‌سازی تهدید مایکروسافت به <bdi>DFD</bdi> تبدیل شده است (<bdi>Proxy</bdi> اینجا <bdi>Web Service</bdi> نام دارد):
+
+```text
+[ Vendor Trust Boundary ]                          [ Corporate Trust Boundary ]
+Cloud Storage <-HTTPS-> Web Service <--(2) HTTP--> Web Application <-JDBC-> SQL Database
+                                  (crosses Internet Boundary)     ^
+                                                                  | (1) HTTPS
+                                                              Human User
+```
+
+سه <T id="vertrauensgrenze" short /> با خط‌چین قرمز: مرز فروشنده (<bdi>Vendor Trust Boundary</bdi>)، مرز شرکت (<bdi>Corporate Trust Boundary</bdi>) و مرز اینترنت (<bdi>Internet Boundary</bdi>). دو تعامل شماره‌گذاری شده‌اند: ① کاربر انسانی با <bdi>Web Application</bdi> از طریق <bdi>HTTPS</bdi>، و ② <bdi>Web Application</bdi> با <bdi>Web Service</bdi> از طریق **<bdi>HTTP</bdi>**؛ یعنی رمزنشده و از مرز اینترنت.
+
+**گام ۳: <bdi>STRIDE</bdi> (اسلاید ۸۶).** برای دو تعامل، پنج تهدید پیدا شده است:
+
+| ID | تعامل | تهدید | دسته | توضیح |
+| --- | --- | --- | --- | --- |
+| ۱ | ① کاربر ← برنامه | جریان <bdi>HTTPS</bdi> ممکن است قطع شود | <bdi>Denial of Service</bdi> | یک عامل خارجی جریان داده‌ی عبوری از مرز اعتماد را قطع می‌کند |
+| ۲ | ① کاربر ← برنامه | جعل کاربر انسانی | <bdi>Spoofing</bdi> | مهاجم خودش را جای کاربر جا می‌زند و داده به دست او می‌رسد |
+| ۳ | ① کاربر ← برنامه | کاربر ممکن است دریافت داده را انکار کند | <bdi>Repudiation</bdi> | کاربر ادعا می‌کند داده‌ای از آن سوی مرز دریافت نکرده |
+| ۴ | ② برنامه ← پراکسی | حمله‌ی تکرار (<bdi>Replay</bdi>) | <bdi>Tampering</bdi> | پیام‌های بدون شماره‌ی ترتیب یا مهر زمان گرفته و دوباره فرستاده می‌شوند |
+| ۵ | ② برنامه ← پراکسی | شنود جریان داده (<bdi>Sniffing</bdi>) | <bdi>Information Disclosure</bdi> | داده‌ی روی <bdi>HTTP</bdi> قابل شنود است |
+
+ببین که تهدیدهای ۲ و ۳ برای کاربر انسانی دقیقاً <bdi>S</bdi> و <bdi>R</bdi> هستند؛ همان دو حرفی که جدول اسلاید ۷۸ برای موجودیت خارجی علامت زده است.
+
+**گام ۴: <bdi>DREAD</bdi> (اسلاید ۸۷).** هر تهدید امتیاز گرفته و جدول بر اساس <bdi>Rating</bdi> مرتب شده است:
+
+| ID | تهدید | دسته | <bdi>D</bdi> | <bdi>R</bdi> | <bdi>E</bdi> | <bdi>A</bdi> | <bdi>D</bdi> | <bdi>Rating</bdi> |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ۵ | <bdi>Data Flow Sniffing</bdi> | <bdi>Information Disclosure</bdi> | ۱۰ | ۱۰ | ۱۰ | ۱۰ | ۰ | **۸** |
+| ۴ | <bdi>Replay Attacks</bdi> | <bdi>Tampering</bdi> | ۱۰ | ۱۰ | ۵ | ۵ | ۵ | **۷** |
+| ۱ | قطع جریان <bdi>HTTPS</bdi> | <bdi>Denial of Service</bdi> | ۰ | ۰ | ۵ | ۵ | ۵ | ۵ |
+| ۲ | جعل کاربر انسانی | <bdi>Spoofing</bdi> | ۵ | ۰ | ۰ | ۱۰ | ۵ | ۴ |
+| ۳ | انکار دریافت داده | <bdi>Repudiation</bdi> | ۰ | ۵ | ۵ | ۵ | ۵ | ۴ |
+
+دو ردیف بالا با کادر قرمز مشخص شده‌اند: هر دو روی تعامل ② هستند، یعنی همان ارتباط رمزنشده‌ی <bdi>HTTP</bdi> از مرز اینترنت. (ردیف ۱ با قاعده‌ی میانگین نمی‌خواند: ۱۵ ÷ ۵ = ۳ است، نه ۵؛ بخش «سؤالات باز» را ببین.)
+
+**گام ۵: اقدام‌های کاهشی (اسلاید ۸۸).** فقط برای دو تهدید اول:
+
+| <bdi>Information Disclosure</bdi> | <bdi>Tampering</bdi> |
+| --- | --- |
+| کاربران مخرب اطلاعاتی را می‌بینند که برایشان نیست | مهاجم به فایل‌ها دسترسی پیدا می‌کند و آنها را تغییر می‌دهد یا پاک می‌کند؛ معمولاً به دلیل حقوق دسترسی ضعیف |
+| ۱. مجوزدهی (<bdi>Authorization</bdi>) | ۱. مجوزدهی مناسب |
+| ۲. پروتکل‌های حافظ حریم خصوصی | ۲. کدهای احراز اصالت پیام (<bdi>MAC</bdi>) |
+| ۳. رمزنگاری | ۳. فهرست‌های کنترل دسترسی (<bdi>ACL</bdi>) |
+| ۴. محافظت از اسرار (<bdi>Secrets</bdi>) | ۴. امضای دیجیتال |
+| ۵. ذخیره‌نکردن اسرار | ۵. پروتکل‌های مقاوم در برابر دست‌کاری |
+
+در عمل یک تغییر هر دو تهدید را تا حد زیادی حل می‌کند: تبدیل ارتباط ② به <bdi>HTTPS</bdi> یا بهتر <bdi>mTLS</bdi>. <bdi>TLS</bdi> داده را رمز می‌کند (ضد شنود) و یکپارچگی هر پیام را با <bdi>MAC</bdi> تضمین می‌کند؛ برای حمله‌ی تکرار در سطح برنامه هم شماره‌ی ترتیب، مهر زمان یا <bdi>Nonce</bdi> در پیام لازم است.
+
+<Explain q="چرا هر دو تهدید پرخطر مثال روی یک جریان داده قرار دارند؟ / Warum liegen die beiden kritischsten Threats auf derselben Interaktion?">
+چون جریان ② دو ویژگی خطرناک را با هم دارد: از یک <T id="vertrauensgrenze" short /> (اینترنت) رد می‌شود و رمزنشده (<bdi>HTTP</bdi>) است. عبور از مرز یعنی مهاجمان زیادی به آن دسترسی دارند، پس <bdi>Exploitability</bdi> و <bdi>Affected Users</bdi> بالا می‌روند؛ نبودن رمزنگاری یعنی خواندن و تغییر پیام بدون مانع ممکن است، پس <bdi>Damage</bdi> و <bdi>Reproducibility</bdi> هم بالا می‌روند. درس عملی برای میکروسرویس‌ها: هر ارتباطی که از مرز اعتماد عبور می‌کند، حتی بین سرویس‌های «خودی»، باید رمزشده و احراز هویت‌شده باشد.
+</Explain>
+
+### ۳.۹ <bdi>PASTA</bdi> و منابع پیشنهادی (<bdi>Folien 89–93</bdi>)
+
+<T id="pasta" /> (نام کامل از منبع اسلاید ۹۱: <bdi>Process for Attack Simulation and Threat Analysis</bdi>) یک چارچوب **ریسک‌محور** است: از اهداف کسب‌وکار شروع می‌کند و با ریسک کسب‌وکار تمام می‌شود. اسلاید ۹۰ هفت مرحله را فهرست می‌کند و نمودار اسلاید ۹۱ برای هر مرحله ورودی، فعالیت و خروجی را نشان می‌دهد:
+
+| مرحله | نام اسلاید | فعالیت‌های اصلی (طبق نمودار اسلاید ۹۱) |
+| --- | --- | --- |
+| <bdi>I</bdi> | <bdi>Define objectives</bdi> | تعریف اهداف کسب‌وکار، الزامات امنیتی و انطباق؛ تحلیل اولیه‌ی اثر بر کسب‌وکار (<bdi>BIA</bdi>) |
+| <bdi>II</bdi> | <bdi>Define technical scope</bdi> | شناسایی مرزهای برنامه و وابستگی‌هایش به شبکه، سرورها و نرم‌افزار |
+| <bdi>III</bdi> | <bdi>Application Decomposition</bdi> | رسم <bdi>DFD</bdi> و مرزهای اعتماد؛ کاربران، نقش‌ها، دارایی‌ها و نقاط ورود داده |
+| <bdi>IV</bdi> | <bdi>Threat Analysis</bdi> | تحلیل سناریوهای حمله‌ی محتمل، گزارش‌های رخداد، لاگ‌ها و اطلاعات تهدید |
+| <bdi>V</bdi> | <bdi>Vulnerability and weakness analysis</bdi> | ربط‌دادن آسیب‌پذیری‌ها به دارایی‌ها؛ شمارش و امتیازدهی با <bdi>CWE</bdi>، <bdi>CVE</bdi> و <bdi>CVSS</bdi> |
+| <bdi>VI</bdi> | <bdi>Attack modeling</bdi> | شناسایی <T id="angriffsflaeche" short />، ساخت درخت حمله و مسیرهای حمله |
+| <bdi>VII</bdi> | <bdi>Risk and Impact Analysis</bdi> | سنجش اثر کسب‌وکاری، شکاف‌های کنترل امنیتی، ریسک باقی‌مانده و راهبرد کاهش |
+
+**مقایسه با <bdi>STRIDE</bdi>.** <bdi>STRIDE</bdi> یک طرح دسته‌بندی است و معمولاً از نرم‌افزار شروع می‌شود (رویکرد نرم‌افزارمحور). <bdi>PASTA</bdi> یک فرایند کامل است که از کسب‌وکار شروع می‌کند، مهاجم را شبیه‌سازی می‌کند و همه‌ی ابزارهای دیگر را در خودش جا می‌دهد: <bdi>DFD</bdi> در مرحله‌ی ۳، درخت حمله در مرحله‌ی ۶ و امتیازدهی ریسک در مرحله‌ی ۷. هزینه‌ی این کامل‌بودن، کار و زمان بیشتر است.
+
+**منابع پیشنهادی (اسلاید ۹۲)** شامل راهنمای شروع ابزار مدل‌سازی تهدید مایکروسافت، مقاله‌ی <bdi>MSDN</bdi> درباره‌ی <bdi>STRIDE</bdi>، فهرست دوازده روش مدل‌سازی تهدید از <bdi>SEI</bdi> دانشگاه کارنگی ملون، صفحه‌ی فرایند مدل‌سازی تهدید <bdi>OWASP</bdi> و دو منبع از <bdi>MITRE</bdi> است. اسلاید ۹۳ پایان بخش است (<bdi>Fragen?</bdi>).
+
+## ۴. کار عملی — Praxis
+
+هدف: کل زنجیره‌ی بخش ۳.۸ را یک بار خودت روی یک سیستم میکروسرویسی کوچک اجرا کنی. فقط کاغذ و قلم لازم است.
+
+**سیستم.** یک فروشگاه آنلاین ساده:
+
+```text
+Browser ──HTTPS──▶ API Gateway ──HTTP──▶ Order Service ──SQL──▶ Order DB
+                                              │
+                                              └──HTTPS──▶ Payment Provider (extern)
+```
+
+**مثال حل‌شده: تحلیل جریان «<bdi>API Gateway</bdi> به <bdi>Order Service</bdi>».**
+
+1. **نوع عنصر:** جریان داده. طبق اسلاید ۷۸ فقط <bdi>T</bdi>، <bdi>I</bdi> و <bdi>D</bdi> را بررسی می‌کنیم.
+2. **مرز اعتماد؟** هر دو داخل شبکه‌ی کلاستر هستند، اما <bdi>Gateway</bdi> لبه‌ی اینترنت است. اگر مهاجم یک پاد دیگر در همان شبکه را تصرف کند، ترافیک داخلی را می‌بیند؛ پس اینجا هم یک مرز اعتماد هست.
+3. **تهدیدها:** <bdi>T</bdi> = تغییر مقدار سفارش در مسیر؛ <bdi>I</bdi> = شنود اطلاعات مشتری روی <bdi>HTTP</bdi>؛ <bdi>D</bdi> = سیل درخواست از <bdi>Gateway</bdi> که <bdi>Order Service</bdi> را از کار می‌اندازد.
+4. **<bdi>DREAD</bdi> برای <bdi>I</bdi>:** <bdi>D</bdi>=۵ (بعضی داده‌ها خوانده می‌شوند)، <bdi>R</bdi>=۱۰، <bdi>E</bdi>=۵ (دسترسی به شبکه‌ی داخلی لازم است)، <bdi>A</bdi>=۱۰ (همه‌ی مشتری‌ها)، <bdi>D</bdi>=۵ ← (۵+۱۰+۵+۱۰+۵) ÷ ۵ = ۷.
+5. **اقدام کاهشی:** <bdi>mTLS</bdi> بین سرویس‌ها (ضد <bdi>I</bdi> و <bdi>T</bdi>)، محدودیت نرخ و سهمیه در <bdi>Gateway</bdi> (ضد <bdi>D</bdi>).
+
+**تمرین برای خودت.**
+
+1. عنصرهای این سیستم را به چهار نوع <bdi>DFD</bdi> تقسیم کن و مرزهای اعتماد را با خط‌چین روی کاغذ بکش.
+2. برای فرایند <bdi>Order Service</bdi> هر شش حرف را بررسی کن و برای هر کدام یک تهدید مشخص بنویس.
+3. برای <bdi>Order DB</bdi> چهار حرف <bdi>T</bdi>، <bdi>R</bdi>، <bdi>I</bdi> و <bdi>D</bdi> را بررسی کن.
+4. سه تهدیدی را که بیشترین امتیاز <bdi>DREAD</bdi> را می‌گیرند انتخاب کن و برای هر کدام اقدام کاهشی استاندارد اسلاید ۷۹ را بنویس.
+5. سؤال بازتاب: اگر <bdi>Payment Provider</bdi> هک شود، در کدام مرحله‌ی <T id="cyber-kill-chain" short /> سیستم تو درگیر می‌شود؟
+
+<details>
+<summary>چند جواب نمونه برای مرحله‌ی ۲</summary>
+
+- <bdi>S</bdi>: یک سرویس دیگر داخل کلاستر خودش را جای <bdi>API Gateway</bdi> جا می‌زند و مستقیم سفارش ثبت می‌کند.
+- <bdi>T</bdi>: باگ در اعتبارسنجی ورودی اجازه می‌دهد مشتری قیمت را در درخواست تعیین کند.
+- <bdi>R</bdi>: <bdi>Order Service</bdi> ثبت سفارش را بدون شناسه‌ی کاربر و زمان لاگ می‌کند و مشتری می‌تواند سفارش را انکار کند.
+- <bdi>I</bdi>: پیام‌های خطا شماره‌ی کارت یا جزئیات دیتابیس را برمی‌گردانند.
+- <bdi>D</bdi>: یک درخواست با هزار قلم کالا، سرویس را برای چند ثانیه قفل می‌کند.
+- <bdi>E</bdi>: <bdi>Order Service</bdi> با حساب مدیر دیتابیس به <bdi>Order DB</bdi> وصل می‌شود؛ هر نفوذی به سرویس یعنی کنترل کامل دیتابیس. اقدام: اصل کمترین دسترسی.
+
+</details>
+
+**ابزار (اختیاری).** اسلاید ۸۵ از <bdi>Microsoft Threat Modeling Tool</bdi> استفاده کرده است: ابزاری رایگان برای ویندوز که <bdi>DFD</bdi> را رسم می‌کند و برای هر عنصر بر اساس <bdi>STRIDE</bdi> خودکار تهدید پیشنهاد می‌دهد. نصب آن برای امتحان لازم نیست؛ راهنمای شروعش اولین لینک اسلاید ۹۲ است.
+
+## ۵. اشتباهات رایج — Typische Fehler
+
+**۱. <T id="tampering" short /> در برابر <T id="information-disclosure" short />**
+- چرا اشتباه می‌شود: در یک حمله‌ی واقعی اغلب هر دو با هم رخ می‌دهند.
+- چطور تشخیص بدهی: «خواندن» یعنی <bdi>I</bdi> (محرمانگی)؛ «تغییر دادن» یعنی <bdi>T</bdi> (یکپارچگی).
+
+**۲. <T id="spoofing" short /> در برابر <T id="elevation-of-privilege" short />**
+- چرا اشتباه می‌شود: در هر دو کسی به چیزی می‌رسد که نباید.
+- چطور تشخیص بدهی: سیستم درباره‌ی **هویت** اشتباه کرده؟ <bdi>S</bdi>. هویت درست است ولی **اجازه** بیش از حد داده شده؟ <bdi>E</bdi>.
+
+**۳. ویژگی هدف <T id="repudiation" short />**
+- چرا اشتباه می‌شود: اسلاید ۷۷ «اصالت یا یکپارچگی» می‌گوید و اسلاید ۷۹ «انکارناپذیری».
+- چطور تشخیص بدهی: هر دو را بشناس؛ جواب مستقیم <bdi>Nicht-Abstreitbarkeit</bdi> است. اقدام استاندارد: <bdi>Logging</bdi> و امضای دیجیتال.
+
+**۴. <bdi>STRIDE</bdi> در برابر <bdi>DREAD</bdi>**
+- چرا اشتباه می‌شود: هر دو از مایکروسافت‌اند، هر دو مخفف‌اند و هر دو حرف <bdi>D</bdi> دارند.
+- چطور تشخیص بدهی: <bdi>STRIDE</bdi> **دسته‌بندی** می‌کند (چه نوع تهدیدی؟)؛ <bdi>DREAD</bdi> **امتیاز** می‌دهد (چقدر خطرناک؟). <bdi>D</bdi> در <bdi>STRIDE</bdi> یعنی <bdi>Denial of Service</bdi>؛ دو <bdi>D</bdi> در <bdi>DREAD</bdi> یعنی <bdi>Damage</bdi> و <bdi>Discoverability</bdi>.
+
+**۵. جهت مقیاس <bdi>DREAD</bdi>**
+- چرا اشتباه می‌شود: «دسترسی فیزیکی» ترسناک به نظر می‌رسد.
+- چطور تشخیص بدهی: عدد بالا یعنی ریسک بالا، یعنی حمله **آسان‌تر** یا آسیب **بیشتر**. دسترسی فیزیکی سخت است ← ۰؛ از اینترنت ← ۱۰.
+
+**۶. ترتیب <T id="cyber-kill-chain" short />**
+- چرا اشتباه می‌شود: <bdi>Weaponization</bdi> و <bdi>Delivery</bdi>، و همچنین <bdi>Installation</bdi> و <bdi>Command and Control</bdi>، به‌راحتی جابه‌جا می‌شوند.
+- چطور تشخیص بدهی: داستان دزدی: شناسایی ← ساختن ابزار ← رساندن ← بازکردن قفل ← جاگذاشتن کلید یدکی ← کنترل از راه دور ← بردن اموال.
+
+**۷. <bdi>STRIDE-per-Element</bdi>**
+- چرا اشتباه می‌شود: ردیف‌های جدول شبیه هم‌اند.
+- چطور تشخیص بدهی: موجودیت = <bdi>S</bdi>، <bdi>R</bdi>؛ جریان داده = <bdi>T</bdi>، <bdi>I</bdi>، <bdi>D</bdi>؛ محل ذخیره = جریان داده + <bdi>R</bdi>؛ فرایند = همه.
+
+## ۶. واژه‌نامه — Fachbegriffe
+
+<TermTable lesson="sms-ilv-03c" />
+
+## ۷. آزمون — Quiz
+
+<Quiz lesson="sms-ilv-03c" />
+
+## ۸. برگه مرور — Spickzettel
+
+- <De>Bedrohungsmodellierung = Prozess, bei dem Bedrohungen für ein System identifiziert werden; Teil des Entwicklungsprozesses, auch für bestehende Systeme.</De>
+
+  یک کار دائمی، نه یک‌باره؛ برای سیستم موجود هم کاربرد دارد.
+
+- <De>Vier Ansätze: Asset-, Angreifer-, Bedrohungen-, Software-zentriert.</De>
+
+  دارایی، مهاجم، تهدید، نرم‌افزار.
+
+- <De>Cyber Kill Chain: Reconnaissance → Weaponization → Delivery → Exploitation → Installation → Command and Control → Actions on Objectives.</De>
+
+  شناسایی، سلاح، تحویل، بهره‌برداری، نصب، کنترل، هدف.
+
+- <De>STRIDE: S–Authentizität, T–Integrität, R–Nicht-Abstreitbarkeit, I–Vertraulichkeit, D–Verfügbarkeit, E–Autorisierung.</De>
+
+  <bdi>T</bdi>، <bdi>I</bdi>، <bdi>D</bdi> همان <bdi>CIA</bdi> هستند؛ <bdi>S</bdi>، <bdi>R</bdi>، <bdi>E</bdi> سه ویژگی تکمیلی.
+
+- <De>Mitigation: S – Kerberos, Signaturen, PKI; T – ACLs, Signaturen; R – Logging, Signaturen; I – ACLs, Verschlüsselung; D – ACLs, Filtering, Quotas; E – ACLs, Rollenkonzepte, Reviews, Least Privilege.</De>
+
+  <bdi>ACL</bdi> در همه به‌جز <bdi>R</bdi>؛ امضای دیجیتال در <bdi>S</bdi>، <bdi>T</bdi>، <bdi>R</bdi>.
+
+- <De>STRIDE-per-Element: Entität S, R; Datenfluss T, I, D; Datenablage T, R, I, D; Prozess alle sechs.</De>
+
+  فرایند تنها عنصری است که همه‌ی شش حرف را دارد.
+
+- <De>DREAD: Damage, Reproducibility, Exploitability, Affected Users, Discoverability; je 0/5/10; Rating = Durchschnitt; absteigend sortieren.</De>
+
+  هر چه حمله آسان‌تر و آسیب بیشتر، عدد بالاتر.
+
+- <De>Risiko = Eintrittswahrscheinlichkeit × Schaden.</De>
+
+  <bdi>BSI</bdi>: هفتگی، ماهانه، سالانه، هر ده سال.
+
+- <De>Anwendungsbeispiel: HTTP zwischen Web Application und Proxy → Sniffing (I, 8) und Replay (T, 7) → Mitigation z. B. Verschlüsselung, MACs, ACLs, Signaturen.</De>
+
+  ارتباط رمزنشده روی مرز اعتماد، خطرناک‌ترین نقطه بود.
+
+- <De>PASTA: Objectives → Technical Scope → Decomposition → Threat Analysis → Vulnerability Analysis → Attack Modeling → Risk and Impact Analysis.</De>
+
+  ریسک‌محور: از کسب‌وکار شروع و به کسب‌وکار ختم می‌شود.
+
+## ۹. سؤالات باز — Offene Fragen
+
+- در جدول <bdi>DREAD</bdi> اسلاید ۸۷، ردیف ۱ (<bdi>Denial of Service</bdi>) مقادیر ۰، ۰، ۵، ۵، ۵ دارد که میانگینشان ۳ است، اما امتیاز ۵ نوشته شده؛ چهار ردیف دیگر دقیقاً با میانگین می‌خوانند. از استاد بپرس فرمول رسمی میانگین است یا این ردیف اشتباه تایپی است.
+- اسلاید ۷۷ برای <bdi>Repudiation</bdi> «اصالت یا یکپارچگی» و اسلاید ۷۹ «انکارناپذیری» را می‌آورد؛ در امتحان کدام پذیرفته می‌شود؟
+- اسلاید ۷۰ ویژگی مقابل <bdi>Spoofing</bdi> را <bdi>Authentifizierung</bdi> و اسلایدهای ۷۷ و ۷۹ <bdi>Authentizität</bdi> می‌نامند؛ آیا در امتحان هر دو درست‌اند؟
+- در مثال اسلاید ۸۷، شنود روی <bdi>HTTP</bdi> برای <bdi>Discoverability</bdi> امتیاز ۰ (<bdi>N/A</bdi>) گرفته، در حالی که چنین آسیب‌پذیری‌ای کاملاً شناخته‌شده است. منطق این امتیاز چیست؟
+- اسلاید ۷۸ برای محل ذخیره‌ی داده <bdi>R</bdi> را هم علامت زده؛ در منابع مایکروسافت این فقط وقتی است که محل ذخیره لاگ‌ها را نگه دارد. آیا در امتحان همان جدول اسلاید ملاک است؟
+- عنوان آلمانی مرحله‌ی ۴ زنجیره‌ی کشتار در اسلاید ۷۲ «<bdi>Aufspüren von Sicherheitslücken</bdi>» است، اما توضیحش اجرای کد روی سیستم هدف؛ کدام معنا در امتحان مدنظر است؟

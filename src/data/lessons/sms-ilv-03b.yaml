@@ -1,0 +1,450 @@
+lesson: sms-ilv-03b
+course: sms
+title: "LV 3b – OWASP Top 10:2025 und Prävention"
+source: "03_LV.pdf (Secure Microservices ILV, LV 3), Folien 36–64"
+examLang: de
+
+terms:
+  - id: owasp-top-10
+    de: "die OWASP Top 10, –"
+    en: "OWASP Top 10"
+    fa: "فهرست ده ریسک برتر OWASP"
+    note_fa: "فهرستی که [[owasp]] هر چند سال منتشر می‌کند و ده دسته‌ی مهم‌ترین ریسک‌های امنیتی برنامه‌های وب را رتبه‌بندی می‌کند. نسخه‌ی فعلی ۲۰۲۵ است و نسخه‌ی قبلی ۲۰۲۱. هر دسته یک برچسب مثل `A01:2025` دارد: شماره‌ی رتبه و سال نسخه."
+    slide: 38
+  - id: broken-access-control
+    de: "die fehlerhafte Zugriffskontrolle, -n"
+    en: "broken access control (A01:2025)"
+    fa: "کنترل دسترسی معیوب"
+    note_fa: "رتبه‌ی ۱ در ۲۰۲۱ و ۲۰۲۵. کاربر به داده یا تابعی دسترسی پیدا می‌کند که طبق سیاست‌ها نباید داشته باشد، چون [[autorisierung]] در سرور درست یا کامل اجرا نمی‌شود. در ۲۰۲۵ دسته‌ی SSRF هم در آن ادغام شده است."
+    slide: 40
+  - id: idor
+    de: "die unsichere direkte Objektreferenz, -en"
+    en: "insecure direct object reference (IDOR)"
+    fa: "ارجاع مستقیم ناامن به شیء"
+    note_fa: "نمونه‌ی کلاسیک کنترل دسترسی معیوب: شناسه‌ی یک شیء، مثلاً شماره‌ی حساب در `/konten/1002`، را عوض می‌کنی و سرور بدون بررسی مالکیت، داده‌ی شخص دیگری را برمی‌گرداند. تا ۲۰۱۳ دسته‌ی جدا بود و در ۲۰۱۷ با Broken Access Control ادغام شد (جدول اسلاید ۳۹)."
+    slide: 39
+  - id: deny-by-default
+    de: "das Deny-by-default-Prinzip, –"
+    en: "deny by default"
+    fa: "اصل منع پیش‌فرض"
+    note_fa: "هر دسترسی‌ای که صریحاً اجازه داده نشده، رد می‌شود. اسلاید ۴۱ آن را با عبارت «تا حد ممکن محدود» برای پیشگیری از کنترل دسترسی معیوب می‌آورد."
+    slide: 41
+  - id: security-misconfiguration
+    de: "die Sicherheitsfehlkonfiguration, -en"
+    en: "security misconfiguration (A02:2025)"
+    fa: "پیکربندی نادرست امنیتی"
+    note_fa: "سرویس‌ها و نرم‌افزارها محدود و امن پیکربندی نشده‌اند یا در بهره‌برداری رها شده‌اند؛ مثل حساب و رمز پیش‌فرض، فهرست‌شدن پوشه‌ها (Directory Listing) یا پیام خطای پیش‌فرض با جزئیات فنی. از رتبه‌ی ۵ در ۲۰۲۱ به رتبه‌ی ۲ در ۲۰۲۵ رسیده است."
+    slide: 42
+  - id: software-supply-chain-failures
+    de: "der Fehler in der Software-Lieferkette, -"
+    en: "software supply chain failures (A03:2025)"
+    fa: "خطاهای زنجیره‌ی تأمین نرم‌افزار"
+    note_fa: "دسته‌ی جدید و گسترش‌یافته‌ی ۲۰۲۵ به جای A06:2021 یعنی Vulnerable and Outdated Components: کتابخانه‌ها و مؤلفه‌های آسیب‌پذیر یا قدیمی، نبود فهرست نرم‌افزار و دریافت نرم‌افزار از منابع نامطمئن. مثال اسلاید: Log4Shell با شناسه‌ی CVE-2021-44228."
+    slide: 44
+  - id: cryptographic-failures
+    de: "der kryptographische Fehler, -"
+    en: "cryptographic failures (A04:2025)"
+    fa: "خطاهای رمزنگاری"
+    note_fa: "داده‌ی حساس بدون رمزنگاری یا با روش‌های ضعیف نگه‌داری یا منتقل می‌شود؛ مثل داده‌ی متن‌ساده، پروتکل ناامن، ذخیره‌ی رمز عبور با هش سریع یا ساختن الگوریتم رمز توسط خود برنامه‌نویس. از رتبه‌ی ۲ در ۲۰۲۱ به رتبه‌ی ۴ در ۲۰۲۵ رفته است."
+    slide: 46
+  - id: injection
+    de: "die Injection, -s"
+    en: "injection (A05:2025)"
+    fa: "تزریق"
+    note_fa: "ورودی مهاجم به‌عنوان بخشی از یک فرمان یا پرس‌وجو تفسیر می‌شود و جریان کنترل برنامه را تغییر می‌دهد. انواع طبق اسلاید ۴۸: Command، SQLi، LDAP، ORM، XPath و غیره. از رتبه‌ی ۳ در ۲۰۲۱ به رتبه‌ی ۵ در ۲۰۲۵ رفته است."
+    slide: 48
+  - id: sql-injection
+    de: "die SQL-Injection, -s"
+    en: "SQL injection (SQLi)"
+    fa: "تزریق SQL"
+    note_fa: "ورودی کاربر مستقیم در متن یک پرس‌وجوی SQL چسبانده می‌شود؛ ورودی‌ای مثل `' OR '1'='1` شرط WHERE را همیشه درست می‌کند. راه اصلی پیشگیری: پرس‌وجوی پارامتری (Prepared Statement)؛ اسلاید ۴۸ escape کردن ورودی را نشان می‌دهد."
+    slide: 48
+  - id: xss
+    de: "das Cross-Site-Scripting, –"
+    en: "cross-site scripting (XSS)"
+    fa: "اسکریپت‌نویسی بین‌سایتی"
+    note_fa: "مهاجم کد JavaScript را در صفحه‌ای جا می‌دهد که مرورگر کاربر دیگری اجرا می‌کند، مثلاً از راه یک نظر در وبلاگ. از ۲۰۲۱ دسته‌ی جدا نیست و زیر Injection قرار می‌گیرد (جدول اسلاید ۳۹)."
+    slide: 39
+  - id: insecure-design
+    de: "das unsichere Design, -s"
+    en: "insecure design (A06:2025)"
+    fa: "طراحی ناامن"
+    note_fa: "ضعف در طراحی (Flaw)، نه در پیاده‌سازی (Bug): حتی پیاده‌سازی بی‌نقص هم آن را رفع نمی‌کند، چون کنترل امنیتی لازم از اول طراحی نشده است. از رتبه‌ی ۴ در ۲۰۲۱ به رتبه‌ی ۶ در ۲۰۲۵ رفته است."
+    slide: 50
+  - id: authentication-failures
+    de: "der Authentifizierungsfehler, -"
+    en: "authentication failures (A07:2025)"
+    fa: "خطاهای احراز هویت"
+    note_fa: "در ۲۰۲۱ نامش Identification and Authentication Failures بود؛ در هر دو نسخه رتبه‌ی ۷. رمزهای ضعیف، نبود محافظت در برابر Brute-Force، نبود [[mfa]] و خطا در مدیریت نشست."
+    slide: 52
+  - id: session-hijacking
+    de: "das Session Hijacking, –"
+    en: "session hijacking"
+    fa: "ربودن نشست"
+    note_fa: "مهاجم شناسه‌ی نشست (Session ID) قربانی را به دست می‌آورد و با آن بدون رمز عبور به‌جای قربانی وارد می‌شود؛ یا در مسیر انتقال (شنود ترافیک رمزنشده) یا در سمت کاربر (مثلاً با XSS)."
+    slide: 52
+  - id: software-data-integrity-failures
+    de: "der Software- und Datenintegritätsfehler, -"
+    en: "software or data integrity failures (A08:2025)"
+    fa: "خطاهای یکپارچگی نرم‌افزار و داده"
+    note_fa: "[[integritaet]] نرم‌افزار، به‌روزرسانی‌ها یا داده بررسی نمی‌شود؛ مثل نصب کتابخانه بدون بررسی امضا، خط لوله‌ی CI/CD ناامن یا پذیرفتن توکن JWT بدون بررسی امضا. نام ۲۰۲۵ با or است و اسلاید ۵۴ نام ۲۰۲۱ یعنی and را آورده است."
+    slide: 54
+  - id: logging-alerting-failures
+    de: "der Fehler bei Sicherheitsprotokollierung und Alarmierung, -"
+    en: "security logging and alerting failures (A09:2025)"
+    fa: "خطاهای ثبت رویداد و هشداردهی امنیتی"
+    note_fa: "حمله‌ها دیده نمی‌شوند، چون رویدادهای مهم ثبت نمی‌شوند یا کسی برایشان هشدار نمی‌گیرد؛ پاسخ به حادثه و تحقیقات قانونی هم ممکن نیست. در ۲۰۲۱ نامش Security Logging and Monitoring Failures بود."
+    slide: 56
+  - id: ssrf
+    de: "die serverseitige Anfragefälschung, -en"
+    en: "server-side request forgery (SSRF)"
+    fa: "جعل درخواست سمت سرور"
+    note_fa: "مهاجم سرور آسیب‌پذیر را وادار می‌کند به نشانی‌ای که مهاجم تعیین کرده درخواست بفرستد: به خودش، به سیستم‌های داخلی شبکه یا به سیستم‌های بیرونی. در ۲۰۲۱ رتبه‌ی ۱۰ بود و در ۲۰۲۵ در A01 ادغام شد."
+    slide: 58
+  - id: mishandling-exceptional-conditions
+    de: "die fehlerhafte Behandlung von Ausnahmezuständen, -en"
+    en: "mishandling of exceptional conditions (A10:2025)"
+    fa: "مدیریت نادرست شرایط استثنایی"
+    note_fa: "تنها دسته‌ی کاملاً تازه‌ی ۲۰۲۵: خطاهایی که از وضعیت‌های غیرعادی می‌آیند، مثل مدیریت نادرست خطا، خطای منطقی، سرریز، شرایط رقابتی (Race Condition)، اشاره‌گر تهی (Null Pointer) و Failing Open."
+    slide: 60
+  - id: fail-open
+    de: "das Failing Open, –"
+    en: "failing open (fail-open)"
+    fa: "شکست در حالت باز"
+    note_fa: "وقتی هنگام خطا، سیستم به جای رد کردن درخواست آن را اجازه می‌دهد؛ مثلاً اگر سرویس بررسی مجوز در دسترس نباشد و برنامه «فعلاً» دسترسی بدهد. حالت درست: [[fail-securely]]، یعنی در خطا ببند و رد کن."
+    slide: 60
+  - id: security-testing
+    de: "das Security Testing, –"
+    en: "security testing"
+    fa: "آزمون امنیتی"
+    note_fa: "بررسی هدفمند نرم‌افزار برای یافتن [[schwachstelle]] پیش از مهاجم؛ با ابزار خودکار مثل [[sast]] و [[dast]] یا با آزمون نفوذ (Penetration Test). اسلاید ۶۴ فقط عنوان بخش بعدی است."
+    slide: 64
+  - id: sast
+    de: "der statische Anwendungssicherheitstest, -s"
+    en: "static application security testing (SAST)"
+    fa: "آزمون امنیتی ایستای برنامه"
+    note_fa: "کد منبع را بدون اجرای برنامه تحلیل می‌کند، مثلاً می‌بیند ورودی کاربر بدون پارامتر به یک پرس‌وجوی SQL می‌رسد. در خط لوله‌ی کدنویسی امن اسلاید ۳۵ آمده است."
+    slide: 35
+  - id: dast
+    de: "der dynamische Anwendungssicherheitstest, -s"
+    en: "dynamic application security testing (DAST)"
+    fa: "آزمون امنیتی پویای برنامه"
+    note_fa: "برنامه‌ی در حال اجرا را از بیرون و بدون دیدن کد آزمایش می‌کند و درخواست‌های مخرب می‌فرستد، مثل یک مهاجم خودکار. در اسلاید ۳۵ آمده است."
+    slide: 35
+
+questions:
+  - id: tf-01
+    type: tf
+    q: "In der OWASP Top 10:2025 steht Broken Access Control wie bereits in der Version 2021 auf Platz 1."
+    answer: true
+    explain_fa: "طبق نمودار اسلاید ۳۸، [[broken-access-control]] در هر دو نسخه رتبه‌ی ۱ است و در ۲۰۲۵ حتی SSRF هم به آن اضافه شده است. پس مهم‌ترین ریسک همچنان این است که سرور درست بررسی نکند چه کسی به چه چیزی دسترسی دارد."
+    group: ranking
+    slide: 38
+
+  - id: tf-02
+    type: tf
+    q: "In der OWASP Top 10:2025 belegt Injection Platz 3."
+    answer: false
+    correction: "In der OWASP Top 10:2025 belegt Injection Platz 5 (A05:2025); Platz 3 belegt die Kategorie Software Supply Chain Failures."
+    explain_fa: "[[injection]] در ۲۰۲۱ رتبه‌ی ۳ داشت و در ۲۰۲۵ به رتبه‌ی ۵ رفت. جایگاه ۳ در ۲۰۲۵ مال [[software-supply-chain-failures]] است که در اسلاید ۳۸ با برچسب New مشخص شده است."
+    why_tempting_fa: "عدد ۳ درست است، اما برای نسخه‌ی ۲۰۲۱؛ اسلایدها هر دو نسخه را کنار هم نشان می‌دهند و رتبه‌ها به‌راحتی قاطی می‌شوند."
+    group: ranking
+    slide: 38
+
+  - id: tf-03
+    type: tf
+    q: "Security Misconfiguration ist von Platz 5 in der Version 2021 auf Platz 2 in der Version 2025 gestiegen."
+    answer: true
+    explain_fa: "پیکان سبز در اسلاید ۳۸ از A05:2021 به A02:2025 می‌رود. یک دلیل معقول: امروز نرم‌افزار بیشتر از قبل با پیکربندی کنترل می‌شود، مثل فایل‌های YAML در Kubernetes و تنظیمات ابری، پس اشتباه پیکربندی بیشتر رخ می‌دهد. [[security-misconfiguration]]"
+    group: ranking
+    slide: 38
+
+  - id: tf-04
+    type: tf
+    q: "Server-Side Request Forgery bildet in der OWASP Top 10:2025 weiterhin eine eigene Kategorie auf Platz 10."
+    answer: false
+    correction: "SSRF (A10:2021) wurde in der Version 2025 in A01:2025 Broken Access Control integriert; Platz 10 belegt die neue Kategorie Mishandling of Exceptional Conditions."
+    explain_fa: "اسلایدهای ۵۸ و ۵۹ عنوان A10:2021 را دارند و روی هر دو نوشته شده Merged into A1. پیکان زرد نقطه‌چین اسلاید ۳۸ هم [[ssrf]] را به A01:2025 وصل می‌کند. جای ۱۰ را [[mishandling-exceptional-conditions]] گرفته است."
+    why_tempting_fa: "اسلایدها SSRF را با برچسب A10 و با دو اسلاید کامل آموزش می‌دهند، پس طبیعی است فکر کنی هنوز یکی از ده دسته است؛ اما برچسب آن ۲۰۲۱ است، نه ۲۰۲۵."
+    group: aenderungen
+    slide: 58
+
+  - id: tf-05
+    type: tf
+    q: "Mishandling of Exceptional Conditions ist eine neue Kategorie der Version 2025 und umfasst unter anderem falsches Error Handling, Logikfehler und Failing Open."
+    answer: true
+    explain_fa: "اسلاید ۶۰ دقیقاً همین را می‌گوید: Neue Kategorie، با خطاهای ناشی از Error Handling نادرست، خطای منطقی و [[fail-open]]. هر چیزی که از «وضعیت غیرعادی» ناشی شود، در [[mishandling-exceptional-conditions]] جا دارد."
+    group: aenderungen
+    slide: 60
+
+  - id: tf-06
+    type: tf
+    q: "Software Supply Chain Failures (A03:2025) ist lediglich die umbenannte Kategorie Software and Data Integrity Failures aus dem Jahr 2021."
+    answer: false
+    correction: "A03:2025 Software Supply Chain Failures erweitert die Kategorie A06:2021 Vulnerable and Outdated Components; Software and Data Integrity Failures bleibt als A08 bestehen."
+    explain_fa: "در اسلاید ۳۸ پیکان سبز از A06:2021 Vulnerable and Outdated Components به A03:2025 می‌رود و Software and Data Integrity Failures در هر دو نسخه رتبه‌ی ۸ است. اسلاید ۴۴ هم زیر عنوان A03:2025 هنوز می‌پرسد Was bedeutet Vulnerable and Outdated Components. [[software-supply-chain-failures]]"
+    why_tempting_fa: "هر دو دسته درباره‌ی نرم‌افزار شخص ثالث و منابع نامطمئن‌اند و هر دو اندازه‌گیری یکپارچگی را به عنوان پیشگیری دارند؛ برای همین مرزشان مبهم به نظر می‌رسد."
+    group: aenderungen
+    slide: 38
+
+  - id: tf-07
+    type: tf
+    q: "Cryptographic Failures ist in der Version 2025 von Platz 2 auf Platz 1 gestiegen."
+    answer: false
+    correction: "Cryptographic Failures ist von Platz 2 (A02:2021) auf Platz 4 (A04:2025) gefallen."
+    explain_fa: "پیکان نارنجی در اسلاید ۳۸ از A02:2021 به A04:2025 پایین می‌رود؛ رنگ نارنجی یعنی دسته‌هایی که رتبه از دست داده‌اند. رتبه‌ی ۱ همچنان مال [[broken-access-control]] است. [[cryptographic-failures]]"
+    why_tempting_fa: "رمزنگاری در ذهن ما مهم‌ترین موضوع امنیت است و در ۲۰۲۱ رتبه‌ی بالایی داشت؛ اما رتبه‌بندی OWASP بر اساس داده‌ی آسیب‌پذیری‌های واقعی است، نه اهمیت ذهنی."
+    group: ranking
+    slide: 38
+
+  - id: tf-08
+    type: tf
+    q: "Insecure Design ist von A04 in der Version 2021 auf A06 in der Version 2025 gefallen."
+    answer: true
+    explain_fa: "در اسلاید ۳۸ پیکان نارنجی از A04:2021 Insecure Design به A06:2025 می‌رود. [[insecure-design]] در ۲۰۲۱ دسته‌ی تازه بود؛ افت رتبه به معنی کم‌اهمیت شدن نیست، چون دسته‌های دیگر بالا آمده‌اند."
+    group: ranking
+    slide: 38
+
+  - id: tf-09
+    type: tf
+    q: "Als Prävention gegen Broken Access Control empfehlen die Folien unter anderem Deny by default und eine zentrale Access-Control-Funktion."
+    answer: true
+    explain_fa: "اسلاید ۴۱: تا حد ممکن محدود با [[deny-by-default]]، یک تابع مرکزی کنترل دسترسی، آزمون واحد برای محدودیت دسترسی، آزمون نفوذ، مدیریت نشست درست، ثبت و هشدار رویدادها و کنترل در برابر Brute-Force. تابع مرکزی یعنی هر endpoint منطق مجوز را جداگانه و شاید ناقص پیاده نمی‌کند."
+    slide: 41
+
+  - id: tf-10
+    type: tf
+    q: "Kann ein angemeldeter Benutzer durch Ändern der ID in der URL, etwa von /konto/1001 auf /konto/1002, fremde Kontodaten abrufen, ist dies ein typisches Beispiel für Injection."
+    answer: false
+    correction: "Dies ist ein Beispiel für Broken Access Control (IDOR, A01:2025), weil der Server die Berechtigung am konkreten Objekt nicht prüft."
+    explain_fa: "در این حمله هیچ کد یا فرمانی تزریق نمی‌شود؛ ورودی یک عدد معتبر است. مشکل این است که سرور نمی‌پرسد «آیا حساب ۱۰۰۲ مال همین کاربر است؟». این همان [[idor]] است و مثال کد اسلاید ۴۰ با تابع isAccessGranted دقیقاً همین بررسی را اضافه می‌کند."
+    why_tempting_fa: "کاربر چیزی را در URL «دستکاری» می‌کند و این شبیه تزریق به نظر می‌رسد؛ اما معیار تزریق این است که ورودی به‌عنوان کد یا فرمان تفسیر شود، نه اینکه یک شناسه‌ی دیگر خواسته شود."
+    group: zuordnung
+    slide: 40
+
+  - id: tf-11
+    type: tf
+    q: "Ein standardmäßig aktiviertes Directory Listing, das bei der Installation nicht deaktiviert wurde, ist ein Beispiel für Security Misconfiguration."
+    answer: true
+    explain_fa: "مثال ۲ اسلاید ۴۲: وب‌سرور محتوای پوشه‌ها را فهرست می‌کند و مهاجم می‌تواند فایل‌های محرمانه مثل کد منبع را پیدا کند. کسی کد بدی ننوشته؛ فقط تنظیم پیش‌فرض عوض نشده، پس [[security-misconfiguration]] است."
+    group: zuordnung
+    slide: 42
+
+  - id: tf-12
+    type: tf
+    q: "Wenn ein Applikationsserver die Standard-Error-Meldung an den Client zurückliefert, ist das unbedenklich, solange die Meldung keine Passwörter enthält."
+    answer: false
+    correction: "Laut Folie 42 erhält der Angreifer durch die Standard-Error-Meldung technische Informationen über das System, die ihm helfen, einen passenden Exploit zu finden; das ist eine Security Misconfiguration."
+    explain_fa: "پیام خطای پیش‌فرض معمولاً نسخه‌ی نرم‌افزار، مسیر فایل‌ها یا Stack Trace را نشان می‌دهد. با دانستن نسخه، مهاجم در پایگاه‌های [[cve]] دنبال [[exploit]] مناسب می‌گردد. راه درست: یک پیام عمومی برای کاربر و جزئیات فقط در لاگ سرور."
+    why_tempting_fa: "به نظر می‌رسد فقط رمز عبور «راز» است؛ اما اطلاعات فنی مثل نسخه و ساختار سیستم نقشه‌ی حمله را به مهاجم می‌دهد."
+    group: zuordnung
+    slide: 42
+
+  - id: tf-13
+    type: tf
+    q: "Zur Prävention von Software Supply Chain Failures empfehlen die Folien ein aktuelles Software-Inventar inklusive aller Third-Party-Bibliotheken sowie den Einsatz von SCA."
+    answer: true
+    explain_fa: "اسلاید ۴۵: فرایند مدیریت آسیب‌پذیری و وصله، اصل حداقل، فهرست به‌روز نرم‌افزار با همه‌ی کتابخانه‌ها و وابستگی‌ها، دید و مدیریت آسیب‌پذیری با SCA و دریافت نرم‌افزار فقط از منابع رسمی با بررسی یکپارچگی. SCA یعنی Software Composition Analysis: ابزاری که وابستگی‌ها را با پایگاه‌های [[cve]] مقایسه می‌کند."
+    slide: 45
+
+  - id: tf-14
+    type: tf
+    q: "Die Schwachstelle Log4Shell (CVE-2021-44228) wird auf den Folien als Beispiel für Insecure Design angeführt."
+    answer: false
+    correction: "Log4Shell (CVE-2021-44228) wird auf Folie 44 als Beispiel für A03:2025 Software Supply Chain Failures angeführt, also für eine verwundbare Third-Party-Bibliothek."
+    explain_fa: "Log4j یک کتابخانه‌ی ثبت رویداد جاوا است که در هزاران برنامه به‌عنوان وابستگی استفاده می‌شد. مشکل در کد خود برنامه‌ها نبود، بلکه در یک مؤلفه‌ی شخص ثالث؛ پس [[software-supply-chain-failures]] است. نمونه‌ی دوم همان اسلاید CVE-2017-5638 در Apache Struts است."
+    why_tempting_fa: "Log4Shell از یک ویژگی بد طراحی‌شده در خود Log4j می‌آمد، پس واژه‌ی «طراحی» وسوسه‌انگیز است؛ اما از دید برنامه‌ای که آن را استفاده می‌کند، مسئله یک وابستگی آسیب‌پذیر است."
+    group: zuordnung
+    slide: 44
+
+  - id: tf-15
+    type: tf
+    q: "Für die Speicherung von Passwort-Hashes empfehlen die Folien schnelle Hashverfahren wie MD5 oder SHA-1."
+    answer: false
+    correction: "Die Folien empfehlen Algorithmen, die für die Speicherung von Passwort-Hashes ausgelegt sind, z. B. PBKDF2, scrypt oder bcrypt."
+    explain_fa: "سرعت در هش رمز عبور عیب است: اگر مهاجم پایگاه داده را بدزدد، با هش سریع می‌تواند میلیاردها حدس در ثانیه را امتحان کند. PBKDF2، scrypt و bcrypt عمداً کند و دارای Salt هستند. MD5 و SHA-1 علاوه بر این از نظر رمزنگاری هم شکسته‌اند. [[cryptographic-failures]]"
+    why_tempting_fa: "MD5 و SHA-1 مشهورترین [[hashfunktion]] هستند و برای بررسی یکپارچگی فایل هنوز دیده می‌شوند؛ اما برای رمز عبور ساخته نشده‌اند."
+    slide: 47
+
+  - id: tf-16
+    type: tf
+    q: "Bei einer Injection wird durch den gezielten Input von Daten der Kontrollfluss der Applikation beeinflusst."
+    answer: true
+    explain_fa: "این تعریف اسلاید ۴۸ است. برنامه انتظار «داده» دارد، اما مهاجم داده‌ای می‌فرستد که مفسر (پایگاه داده، شل، LDAP) آن را «فرمان» می‌خواند. [[injection]]"
+    slide: 48
+
+  - id: tf-17
+    type: tf
+    q: "Laut Folien genügt es, Input aus GET- und POST-Parametern zu validieren, weil Dateien und E-Mails als vertrauenswürdige Quellen gelten."
+    answer: false
+    correction: "Laut Folie 49 gilt: ALL input is evil – GET/POST-Parameter, Dateien, E-Mails und Browser-Properties; jeder Input muss validiert bzw. escaped werden."
+    explain_fa: "هر چیزی که از بیرون می‌آید، حتی نام یک فایل آپلودشده، موضوع یک ایمیل یا هدر User-Agent مرورگر، می‌تواند حامل [[injection]] باشد. اصل اسلاید ۴۸: به ورودی نباید اعتماد کرد."
+    why_tempting_fa: "در فرم‌ها فقط پارامترهای GET و POST دیده می‌شوند و راحت فراموش می‌شود که فایل، ایمیل و ویژگی‌های مرورگر هم ورودی کاربرند."
+    slide: 49
+
+  - id: tf-18
+    type: tf
+    q: "In der OWASP Top 10:2025 gehört Cross-Site Scripting (XSS) zur Kategorie Injection."
+    answer: true
+    explain_fa: "جدول اسلاید ۳۹ نشان می‌دهد XSS تا ۲۰۱۷ دسته‌ی جدا بود و از ۲۰۲۱ دیگر ردیف خودش را ندارد؛ طبق توضیح رسمی OWASP از ۲۰۲۱ زیر [[injection]] قرار گرفته است. منطقش: در [[xss]] هم ورودی مهاجم به‌عنوان کد، این بار در مرورگر، اجرا می‌شود."
+    group: zuordnung
+    slide: 39
+
+  - id: tf-19
+    type: tf
+    q: "Laut Folien wird für eine sichere Authentifizierung empfohlen, ein eigenes Session Management zu entwickeln, das genau auf die Applikation zugeschnitten ist."
+    answer: false
+    correction: "Die Folien empfehlen: Session Management nicht neu erfinden, sondern etablierte Lösungen und Good Practices verwenden."
+    explain_fa: "اسلاید ۵۳ صریحاً می‌گوید Session Management را دوباره اختراع نکن. ساختن شناسه‌ی نشست امن، باطل‌کردن آن پس از خروج و تنظیم درست کوکی پر از جزئیات است که فریم‌ورک‌های جاافتاده سال‌ها آزموده‌اند. اسلاید ۴۶ هم برای رمزنگاری همین را می‌گوید: Das Rad neu erfinden مشکل است. [[authentication-failures]]"
+    why_tempting_fa: "راه‌حل «سفارشی» دقیق‌تر و امن‌تر به نظر می‌رسد؛ اما در امنیت، کد خودساخته‌ی کم‌آزموده تقریباً همیشه ضعیف‌تر از راه‌حل استاندارد است."
+    slide: 53
+
+  - id: tf-20
+    type: tf
+    q: "Eine Session-ID in der URL sowie Session-IDs, die wiederverwendet bzw. nicht entwertet werden, gelten als Fehler im Session Management."
+    answer: true
+    explain_fa: "اسلاید ۵۲ این دو را زیر Fehler im Session Management آورده است. شناسه‌ی نشست در URL در تاریخچه‌ی مرورگر، لاگ سرورها و هدر Referer باقی می‌ماند؛ شناسه‌ای که بعد از خروج باطل نشود، برای [[session-hijacking]] همچنان قابل استفاده است. [[authentication-failures]]"
+    slide: 52
+
+  - id: tf-21
+    type: tf
+    q: "Zur Prävention von Security Logging and Alerting Failures nennen die Folien ein Logging-Konzept, ein zentrales System bzw. ein SIEM sowie einen Incident Response Plan."
+    answer: true
+    explain_fa: "اسلاید ۵۷: مفهوم ثبت رویداد (کدام رویدادها با زمینه‌ی کافی، کجا رخ می‌دهند، چه مدت نگه‌داری، ساختار داده‌ی قابل پردازش)، سیستم مرکزی و داشبورد، SIEM و برنامه‌ی پاسخ به حادثه. SIEM لاگ‌های همه‌ی سیستم‌ها را جمع و برای الگوهای حمله هشدار تولید می‌کند. [[logging-alerting-failures]]"
+    slide: 57
+
+  - id: tf-22
+    type: tf
+    q: "Bei SSRF bringt der Angreifer den Browser des Opfers dazu, ungewollte Requests an eine Webanwendung zu senden."
+    answer: false
+    correction: "Bei SSRF bringt der Angreifer die verwundbare Serveranwendung dazu, Requests an Dritt-Systeme zu senden – an das System selbst, an interne oder an externe Systeme; die beschriebene Variante mit dem Browser des Opfers ist CSRF."
+    explain_fa: "حرف S در [[ssrf]] یعنی Server-Side: درخواست از خود سرور بیرون می‌رود، پس می‌تواند به سیستم‌های داخلی برسد که مهاجم مستقیم به آنها راه ندارد. CSRF (Cross-Site Request Forgery) حمله‌ای قدیمی‌تر است که از مرورگر قربانی سوءاستفاده می‌کند."
+    why_tempting_fa: "SSRF و CSRF فقط در یک حرف فرق دارند و هر دو «جعل درخواست» هستند؛ تفاوت در این است که چه کسی درخواست را می‌فرستد: سرور یا مرورگر قربانی."
+    group: ssrf
+    slide: 58
+
+  - id: tf-23
+    type: tf
+    q: "Als Maßnahmen gegen SSRF nennen die Folien unter anderem Netzwerksegmentierung, Whitelisting von URLs, IPs und Ports sowie die Unterbindung von HTTP-Redirects."
+    answer: true
+    explain_fa: "اسلاید ۵۹ اقدامات را دو سطح می‌کند: سطح شبکه (بخش‌بندی شبکه، مسدودکردن همه‌ی درخواست‌ها جز موارد مجاز، بازبینی منظم قواعد فایروال) و سطح برنامه (اعتبارسنجی ورودی، لیست سفید به جای لیست سیاه، لیست سفید URL و IP و پورت، جلوگیری از تغییر مسیر HTTP). به‌علاوه آزمون نفوذ و ثبت و پایش (A09). [[ssrf]]"
+    group: ssrf
+    slide: 59
+
+  - id: tf-24
+    type: tf
+    q: "Schlägt die Berechtigungsprüfung wegen eines technischen Fehlers fehl, sollte die Anwendung den Zugriff im Zweifel erlauben, damit die Verfügbarkeit erhalten bleibt."
+    answer: false
+    correction: "Im Fehlerfall muss die Anwendung sicher scheitern (fail securely) und den Zugriff verweigern; das Erlauben im Fehlerfall ist Failing Open und fällt unter A10:2025 Mishandling of Exceptional Conditions."
+    explain_fa: "اسلاید ۶۰ [[fail-open]] را یکی از نمونه‌های [[mishandling-exceptional-conditions]] می‌داند و اسلاید ۶۱ Not failing securely را در مشکلات رایج آورده است. اگر سرویس مجوز از کار بیفتد و برنامه «فعلاً» دسترسی بدهد، مهاجم فقط باید آن سرویس را از کار بیندازد."
+    why_tempting_fa: "دسترس‌پذیری هم یکی از اهداف امنیت است و قطع سرویس برای کاربران آزاردهنده است؛ اما محرمانگی را نباید فدای آن کرد، مخصوصاً وقتی مهاجم می‌تواند خطا را عمداً ایجاد کند."
+    group: a10
+    slide: 60
+
+  - id: tf-25
+    type: tf
+    q: "Als Teil einer sicheren Transaktionsverarbeitung nennen die Folien einen vollständigen Rollback bei Fehlern, zum Beispiel mit dem SAGA-Muster."
+    answer: true
+    explain_fa: "اسلاید ۶۲: در خطا، Rollback کامل (SAGA) و تضمین وضعیت سازگار و امن. در معماری [[microservice]] یک تراکنش بین چند سرویس پخش است؛ الگوی SAGA برای هر گام یک عمل جبرانی تعریف می‌کند تا اگر گام بعدی شکست خورد، گام‌های قبلی برگردانده شوند."
+    group: a10
+    slide: 62
+
+  - id: tf-26
+    type: tf
+    q: "Race Conditions und Null-Pointer-Fehler ordnen die Folien der Kategorie Injection zu."
+    answer: false
+    correction: "Race Conditions und Null Pointer nennen die Folien als typische Probleme von A10:2025 Mishandling of Exceptional Conditions, zusammen mit Logikfehlern, Overflows und Not failing securely."
+    explain_fa: "اسلاید ۶۱ این پنج مورد را برای [[mishandling-exceptional-conditions]] می‌آورد: خطای منطقی، سرریز، شرایط رقابتی، اشاره‌گر تهی و شکست ناامن. همه از «وضعیت‌های غیرمنتظره» می‌آیند، نه از ورودی‌ای که به‌عنوان فرمان تفسیر شود."
+    why_tempting_fa: "سرریز (Overflow) و برخی خطاها را مهاجم با ورودی خاص ایجاد می‌کند، پس شبیه تزریق به نظر می‌رسند؛ اما ملاک تزریق تفسیر ورودی به‌عنوان فرمان است."
+    group: a10
+    slide: 61
+
+  - id: tf-27
+    type: tf
+    q: "Rate Limiting schützt laut Folien unter anderem vor Denial-of-Service-Angriffen, Brute-Force-Angriffen, Ressourcenerschöpfung und unerwartet hohen Cloud-Kosten."
+    answer: true
+    explain_fa: "اسلاید ۶۳ همین چهار مورد را زیر Präventive Schutzmaßnahmen برای A10:2025 آورده است. محدودکردن تعداد درخواست در بازه‌ی زمانی هم جلوی حدس‌زدن انبوه رمز را می‌گیرد و هم جلوی اینکه مقیاس‌دهی خودکار ابری صورت‌حساب را منفجر کند."
+    group: a10
+    slide: 63
+
+  - id: tf-28
+    type: tf
+    q: "Bei SAST wird die laufende Anwendung von außen getestet, indem gezielt manipulierte Requests an sie gesendet werden."
+    answer: false
+    correction: "Das beschreibt DAST (Dynamic Application Security Test); SAST analysiert den Quellcode statisch, ohne die Anwendung auszuführen."
+    explain_fa: "[[sast]] مثل خواندن نقشه‌ی ساختمان برای یافتن عیب است: کد را بدون اجرا می‌خواند. [[dast]] مثل امتحان‌کردن قفل در ساختمان ساخته‌شده است: برنامه‌ی در حال اجرا را از بیرون حمله می‌کند. هر دو در خط لوله‌ی اسلاید ۳۵ آمده‌اند."
+    why_tempting_fa: "هر دو نام چهارحرفی‌اند و فقط حرف اول فرق دارد؛ کلید به خاطر سپردن: Static یعنی بدون اجرا، Dynamic یعنی در حال اجرا."
+    group: testing
+    slide: 35
+
+  - id: rc-01
+    type: recall
+    q: "Nennen Sie die zehn Kategorien der OWASP Top 10:2025 in der richtigen Reihenfolge."
+    model: "A01:2025 Broken Access Control, A02:2025 Security Misconfiguration, A03:2025 Software Supply Chain Failures, A04:2025 Cryptographic Failures, A05:2025 Injection, A06:2025 Insecure Design, A07:2025 Authentication Failures, A08:2025 Software or Data Integrity Failures, A09:2025 Security Logging & Alerting Failures, A10:2025 Mishandling of Exceptional Conditions."
+    checklist:
+      - "A01 Broken Access Control, A02 Security Misconfiguration"
+      - "A03 Software Supply Chain Failures, A04 Cryptographic Failures"
+      - "A05 Injection, A06 Insecure Design"
+      - "A07 Authentication Failures, A08 Software or Data Integrity Failures"
+      - "A09 Security Logging & Alerting Failures, A10 Mishandling of Exceptional Conditions"
+    explain_fa: "جمله‌ی یادیار: «دسترسی، پیکربندی، زنجیره، رمز، تزریق، طراحی، هویت، یکپارچگی، لاگ، استثنا». دو نیمه‌ی اول را مثل ۲۰۲۱ به خاطر بسپار و فقط جابه‌جایی‌ها را حفظ کن: پیکربندی و زنجیره‌ی تأمین بالا آمدند و رمزنگاری، تزریق و طراحی هر کدام دو پله پایین رفتند. [[owasp-top-10]]"
+    group: ranking
+    slide: 38
+
+  - id: rc-02
+    type: recall
+    q: "Was hat sich von der OWASP Top 10:2021 zur Version 2025 geändert? Nennen Sie die neuen Kategorien und erklären Sie, was mit SSRF passiert ist."
+    model: "Neu sind A03:2025 Software Supply Chain Failures, eine Erweiterung von A06:2021 Vulnerable and Outdated Components, sowie die völlig neue Kategorie A10:2025 Mishandling of Exceptional Conditions. SSRF (A10:2021) ist keine eigene Kategorie mehr, sondern wurde in A01:2025 Broken Access Control integriert. Security Misconfiguration stieg von Platz 5 auf Platz 2; Cryptographic Failures (2→4), Injection (3→5) und Insecure Design (4→6) sind gefallen. Broken Access Control bleibt auf Platz 1. Umbenannt wurden Identification and Authentication Failures in Authentication Failures und Security Logging and Monitoring Failures in Security Logging & Alerting Failures."
+    checklist:
+      - "neu: A03 Software Supply Chain Failures (erweitert A06:2021)"
+      - "neu: A10 Mishandling of Exceptional Conditions"
+      - "SSRF (A10:2021) in A01 Broken Access Control integriert"
+      - "Security Misconfiguration: Platz 5 → Platz 2"
+      - "Cryptographic Failures, Injection und Insecure Design je zwei Plätze tiefer"
+      - "Umbenennungen bei A07 (Authentication) und A09 (Alerting)"
+    explain_fa: "نمودار اسلاید ۳۸ را با رنگ‌هایش به خاطر بسپار: سبز یعنی ماند یا بالا رفت، نارنجی یعنی پایین رفت، زرد یعنی ادغام شد و برچسب New یعنی تازه. سؤال محبوب امتحان: «کدام دسته در ۲۰۲۵ جدید است؟» پاسخ کامل: [[mishandling-exceptional-conditions]] کاملاً تازه است و [[software-supply-chain-failures]] به‌عنوان دسته‌ی گسترش‌یافته New برچسب خورده است."
+    group: aenderungen
+    slide: 38
+
+  - id: rc-03
+    type: recall
+    q: "Erklären Sie Injection am Beispiel einer SQL-Injection und nennen Sie Präventionsmaßnahmen laut Folien."
+    model: "Bei einer Injection wird durch gezielten Input der Kontrollfluss der Applikation beeinflusst, weil Eingaben ungeprüft in einen Befehl oder eine Abfrage eingefügt werden. Beispiel: Die Applikation baut die Abfrage SELECT * FROM ticket WHERE ticket_id = '<Eingabe>' durch Zeichenkettenverkettung. Gibt der Angreifer ' OR '1'='1 ein, wird die Bedingung immer wahr und alle Tickets werden zurückgegeben. Prävention laut Folie 49: ALL input is evil (GET/POST-Parameter, Dateien, E-Mails, Browser-Properties), jeden Input validieren bzw. escapen, Whitelisting statt Blacklisting, Libraries der Programmiersprachen und Frameworks benutzen und reguläre Ausdrücke verwenden. Bewährt sind zudem parametrisierte Abfragen (Prepared Statements)."
+    checklist:
+      - "Definition: Input beeinflusst den Kontrollfluss"
+      - "Eingabe wird ungeprüft in eine SQL-Abfrage eingebaut"
+      - "Beispiel-Payload wie ' OR '1'='1 oder '; DROP TABLE …"
+      - "ALL input is evil: jeden Input validieren/escapen"
+      - "Whitelisting, Framework-Libraries, reguläre Ausdrücke"
+      - "parametrisierte Abfragen (Prepared Statements)"
+    explain_fa: "کلید فهم [[sql-injection]]: پایگاه داده نمی‌تواند تشخیص دهد کدام بخش از متن پرس‌وجو را برنامه‌نویس نوشته و کدام را کاربر. پرس‌وجوی پارامتری این مرز را حفظ می‌کند، چون داده جدا از دستور فرستاده می‌شود. کمیک xkcd اسلاید ۴۹ (Bobby Tables) همین را با نام دانش‌آموزی نشان می‌دهد که جدول Students را پاک می‌کند."
+    slide: 48
+
+  - id: rc-04
+    type: recall
+    q: "Erklären Sie Broken Access Control anhand eines Beispiels und nennen Sie mindestens vier Präventionsmaßnahmen laut Folien."
+    model: "Access Control soll sicherstellen, dass die definierten Richtlinien für den Zugriff auf Systeme und Daten eingehalten werden: Zugriff nur gemäß zugewiesenen Berechtigungen und nach dem Need-to-Know-Prinzip. Broken Access Control liegt vor, wenn diese Prüfung fehlt oder fehlerhaft ist, z. B. wenn ein Benutzer durch Ändern der Kontonummer in der URL fremde Kontostände sieht (IDOR), weil der Server nicht prüft, ob das Konto ihm gehört. Prävention laut Folie 41: Unit Tests für Zugriffsbeschränkungen, Penetration Tests, so restriktiv wie möglich (Deny by default), zentrale Access-Control-Funktion, Best Practices im Session Management, Logging und Alerting relevanter Events sowie Kontrollen gegen Brute-Force-Angriffe."
+    checklist:
+      - "Ziel: Richtlinien, Berechtigungen und Need-to-Know durchsetzen"
+      - "Beispiel, z. B. IDOR durch geänderte ID in der URL"
+      - "serverseitige Prüfung am konkreten Objekt fehlt"
+      - "Deny by default und zentrale Access-Control-Funktion"
+      - "Unit Tests und Penetration Tests"
+      - "Session Management, Logging/Alerting, Brute-Force-Schutz"
+    explain_fa: "به خاطر بسپار که [[broken-access-control]] درباره‌ی [[autorisierung]] است، نه [[authentifizierung]]: کاربر درست وارد شده است، اما به چیزی دست می‌زند که مال او نیست. مثال کد اسلاید ۴۰ نشان می‌دهد راه‌حل یک بررسی صریح روی همان شیء در سمت سرور است."
+    slide: 41
+
+  - id: rc-05
+    type: recall
+    q: "Was versteht man unter Mishandling of Exceptional Conditions? Nennen Sie typische Probleme und Präventionsmaßnahmen."
+    model: "Die neue Kategorie A10:2025 umfasst Fehler, die aus abnormalen Situationen und Zuständen entstehen: falsches Error Handling, Logikfehler und Failing Open. Angreifer nutzen unerwartetes Verhalten bei unerwarteten Zuständen aus. Typische Probleme: Logikfehler, Overflows, Race Conditions, Null Pointer und Not failing securely. Prävention: Ausnahmebehandlung konsequent umsetzen (Expect the worst, Fehler am Entstehungsort abfangen und behandeln, Logging & Alerting), Monitoring und Angriffserkennung mit automatisierten Reaktionen, sichere Transaktionsverarbeitung mit vollständigem Rollback (SAGA) und konsistentem Systemzustand, Rate Limiting, strikte Input-Validierung sowie Security by Design mit Threat Modeling, Secure Design Reviews, Code Reviews und statischer Analyse."
+    checklist:
+      - "neue Kategorie 2025: Fehler aus abnormalen Zuständen"
+      - "falsches Error Handling, Logikfehler, Failing Open"
+      - "Overflows, Race Conditions, Null Pointer, Not failing securely"
+      - "Fehler am Entstehungsort abfangen, Expect the worst, Logging"
+      - "Rollback bei Fehlern (SAGA), konsistenter Zustand"
+      - "Rate Limiting, Input-Validierung, Threat Modeling, Code Review"
+    explain_fa: "پرسش راهنما برای [[mishandling-exceptional-conditions]]: «وقتی چیزی خراب شود، سیستم در چه وضعیتی می‌ماند؟» اگر پاسخ «باز»، «نیمه‌کاره» یا «با جزئیات فنی در پیام خطا» باشد، این دسته است. پیشگیری را در چهار گروه اسلایدهای ۶۲ و ۶۳ به خاطر بسپار: مدیریت استثنا، پایش، تراکنش امن، و پیشگیری در طراحی."
+    group: a10
+    slide: 62

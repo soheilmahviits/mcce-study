@@ -1,0 +1,467 @@
+lesson: sms-ilv-02a
+course: sms
+title: "LV 2a – Einführung Informationssicherheit: Begriffe, Schutzziele und Sicherheitsprinzipien"
+source: "02_LV.pdf (Secure Microservices ILV, LV 2), Folien 32–50"
+examLang: de
+
+terms:
+  - id: informationswert
+    de: "der Informationswert, -e (das Asset, -s)"
+    en: "asset"
+    fa: "دارایی اطلاعاتی"
+    note_fa: "هر چیزی که برای سازمان ارزش دارد: سیستم IT، کد اختصاصی، پتنت، فرایند، داده. اسلاید ۳۷ سه نوع آن را نام می‌برد: دیجیتال، ناملموس (دانش، ایده) و کاغذی."
+    slide: 36
+  - id: bedrohung
+    de: "die Bedrohung, -en"
+    en: "threat"
+    fa: "تهدید"
+    note_fa: "کار یا رخدادی که بالقوه منفی است و می‌تواند آسیب بزند؛ مثال اسلاید: حمله‌ی DoS یا خرابی هارددیسک. تهدید لازم نیست عمدی باشد."
+    slide: 36
+  - id: sicherheitsvorkehrung
+    de: "die Sicherheitsvorkehrung, -en (das Control, -s)"
+    en: "security control / countermeasure"
+    fa: "کنترل امنیتی (اقدام حفاظتی)"
+    note_fa: "اقدام متقابلی که اثر منفی یک آسیب‌پذیری را جلوگیری می‌کند، آشکار می‌کند یا آسیب آن را کم می‌کند: پیشگیرانه، کشف‌کننده یا کاهنده."
+    slide: 36
+  - id: risiko
+    de: "das Risiko, Risiken"
+    en: "risk"
+    fa: "ریسک"
+    note_fa: "در نمودار ون اسلاید ۳۶، ریسک در اشتراک سه دایره است: یک دارایی ارزشمند، یک تهدید و یک آسیب‌پذیری. اگر یکی از سه نباشد، ریسکی هم نیست."
+    slide: 36
+  - id: schutzziel
+    de: "das Schutzziel, -e"
+    en: "security objective / protection goal"
+    fa: "هدف حفاظتی"
+    note_fa: "ویژگی‌ای که امنیت اطلاعات باید تضمین کند؛ سه هدف پایه: محرمانگی، یکپارچگی و دسترس‌پذیری. اسلاید ۵۸ اصالت و انکارناپذیری را هم اضافه می‌کند."
+    slide: 38
+  - id: cia-triade
+    de: "die CIA-Triade, –"
+    en: "CIA triad"
+    fa: "سه‌گانه‌ی CIA"
+    note_fa: "C برای Confidentiality، I برای Integrity، A برای Availability؛ سه هدف حفاظتی پایه‌ی امنیت اطلاعات."
+    slide: 38
+  - id: vertraulichkeit
+    de: "die Vertraulichkeit, –"
+    en: "confidentiality"
+    fa: "محرمانگی"
+    note_fa: "حفاظت از اطلاعات در برابر دسترسی غیرمجاز اشخاص ثالث، در حالت ذخیره، انتقال و استفاده. مثال اسلاید: رمزگذاری ترافیک شبکه با TLS."
+    slide: 38
+  - id: integritaet
+    de: "die Integrität, –"
+    en: "integrity"
+    fa: "یکپارچگی (صحت)"
+    note_fa: "حفاظت از داده در برابر تغییرِ بی‌خبر. نکته در واژه‌ی «unbemerkt» است: جلوی هر تغییر را نمی‌شود گرفت، اما تغییر باید آشکار شود. مثال اسلاید: هش یا MAC."
+    slide: 38
+  - id: verfuegbarkeit
+    de: "die Verfügbarkeit, –"
+    en: "availability"
+    fa: "دسترس‌پذیری"
+    note_fa: "سرویس یا داده با کیفیت کافی در دسترس باشد. ابزار نمونه طبق اسلاید: افزونگی (Redundanz)."
+    slide: 38
+  - id: malware
+    de: "die Malware, –"
+    en: "malware"
+    fa: "بدافزار"
+    note_fa: "نرم‌افزاری که عمداً برای آسیب‌زدن به نرم‌افزار، شبکه یا سیستم ساخته شده است؛ ویروس و کرم (Worm) زیرگونه‌های آن‌اند."
+    slide: 39
+  - id: ransomware
+    de: "die Ransomware, –"
+    en: "ransomware"
+    fa: "باج‌افزار"
+    note_fa: "نرم‌افزار اخاذی که دسترسی کاربر به اطلاعاتش را می‌بندد، معمولاً با رمزگذاری فایل‌ها، و فقط در ازای پرداخت دوباره باز می‌کند."
+    slide: 39
+  - id: ddos
+    de: "der DDoS-Angriff, -e"
+    en: "distributed denial of service (DDoS)"
+    fa: "حمله‌ی منع سرویس توزیع‌شده"
+    note_fa: "حمله‌ای که با بارِ بیش از حد، دسترسی کاربران مجاز را به سیستم یا اطلاعات قطع می‌کند؛ هدفش دسترس‌پذیری است، نه دزدیدن داده."
+    slide: 39
+  - id: phishing
+    de: "das Phishing, –"
+    en: "phishing"
+    fa: "فیشینگ"
+    note_fa: "پیام‌هایی که هدفشان دزدیدن اطلاعات است، مثلاً ایمیل جعلی بانک. Spear-Phishing نسخه‌ی هدفمند آن برای یک شخص خاص است؛ Spam فقط پیام ناخواسته است."
+    slide: 39
+  - id: bedrohungsakteur
+    de: "der Bedrohungsakteur, -e"
+    en: "threat actor"
+    fa: "عامل تهدید"
+    note_fa: "شخص یا گروهی که تهدید از او سر می‌زند. اسلاید ۴۰ چهار گروه دارد: Insider و Hacktivism در «لیگ پایین» (Minor League)، جرم سازمان‌یافته و منافع دولتی در «لیگ بالا» (Major League)."
+    slide: 40
+  - id: insider
+    de: "der Insider, -"
+    en: "insider (threat)"
+    fa: "خودی (تهدید درون‌سازمانی)"
+    note_fa: "کسی از داخل سازمان که عمداً یا ناخواسته آسیب می‌زند؛ انگیزه طبق اسلاید: حسادت یا سود مالی."
+    slide: 40
+  - id: iso-27001
+    de: "die ISO/IEC 27001, –"
+    en: "ISO/IEC 27001"
+    fa: "استاندارد ISO/IEC 27001"
+    note_fa: "استاندارد بین‌المللی برای راه‌اندازی، اجرا، نگه‌داری و بهبود مداوم یک سیستم مدیریت امنیت اطلاعات (ISMS) مستند؛ عضو خانواده‌ی ISO/IEC 27000."
+    slide: 41
+  - id: owasp
+    de: "das OWASP (Open Worldwide Application Security Project)"
+    en: "OWASP"
+    fa: "پروژه‌ی OWASP"
+    note_fa: "سازمان غیرانتفاعی با هدف امن‌تر کردن اینترنت؛ ابزار، چارچوب و استانداردهای رایگان می‌دهد، مثل SAMM، WSTG و ASVS."
+    slide: 42
+  - id: it-sicherheit
+    de: "die IT-Sicherheit, –"
+    en: "IT security"
+    fa: "امنیت فناوری اطلاعات"
+    note_fa: "فقط حفاظت از سیستم‌های IT و پردازش الکترونیکی داده؛ لایه‌ی بالایی و باریک هرم اسلاید ۴۳."
+    slide: 43
+  - id: informationssicherheit
+    de: "die Informationssicherheit, –"
+    en: "information security"
+    fa: "امنیت اطلاعات"
+    note_fa: "حفاظت از همه‌ی دارایی‌های اطلاعاتی: سیستم‌ها، داده، کارکنان، مشتریان، دانش فنی، ساختمان، پرینت؛ داده به هر شکلی: الکترونیکی، نوشتاری یا شفاهی."
+    slide: 43
+  - id: unternehmenssicherheit
+    de: "die Unternehmenssicherheit, –"
+    en: "corporate security"
+    fa: "امنیت سازمانی"
+    note_fa: "گسترده‌ترین لایه‌ی هرم اسلاید ۴۳: امنیت اطلاعات به‌علاوه‌ی حفاظت از کارکنان (ایمنی کار) و حفاظت از اشخاص."
+    slide: 43
+  - id: datensicherheit
+    de: "die Datensicherheit, –"
+    en: "data security"
+    fa: "امنیت داده"
+    note_fa: "حفاظت از داده به‌طور کلی و تضمین محرمانگی، یکپارچگی و دسترس‌پذیری؛ اسلاید ۴۴ آن را با امنیت اطلاعات یکی می‌گیرد."
+    slide: 44
+  - id: datenschutz
+    de: "der Datenschutz, –"
+    en: "data protection / privacy"
+    fa: "حفاظت از داده‌های شخصی"
+    note_fa: "قوانینی برای حفاظت از داده‌های شخصی (personenbezogene Daten)؛ هدفش فرد است، نه هر داده‌ای. بدون امنیت داده ممکن نیست."
+    slide: 44
+  - id: dsgvo
+    de: "die Datenschutz-Grundverordnung (DSGVO), –"
+    en: "General Data Protection Regulation (GDPR)"
+    fa: "مقررات عمومی حفاظت از داده‌ی اتحادیه‌ی اروپا"
+    note_fa: "ماده‌ی ۳۲ آن «Belastbarkeit»، یعنی تاب‌آوری سیستم‌ها، را جزو امنیت پردازش می‌خواهد."
+    slide: 44
+  - id: tom
+    de: "die technischen und organisatorischen Maßnahmen (TOM), Pl."
+    en: "technical and organisational measures (TOMs)"
+    fa: "اقدامات فنی و سازمانی"
+    note_fa: "ابزار امنیت داده که در اسلاید ۴۴ پل بین امنیت اطلاعات و حفاظت از داده‌های شخصی است (DSGVO-TOMs)؛ مثال فنی: رمزگذاری، مثال سازمانی: آموزش کارکنان."
+    slide: 44
+  - id: angriffsflaeche
+    de: "die Angriffsfläche, -n"
+    en: "attack surface"
+    fa: "سطح حمله"
+    note_fa: "مجموع همه‌ی نقطه‌هایی که مهاجم می‌تواند از آنجا وارد شود؛ در معماری میکروسرویس با هر سرویس و هر API تازه بزرگ‌تر می‌شود."
+    slide: 45
+  - id: defense-in-depth
+    de: "die Defense in Depth / die gestaffelte Verteidigung, –"
+    en: "defense in depth"
+    fa: "دفاع لایه‌ای (دفاع در عمق)"
+    note_fa: "چند اقدام امنیتی پشت سر هم دور دارایی؛ اگر یکی از کار بیفتد یا دور زده شود، بقیه هنوز هستند. مثال‌های اسلاید: آیفون و Fort Knox."
+    slide: 49
+  - id: least-privilege
+    de: "das Prinzip der minimalen Rechte (Least Privilege), –"
+    en: "principle of least privilege"
+    fa: "اصل کمترین دسترسی"
+    note_fa: "هر کاربر یا سرویس فقط حداقل دسترسی لازم برای کارش را می‌گیرد و نه بیشتر."
+    slide: 50
+  - id: separation-of-duties
+    de: "die Funktionstrennung (Separation of Duties), –"
+    en: "separation of duties"
+    fa: "تفکیک وظایف"
+    note_fa: "هیچ فرد واحدی کنترل همه‌ی مراحل یک تراکنش را ندارد؛ کارها بین افراد مختلف تقسیم می‌شود تا تقلب و خطا کم شود."
+    slide: 50
+
+questions:
+  - id: tf-01
+    type: tf
+    q: "Ein Risiko entsteht dort, wo ein Asset, eine Bedrohung und eine Schwachstelle zusammentreffen."
+    answer: true
+    explain_fa: "نمودار ون اسلاید ۳۶ سه دایره دارد: [[informationswert]]، [[bedrohung]] و آسیب‌پذیری. [[risiko]] دقیقاً در اشتراک هر سه است. سرور بدون داده‌ی ارزشمند، یا آسیب‌پذیری‌ای که هیچ مهاجمی به آن نمی‌رسد، ریسک کمی دارد."
+    group: begriffe
+    slide: 36
+
+  - id: tf-02
+    type: tf
+    q: "Eine Schwachstelle ist eine potenziell negative Handlung oder ein Ereignis, das Schaden anrichten kann, etwa ein DoS-Angriff oder ein Festplattenfehler."
+    answer: false
+    correction: "Das ist die Definition einer Bedrohung. Eine Schwachstelle ist ein Fehler in Systemen oder Prozessen, der die Sicherheit verringert, z. B. log4shell."
+    explain_fa: "[[bedrohung]] چیزی است که «اتفاق می‌افتد» (حمله، خرابی). آسیب‌پذیری «نقطه‌ی ضعفی» است که در سیستم یا فرایند وجود دارد و تهدید از آن استفاده می‌کند، مثل باگ log4shell در کتابخانه‌ی Log4j."
+    why_tempting_fa: "هر دو تعریف در اسلاید ۳۶ زیر هم آمده‌اند و هر دو درباره‌ی «چیز بد» هستند؛ تعریف‌ها فقط جابه‌جا شده‌اند."
+    group: begriffe
+    slide: 36
+
+  - id: tf-03
+    type: tf
+    q: "Sicherheitsvorkehrungen (Controls) sollen negative Auswirkungen von Schwachstellen verhindern, erkennen oder deren Schaden reduzieren."
+    answer: true
+    explain_fa: "[[sicherheitsvorkehrung]] سه نقش دارد: پیشگیری (مثلاً وصله‌کردن)، کشف (مثلاً پایش لاگ) و کاهش آسیب (مثلاً پشتیبان‌گیری). این همان سه فعل اسلاید ۳۶ است: verhindern، erkennen، reduzieren."
+    group: begriffe
+    slide: 36
+
+  - id: tf-04
+    type: tf
+    q: "Laut Folien reicht die Einführung technischer Lösungen wie Firewalls, Antivirensoftware und Backupsoftware aus, um Informationen umfassend zu schützen."
+    answer: false
+    correction: "Rein technische Lösungen sind nicht ausreichend; oft sind die Menschen, die mit den Systemen arbeiten, das erfolgversprechendste Ziel. Deshalb braucht es einen ganzheitlichen Ansatz (Informationssicherheit)."
+    explain_fa: "اسلاید ۳۷ می‌گوید مهاجم اغلب از راه آدم‌ها وارد می‌شود، مثلاً با [[phishing]]. برای همین باید همه‌ی شکل‌های اطلاعات و آدم‌ها را دید و از [[it-sicherheit]] به [[informationssicherheit]] رسید."
+    why_tempting_fa: "فایروال و آنتی‌ویروس نمادهای معروف امنیت‌اند و جمله فهرست واقعی اسلاید را تکرار می‌کند؛ فقط نتیجه برعکس شده است."
+    slide: 37
+
+  - id: tf-05
+    type: tf
+    q: "Wissen, Ideen und Verfahren zählen zu den immateriellen Informationswerten."
+    answer: true
+    explain_fa: "اسلاید ۳۷ سه نوع [[informationswert]] دارد: دیجیتال، ناملموس (Immateriell: دانش، ایده، روش، برنامه، آموزش) و کاغذی (طرح تجاری، ارائه، دفترچه‌ی راهنما)."
+    slide: 37
+
+  - id: tf-06
+    type: tf
+    q: "Integrität bedeutet, Informationen vor unberechtigtem Zugriff durch Dritte zu schützen, beispielsweise durch verschlüsselten Netzwerkverkehr mit TLS."
+    answer: false
+    correction: "Das beschreibt Vertraulichkeit. Integrität ist der Schutz von Daten vor unbemerkter Veränderung, z. B. durch Hash oder MAC."
+    explain_fa: "[[vertraulichkeit]] می‌پرسد «چه کسی می‌تواند بخواند؟»؛ [[integritaet]] می‌پرسد «آیا کسی بی‌خبر چیزی را عوض کرده؟». TLS در واقع هر دو را تأمین می‌کند، اما اسلاید ۳۸ آن را مثال محرمانگی آورده است."
+    why_tempting_fa: "هر دو تعریف در اسلاید با همان پرانتز Data at Rest / in Transit / in Use تمام می‌شوند و راحت قاطی می‌شوند."
+    group: cia
+    slide: 38
+
+  - id: tf-07
+    type: tf
+    q: "Vertraulichkeit und Integrität werden auf der Folie für Data at Rest, Data in Transit und Data in Use betrachtet."
+    answer: true
+    explain_fa: "داده سه حالت دارد: ذخیره‌شده روی دیسک (at Rest)، در حال انتقال روی شبکه (in Transit) و در حال پردازش در حافظه (in Use). [[vertraulichkeit]] و [[integritaet]] باید در هر سه حالت حفظ شوند."
+    group: cia
+    slide: 38
+
+  - id: tf-08
+    type: tf
+    q: "Verfügbarkeit kann beispielsweise durch den Einsatz von Redundanz sichergestellt werden."
+    answer: true
+    explain_fa: "اگر از هر سرویس دو نمونه روی دو سرور باشد، خرابی یکی سرویس را قطع نمی‌کند. این همان مثال اسلاید ۳۸ برای [[verfuegbarkeit]] است."
+    group: cia
+    slide: 38
+
+  - id: tf-09
+    type: tf
+    q: "Ein DDoS-Angriff zielt in erster Linie darauf ab, vertrauliche Daten aus einem System zu stehlen."
+    answer: false
+    correction: "Ein DDoS-Angriff soll berechtigten Benutzern durch Überlastung den Zugriff auf Systeme oder Informationen entziehen; er richtet sich gegen die Verfügbarkeit."
+    explain_fa: "[[ddos]] هزاران دستگاه را هم‌زمان به یک سرویس می‌فرستد تا زیر بار از کار بیفتد. چیزی دزدیده نمی‌شود؛ هدف [[verfuegbarkeit]] است."
+    why_tempting_fa: "در خبرها حمله‌های سایبری اغلب با دزدی داده همراه‌اند؛ اما هر حمله‌ای به محرمانگی حمله نمی‌کند."
+    group: gefahren
+    slide: 39
+
+  - id: tf-10
+    type: tf
+    q: "Ransomware verhindert den Zugriff der Benutzer auf ihre Informationen und gibt ihn nur gegen Zahlung wieder frei."
+    answer: true
+    explain_fa: "[[ransomware]] معمولاً فایل‌ها را رمزگذاری می‌کند و برای کلید باج می‌خواهد. پس اول از همه [[verfuegbarkeit]] را هدف می‌گیرد؛ نسخه‌های امروزی داده را قبلش بیرون هم می‌برند."
+    group: gefahren
+    slide: 39
+
+  - id: tf-11
+    type: tf
+    q: "Insider handeln laut Folie immer vorsätzlich."
+    answer: false
+    correction: "Insider können vorsätzlich oder unabsichtlich handeln."
+    explain_fa: "طبق اسلاید ۴۰، [[insider]] ممکن است عمداً (از سر حسادت یا برای پول) یا ناخواسته آسیب بزند، مثلاً کارمندی که روی لینک فیشینگ کلیک می‌کند."
+    why_tempting_fa: "واژه‌ی «عامل تهدید» حس نیت بد می‌دهد، اما خطای انسانی هم تهدید است."
+    group: akteure
+    slide: 40
+
+  - id: tf-12
+    type: tf
+    q: "Hacktivism und Insider werden auf der Folie der Major League der Bedrohungsakteure zugeordnet."
+    answer: false
+    correction: "Hacktivism und Insider stehen in der Minor League; zur Major League gehören organisierte Kriminalität und staatliche Interessen."
+    explain_fa: "خط‌چین اسلاید ۴۰ [[bedrohungsakteur]] را دو دسته می‌کند. بالا (لیگ پایین): هکتیویسم و خودی‌ها. پایین (لیگ بالا): جرم سازمان‌یافته و دولت‌ها که منابع و توان بسیار بیشتری دارند."
+    why_tempting_fa: "خودی‌ها می‌توانند آسیب بزرگی بزنند و هکتیویست‌ها در خبرها پرسروصدا هستند؛ اما دسته‌بندی اسلاید بر اساس توان و منابع است."
+    group: akteure
+    slide: 40
+
+  - id: tf-13
+    type: tf
+    q: "Staatliche Bedrohungsakteure betreiben Spionage und Sabotage aus politischen, wirtschaftlichen und militärischen Interessen."
+    answer: true
+    explain_fa: "این دقیقاً توصیف اسلاید ۴۰ است. پیامد: قطع یا نابودی اطلاعات و زیرساخت، دزدی اطلاعات و آسیب به اعتبار."
+    group: akteure
+    slide: 40
+
+  - id: tf-14
+    type: tf
+    q: "ISO 27001 beschreibt die Einrichtung, Umsetzung, Aufrechterhaltung und fortlaufende Verbesserung eines dokumentierten Informationssicherheits-Managementsystems."
+    answer: true
+    explain_fa: "[[iso-27001]] مهم‌ترین استاندارد بین‌المللی خانواده‌ی ISO/IEC 27000 است و سازمان می‌تواند بر اساس آن گواهی بگیرد. ISO 27034 در همان اسلاید درباره‌ی امنیت نرم‌افزار است."
+    group: standards
+    slide: 41
+
+  - id: tf-15
+    type: tf
+    q: "PCI-DSS ist eine österreichische Norm für Security-Management-Systeme."
+    answer: false
+    correction: "PCI-DSS ist der Securitystandard im Zahlungsverkehr (Payment Card Industry); die österreichische Norm für Security-Management-Systeme ist ÖNORM S 2414."
+    explain_fa: "اسلاید ۴۱ استانداردها را سه دسته می‌کند: ملی (ÖNORM S 2414، BSI Grundschutz، NIST SP 800-53)، صنعتی یا موضوعی (IEC 62443 برای OT، FIPS 140 با تمرکز بر رمزنگاری، PCI-DSS برای پرداخت کارتی) و بین‌المللی (ISO 27000)."
+    why_tempting_fa: "نام‌های اختصاری استانداردها شبیه هم‌اند و در یک اسلاید کنار هم آمده‌اند."
+    group: standards
+    slide: 41
+
+  - id: tf-16
+    type: tf
+    q: "Die OWASP Top 10 ist eine einmalig veröffentlichte Liste der gefährlichsten Malware-Familien."
+    answer: false
+    correction: "Die OWASP Top 10 ist eine regelmäßig aktualisierte Liste der häufigsten Schwachstellen und dient als Referenz für viele Standards und Normen."
+    explain_fa: "[[owasp-top-10]] درباره‌ی آسیب‌پذیری‌های نرم‌افزار، به‌خصوص برنامه‌های وب، است، نه بدافزار. اسلاید ۴۲ تأکید می‌کند که شناخت این آسیب‌پذیری‌ها از همان مرحله‌ی توسعه کیفیت و امنیت نرم‌افزار را بالا می‌برد."
+    why_tempting_fa: "«Top 10» شبیه فهرست تهدیدها به نظر می‌رسد و واژه‌ی «gefährlichsten» آشناست؛ دو جزء جمله عوض شده‌اند."
+    group: standards
+    slide: 42
+
+  - id: tf-17
+    type: tf
+    q: "OWASP ist eine Non-Profit-Organisation, die freie Tools, Frameworks und Standards wie ASVS und SAMM bereitstellt."
+    answer: true
+    explain_fa: "[[owasp]] غیرانتفاعی است و هدفش امن‌تر کردن اینترنت است. اسلاید ۴۲ سه پروژه‌ی دیگر را هم نام می‌برد: SAMM (مدل بلوغ)، WSTG (راهنمای آزمون امنیت وب) و ASVS (استاندارد راستی‌آزمایی امنیت برنامه)."
+    group: standards
+    slide: 42
+
+  - id: tf-18
+    type: tf
+    q: "IT-Sicherheit ist der umfassendere Begriff und schließt auch schriftliche und verbale Informationen ein."
+    answer: false
+    correction: "Informationssicherheit ist umfassender und behandelt Daten jeglicher Form; IT-Sicherheit konzentriert sich ausschließlich auf die elektronische Datenverarbeitung."
+    explain_fa: "در هرم اسلاید ۴۳، [[it-sicherheit]] باریک‌ترین لایه در بالاست. [[informationssicherheit]] آن را دربر می‌گیرد و [[unternehmenssicherheit]] از هر دو بزرگ‌تر است."
+    why_tempting_fa: "در زبان روزمره «امنیت IT» برای همه‌چیز به کار می‌رود؛ در اسلاید این دو واژه دقیق از هم جدا شده‌اند."
+    group: abgrenzung
+    slide: 43
+
+  - id: tf-19
+    type: tf
+    q: "Unternehmenssicherheit umfasst zusätzlich zur Informationssicherheit auch Arbeitnehmerschutz und Personenschutz."
+    answer: true
+    explain_fa: "پایه‌ی هرم اسلاید ۴۳ [[unternehmenssicherheit]] است: همه‌ی امنیت اطلاعات به‌علاوه‌ی ایمنی کارکنان و حفاظت از اشخاص."
+    group: abgrenzung
+    slide: 43
+
+  - id: tf-20
+    type: tf
+    q: "Datenschutz und Datensicherheit verfolgen dasselbe Ziel, nämlich den Schutz von Daten allgemein."
+    answer: false
+    correction: "Datensicherheit schützt Daten allgemein und sichert Vertraulichkeit, Verfügbarkeit und Integrität; Datenschutz schützt personenbezogene Daten."
+    explain_fa: "اسلاید ۴۴ می‌گوید این دو اغلب هم‌معنی به کار می‌روند ولی هدفشان فرق دارد. [[datensicherheit]] از هر داده‌ای محافظت می‌کند، مثل نقشه‌ی محصول؛ [[datenschutz]] از فرد و داده‌های شخصی او، مثل نام و آدرس."
+    why_tempting_fa: "خود اسلاید می‌گوید در عمل این دو واژه «مرتب هم‌معنی» به کار می‌روند."
+    group: abgrenzung
+    slide: 44
+
+  - id: tf-21
+    type: tf
+    q: "Datenschutz ist ohne Datensicherheit nicht möglich."
+    answer: true
+    explain_fa: "اگر داده‌های شخصی رمزگذاری و کنترل دسترسی نداشته باشند، قانون [[datenschutz]] روی کاغذ می‌ماند. ابزار مشترک هر دو [[tom]] است؛ اسلاید ۴۴ این جمله را صریحاً «درست» می‌نامد."
+    group: abgrenzung
+    slide: 44
+
+  - id: tf-22
+    type: tf
+    q: "Ein technisches System gilt als resilient, wenn es seine Leistung trotz einer internen oder externen Störung erbringt und den Systembetrieb aufrechterhält."
+    answer: true
+    explain_fa: "ماده‌ی ۳۲ [[dsgvo]] «Belastbarkeit» یعنی [[resilienz]] را می‌خواهد. اسلاید ۴۴ دو جنبه دارد: بازگشت به حالت اول پس از اختلال (بازیابی) و ادامه‌ی کار در حین اختلال (اقدامات دفاعی)."
+    slide: 44
+
+  - id: tf-23
+    type: tf
+    q: "Secret Management und Logging werden auf der Folie als Security Best Practices für Microservices genannt."
+    answer: false
+    correction: "Secret Management und Logging sind Security Challenges; zu den Best Practices zählen z. B. Defense in Depth, Least Privilege, Immutable Containers und Rate Throttling."
+    explain_fa: "اسلاید ۴۵ دو ستون دارد. چالش‌ها: اعتماد بین سرویس‌ها، [[angriffsflaeche]] بزرگ، آزمون، مدیریت کانتینر، دید کم، مدیریت اسرار، معماری چندزبانه، لاگ و Service Mesh. بهترین روش‌ها: [[defense-in-depth]]، رمزگذاری داده‌ی حساس، DevSecOps، کانتینرهای تغییرناپذیر، [[least-privilege]]، Secure-by-Design، محدودسازی نرخ، آزمون سرتاسری و فهرست مجاز IP."
+    why_tempting_fa: "مدیریت اسرار و لاگ‌گیری کارهای خوبی‌اند؛ اما در اسلاید به‌عنوان «مشکلِ سخت» آمده‌اند، نه به‌عنوان راه‌حل."
+    group: microservices
+    slide: 45
+
+  - id: tf-24
+    type: tf
+    q: "Bei Defense in Depth werden, ausgehend vom zu schützenden Asset, mehrere Sicherheitsmaßnahmen implementiert, sodass beim Ausfall einer Maßnahme weitere vorhanden sind."
+    answer: true
+    explain_fa: "این تعریف اسلاید ۴۹ برای [[defense-in-depth]] است. مثال Fort Knox: حصار، خندق، نگهبان، گاوصندوق، در و دوربین؛ مهاجم باید از همه‌ی لایه‌ها بگذرد."
+    group: prinzipien
+    slide: 49
+
+  - id: tf-25
+    type: tf
+    q: "Bei Defense in Depth müssen die Schutzmechanismen in einer festen Reihenfolge angeordnet sein, beginnend mit der Perimeter Security."
+    answer: false
+    correction: "Die Darstellung ist illustrativ; die Schutzmechanismen können in beliebiger Reihenfolge angeordnet sein."
+    explain_fa: "نمودار نیم‌دایره‌ی اسلاید ۴۹ لایه‌ها را از Perimeter تا Data نشان می‌دهد، اما زیرنویسش می‌گوید ترتیب فقط برای نمایش است. اصل مهم «چند لایه‌ی مستقل» است، نه ترتیب خاص."
+    why_tempting_fa: "نمودار واقعاً از Perimeter Security در بیرون شروع می‌شود و به Data در مرکز می‌رسد؛ زیرنویس کوچک زیر آن راحت دیده نمی‌شود."
+    group: prinzipien
+    slide: 49
+
+  - id: tf-26
+    type: tf
+    q: "Least Privilege bedeutet, dass keine einzelne Person die Kontrolle über alle Schritte einer Transaktion hat."
+    answer: false
+    correction: "Das beschreibt Separation of Duties. Least Privilege bedeutet, dass Benutzer nur die minimal notwendigen Zugriffsrechte für ihre Aufgabe erhalten."
+    explain_fa: "[[least-privilege]] درباره‌ی «مقدار» دسترسی یک نفر است: فقط همان‌قدر که لازم است. [[separation-of-duties]] درباره‌ی «تقسیم» یک فرایند بین چند نفر است تا کسی به‌تنهایی همه‌چیز را کنترل نکند."
+    why_tempting_fa: "هر دو اصل در یک اسلاید آمده‌اند و هر دو قدرت فرد را محدود می‌کنند؛ فرقشان در زاویه‌ی نگاه است."
+    group: prinzipien
+    slide: 50
+
+  - id: tf-27
+    type: tf
+    q: "Separation of Duties verteilt Aufgaben auf verschiedene Personen und reduziert so das Risiko von Betrug und Fehlern."
+    answer: true
+    explain_fa: "[[separation-of-duties]] یک سیستم کنترل و توازن است. مثال: کسی که سفارش خرید ثبت می‌کند نباید همان کسی باشد که پرداخت را تأیید می‌کند. در DevOps: نویسنده‌ی کد نباید به‌تنهایی آن را در محیط عملیاتی منتشر کند."
+    group: prinzipien
+    slide: 50
+
+  - id: rc-01
+    type: recall
+    q: "Nennen und erklären Sie die drei Schutzziele der CIA-Triade und geben Sie zu jedem ein Beispiel für eine Maßnahme."
+    model: "Vertraulichkeit (Confidentiality): Schutz von Informationen vor unberechtigtem Zugriff Dritter, z. B. Verschlüsselung des Netzwerkverkehrs mit TLS. Integrität (Integrity): Schutz von Daten vor unbemerkter Veränderung, z. B. Hash oder MAC. Verfügbarkeit (Availability): Service bzw. Daten sind in ausreichender Qualität zugänglich, z. B. durch Redundanz. Vertraulichkeit und Integrität gelten für Data at Rest, in Transit und in Use."
+    checklist:
+      - "Vertraulichkeit: Schutz vor unberechtigtem Zugriff, Beispiel TLS/Verschlüsselung"
+      - "Integrität: Schutz vor unbemerkter Veränderung, Beispiel Hash/MAC"
+      - "Verfügbarkeit: Zugang in ausreichender Qualität, Beispiel Redundanz"
+      - "Data at Rest, in Transit, in Use"
+    explain_fa: "سه هدف [[cia-triade]] پایه‌ی کل درس‌اند. در امتحان برای هر کدام یک جمله‌ی تعریف و یک مثال کافی است. فعل‌ها را دقیق بگو: محرمانگی «دسترسی غیرمجاز»، یکپارچگی «تغییرِ بی‌خبر»، دسترس‌پذیری «در دسترس بودن با کیفیت کافی»."
+    slide: 38
+
+  - id: rc-02
+    type: recall
+    q: "Erklären Sie die Begriffe Asset, Bedrohung, Schwachstelle, Sicherheitsvorkehrung und Risiko und beschreiben Sie ihren Zusammenhang."
+    model: "Asset: Wert für das Unternehmen (IT-System, Code, Patente, Prozesse, Daten). Bedrohung: potenziell negative Handlung oder Ereignis, das Schaden anrichten kann (DoS-Angriff, Festplattenfehler). Schwachstelle: Fehler in Systemen oder Prozessen, der die Sicherheit verringert (log4shell). Sicherheitsvorkehrung: Gegenmaßnahme, die Auswirkungen von Schwachstellen verhindert, erkennt oder den Schaden reduziert. Risiko entsteht im Zusammentreffen von Asset, Bedrohung und Schwachstelle; Controls senken das Risiko."
+    checklist:
+      - "Asset = Wert für das Unternehmen, mit Beispiel"
+      - "Bedrohung = potenziell schädliche Handlung oder Ereignis"
+      - "Schwachstelle = Fehler in System oder Prozess"
+      - "Control = verhindern, erkennen, Schaden reduzieren"
+      - "Risiko = Schnittmenge aus Asset, Bedrohung und Schwachstelle"
+    explain_fa: "یک مثال کامل در ذهن نگه دار: دارایی = پایگاه داده‌ی مشتریان، آسیب‌پذیری = نسخه‌ی قدیمی Log4j، تهدید = گروه باج‌افزاری، ریسک = دزدی و رمزگذاری داده‌ها، کنترل = وصله‌کردن، فایروال برنامه‌ی وب و پشتیبان‌گیری آفلاین."
+    group: begriffe
+    slide: 36
+
+  - id: rc-03
+    type: recall
+    q: "Grenzen Sie IT-Sicherheit, Informationssicherheit und Datenschutz voneinander ab."
+    model: "IT-Sicherheit schützt die IT-Systemlandschaft und konzentriert sich ausschließlich auf die elektronische Datenverarbeitung. Informationssicherheit schützt sämtliche Informationswerte (IT-Systeme, Daten, Mitarbeiter, Know-how, Gebäude, Ausdrucke) in jeder Form: elektronisch, schriftlich, verbal. Datenschutz umfasst gesetzliche Vorschriften (z. B. DSGVO) zum Schutz personenbezogener Daten. Datensicherheit bzw. Informationssicherheit liefert mit technischen und organisatorischen Maßnahmen (TOM) die Grundlage; Datenschutz ist ohne Datensicherheit nicht möglich."
+    checklist:
+      - "IT-Sicherheit: nur elektronische Datenverarbeitung"
+      - "Informationssicherheit: alle Informationswerte, jede Form"
+      - "Datenschutz: personenbezogene Daten, gesetzliche Vorschriften"
+      - "TOM als Verbindung, Datenschutz braucht Datensicherheit"
+    explain_fa: "سه دایره‌ی تو در تو را به خاطر بیاور: [[it-sicherheit]] داخل [[informationssicherheit]] است. [[datenschutz]] دایره‌ی جداگانه‌ای است که با امنیت داده هم‌پوشانی دارد و نقطه‌ی اشتراکشان [[tom]] است."
+    group: abgrenzung
+    slide: 43
+
+  - id: rc-04
+    type: recall
+    q: "Erklären Sie Defense in Depth und Least Privilege und wenden Sie beide Prinzipien auf eine Microservice-Architektur an."
+    model: "Defense in Depth: Ausgehend vom zu schützenden Asset werden mehrere Sicherheitsmaßnahmen implementiert; fällt eine aus oder wird umgangen, greifen die übrigen (z. B. Fort Knox, iPhone). In Microservices: Netzwerkfilter am Rand, API-Gateway mit Rate Throttling, Authentifizierung zwischen Services, verschlüsselte Datenbank. Least Privilege: Benutzer und Services erhalten nur die minimal notwendigen Rechte. In Microservices: Jeder Service hat eigene Zugangsdaten und darf nur auf seine eigene Datenbank bzw. die benötigten Tabellen und Operationen zugreifen."
+    checklist:
+      - "Defense in Depth: mehrere Schichten, Ausfall einer Schicht abgefangen"
+      - "Beispiel mit mindestens zwei konkreten Schichten"
+      - "Least Privilege: minimal notwendige Rechte"
+      - "Anwendung auf Services, z. B. eigener DB-Benutzer pro Service"
+    explain_fa: "[[defense-in-depth]] جواب این سؤال است که «اگر یک لایه شکست چه؟» و [[least-privilege]] جواب این که «اگر مهاجم یک سرویس را گرفت، تا کجا می‌تواند برود؟». هر دو در اسلاید ۴۵ جزو بهترین روش‌های امنیت میکروسرویس‌اند."
+    group: prinzipien
+    slide: 49

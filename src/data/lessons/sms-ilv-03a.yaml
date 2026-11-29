@@ -1,0 +1,574 @@
+lesson: sms-ilv-03a
+course: sms
+title: "LV 3a – Vertrauen, PKI, AAA und Security im Entwicklungsprozess"
+source: "03_LV.pdf (Secure Microservices ILV, LV 3), Folien 1–35"
+examLang: de
+
+terms:
+  - id: vertrauen
+    de: "das Vertrauen"
+    en: "trust"
+    fa: "اعتماد"
+    note_fa: "در سیستم‌های توزیع‌شده یعنی اطمینان از اینکه طرف مقابل در یک رسانه‌ی ناامن واقعاً همان سرویس یا سیستمی است که ادعا می‌کند؛ راه‌حل اسلایدها: [[pki]]."
+    slide: 4
+  - id: pki
+    de: "die Public-Key-Infrastruktur, -en (PKI)"
+    en: "public key infrastructure (PKI)"
+    fa: "زیرساخت کلید عمومی"
+    note_fa: "مجموعه‌ی گواهی‌ها، جفت‌کلیدها، مراجع صدور و ثبت و روش‌های رمزنگاری و درهم‌سازی که با آن هویت‌ها در شبکه قابل اعتماد می‌شوند."
+    slide: 4
+  - id: zertifikat
+    de: "das digitale Zertifikat, -e"
+    en: "digital certificate"
+    fa: "گواهی دیجیتال"
+    note_fa: "سندی دیجیتال (معمولاً طبق استاندارد X.509) که یک کلید عمومی را به یک هویت، مثلاً نام دامنه، پیوند می‌دهد و با امضای [[certificate-authority]] تأیید شده است."
+    slide: 5
+  - id: certificate-authority
+    de: "die Zertifizierungsstelle, -n (Certification Authority, CA)"
+    en: "certificate authority (CA)"
+    fa: "مرجع صدور گواهی"
+    note_fa: "نهادی مورد اعتماد که درخواست گواهی را بررسی می‌کند و گواهی را با کلید خصوصی خودش امضا می‌کند؛ هر کس کلید عمومی CA را دارد می‌تواند این امضا را بررسی کند."
+    slide: 5
+  - id: registration-authority
+    de: "die Registrierungsstelle, -n (Registration Authority, RA)"
+    en: "registration authority (RA)"
+    fa: "مرجع ثبت"
+    note_fa: "اسلاید ۵ آن را کنار واژه‌ی Intermediate آورده است. در اصطلاح رایج، RA هویت متقاضی را بررسی می‌کند و خودش گواهی امضا نمی‌کند؛ مرجع میانی (Intermediate CA) چیز دیگری است."
+    slide: 5
+  - id: zertifikatskette
+    de: "die Zertifikatskette, -n"
+    en: "certificate chain"
+    fa: "زنجیره‌ی گواهی"
+    note_fa: "مسیر اعتماد از گواهی سرور، از طریق یک یا چند گواهی میانی، تا [[root-zertifikat]]؛ در اسلاید ۷: ISRG Root X1 ← R3 ← www.fh-burgenland.at."
+    slide: 7
+  - id: root-zertifikat
+    de: "das Stammzertifikat, -e (Root-Zertifikat)"
+    en: "root certificate"
+    fa: "گواهی ریشه"
+    note_fa: "گواهی خودامضای یک CA ریشه که از پیش در مرورگر یا سیستم‌عامل ذخیره شده است (اسلاید ۸: بخش Authorities در فایرفاکس)؛ نقطه‌ی شروع هر زنجیره‌ی اعتماد."
+    slide: 8
+  - id: csr
+    de: "der Certificate Signing Request, -s (CSR)"
+    en: "certificate signing request (CSR)"
+    fa: "درخواست امضای گواهی"
+    note_fa: "درخواستی که متقاضی همراه با کلید عمومی و اطلاعات هویتی خود می‌سازد و برای CA می‌فرستد؛ کلید خصوصی هرگز در آن نیست."
+    slide: 10
+  - id: digitale-signatur
+    de: "die digitale Signatur, -en"
+    en: "digital signature"
+    fa: "امضای دیجیتال"
+    note_fa: "با کلید خصوصی ساخته و با کلید عمومی بررسی می‌شود؛ نشان می‌دهد داده از چه کسی آمده و دست‌نخورده است. CA با آن گواهی‌ها را امضا می‌کند."
+    slide: 10
+  - id: aaa
+    de: "AAA (Authentifizierung, Autorisierung, Accounting)"
+    en: "AAA (authentication, authorization, accounting)"
+    fa: "سه‌گانه‌ی AAA"
+    note_fa: "سه پرسش پشت سر هم: تو کیستی؟ ([[authentifizierung]]) اجازه‌ی چه کاری داری؟ ([[autorisierung]]) چه کاری انجام دادی؟ ([[protokollierung]])."
+    slide: 11
+  - id: authentifizierung
+    de: "die Authentifizierung, -en"
+    en: "authentication"
+    fa: "احراز هویت"
+    note_fa: "اطمینان از اینکه کاربر، سیستم یا جزء واقعاً همان است که ادعا می‌کند؛ با دانش (رمز عبور)، مالکیت (کارت هوشمند) یا ویژگی (اثر انگشت)."
+    slide: 12
+  - id: mfa
+    de: "die Mehrfaktor-Authentifizierung, -en (MFA)"
+    en: "multi-factor authentication (MFA)"
+    fa: "احراز هویت چندعاملی"
+    note_fa: "ترکیب دست‌کم دو نوع مدرک از دسته‌های متفاوت، مثلاً کارت بانکی (مالکیت) و PIN (دانش)؛ با دو عامل: Zweifaktor-Authentifizierung."
+    slide: 12
+  - id: autorisierung
+    de: "die Autorisierung, -en"
+    en: "authorization"
+    fa: "مجوزدهی (تعیین دسترسی)"
+    note_fa: "پس از احراز هویت موفق، کاربر یا سیستم حقوق دسترسی تعیین‌شده‌اش را می‌گیرد؛ معمولاً از طریق گروه‌ها و نقش‌ها."
+    slide: 13
+  - id: iam
+    de: "das Identity- and Access-Management-System, -e (IAM)"
+    en: "identity and access management (IAM) system"
+    fa: "سامانه‌ی مدیریت هویت و دسترسی"
+    note_fa: "سامانه‌ی مرکزی که کاربران، سیستم‌ها، حقوق دسترسی و نقش‌ها را مدیریت می‌کند، مثل Microsoft Entra ID یا Keycloak."
+    slide: 13
+  - id: protokollierung
+    de: "die Protokollierung, -en (Logging, Accounting)"
+    en: "logging / accounting"
+    fa: "ثبت رویداد (لاگ‌کردن)"
+    note_fa: "ثبت رویدادها، کنش‌ها و خطاها در زمان استفاده؛ سومین A در [[aaa]]. رویدادهای امنیتی مثل ورود و افزایش سطح دسترسی هم ثبت می‌شوند."
+    slide: 14
+  - id: monitoring
+    de: "das Monitoring"
+    en: "monitoring"
+    fa: "پایش"
+    note_fa: "ارزیابی لاگ‌های فعال برای کشف خطا، مشکل، رخداد امنیتی و نقض سیاست؛ با ترکیب لاگ‌های منابع مختلف زمینه‌ی یک رویداد را می‌سازد (مثلاً با Splunk)."
+    slide: 14
+  - id: schwachstelle
+    de: "die Schwachstelle, -n (Vulnerability)"
+    en: "vulnerability"
+    fa: "آسیب‌پذیری"
+    note_fa: "یک خطای مشخص در یک نرم‌افزار یا سخت‌افزار مشخص که از یک دسته‌ی ضعف ([[schwaeche]]) ناشی می‌شود؛ در فهرست [[cve]] ثبت می‌شود."
+    slide: 25
+  - id: schwaeche
+    de: "die Schwäche, -n (Weakness)"
+    en: "weakness"
+    fa: "ضعف (دسته‌ی آسیب‌پذیری)"
+    note_fa: "یک دسته برای گروهی از آسیب‌پذیری‌ها، مثل Improper Input Validation؛ جزئیات یک آسیب‌پذیری مشخص را ندارد و در [[cwe]] فهرست می‌شود."
+    slide: 25
+  - id: exploit
+    de: "der Exploit, -s"
+    en: "exploit"
+    fa: "اکسپلویت (کد بهره‌برداری)"
+    note_fa: "راهی مشخص برای سوءاستفاده‌ی عملی از یک [[schwachstelle]]؛ برای یک آسیب‌پذیری ممکن است چند اکسپلویت، مثلاً به زبان‌های برنامه‌نویسی مختلف، وجود داشته باشد."
+    slide: 29
+  - id: zero-day
+    de: "die Zero-Day-Schwachstelle, -n"
+    en: "zero-day vulnerability"
+    fa: "آسیب‌پذیری روز صفر"
+    note_fa: "آسیب‌پذیری‌ای که پیش از افشای عمومی و پیش از وجود وصله سوءاستفاده می‌شود؛ در نمودار اسلاید ۱۷ همان بازه‌ی Private knowledge که Exploit در آن رخ داده است."
+    slide: 17
+  - id: disclosure
+    de: "die Offenlegung, -en (Disclosure)"
+    en: "(coordinated) disclosure"
+    fa: "افشای آسیب‌پذیری"
+    note_fa: "اعلام عمومی یک آسیب‌پذیری؛ در افشای هماهنگ، یابنده اول سازنده را خبر می‌کند و افشا هم‌زمان با انتشار وصله انجام می‌شود (اسلاید ۲۱)."
+    slide: 17
+  - id: security-patch
+    de: "der Sicherheitspatch, -es"
+    en: "security patch"
+    fa: "وصله‌ی امنیتی"
+    note_fa: "به‌روزرسانی‌ای که یک آسیب‌پذیری را برطرف می‌کند؛ در اسلاید ۱۷ آخرین مرحله (Patch Available) و در اسلاید ۱۹ برای PrintNightmare خارج از چرخه‌ی معمول وصله‌ها."
+    slide: 17
+  - id: remote-code-execution
+    de: "die Remote Code Execution (RCE)"
+    en: "remote code execution (RCE)"
+    fa: "اجرای کد از راه دور"
+    note_fa: "مهاجم از طریق شبکه کد دلخواه خودش را روی سیستم قربانی اجرا می‌کند؛ از خطرناک‌ترین پیامدها (log4shell، PrintNightmare، PHP2Shell)."
+    slide: 19
+  - id: cwe
+    de: "die Common Weakness Enumeration (CWE)"
+    en: "Common Weakness Enumeration (CWE)"
+    fa: "فهرست ضعف‌های رایج"
+    note_fa: "فهرست ضعف‌های رایج در اجزای سخت‌افزاری و نرم‌افزاری که سازمان غیرانتفاعی MITRE منتشر می‌کند؛ با دیدگاه‌های مختلف مثل Top 25 Most Dangerous Software Weaknesses."
+    slide: 26
+  - id: cve
+    de: "der CVE-Eintrag, -e (Common Vulnerabilities and Exposures)"
+    en: "Common Vulnerabilities and Exposures (CVE)"
+    fa: "شناسه‌ی آسیب‌پذیری‌های رایج (CVE)"
+    note_fa: "ثبت مرکزی آسیب‌پذیری‌های مشخص که MITRE اداره می‌کند؛ هر مدخل شناسه‌ای مثل CVE-2021-44228 دارد، از نظر معقول‌بودن بررسی می‌شود و می‌تواند ناشناس درخواست شود."
+    slide: 27
+  - id: nvd
+    de: "die National Vulnerability Database (NVD)"
+    en: "National Vulnerability Database (NVD)"
+    fa: "پایگاه ملی داده‌ی آسیب‌پذیری‌ها"
+    note_fa: "پایگاه داده‌ی NIST آمریکا که مدخل‌های [[cve]] را ارزیابی می‌کند و امتیاز [[cvss]] و CWE مربوط را به آنها می‌افزاید."
+    slide: 27
+  - id: cvss
+    de: "das Common Vulnerability Scoring System (CVSS)"
+    en: "Common Vulnerability Scoring System (CVSS)"
+    fa: "سامانه‌ی امتیازدهی آسیب‌پذیری‌ها"
+    note_fa: "روش ارزیابی میزان بحرانی‌بودن آسیب‌پذیری؛ جنبه‌هایی مثل اثر بر محرمانگی، یکپارچگی و دسترس‌پذیری و پیچیدگی حمله را به یک عدد بین ۰ و ۱۰ تبدیل می‌کند (بزرگ‌تر یعنی بحرانی‌تر). نسخه‌ی فعلی: v4.0."
+    slide: 28
+  - id: pentest
+    de: "der Penetrationstest, -s (Pentest)"
+    en: "penetration test (pentest)"
+    fa: "آزمون نفوذ"
+    note_fa: "حمله‌ی کنترل‌شده و مجاز به یک سیستم برای یافتن آسیب‌پذیری‌ها؛ طبق اسلاید ۱۸ اغلب تازه پیش از انتشار انجام می‌شود، که دیر است."
+    slide: 18
+  - id: devsecops
+    de: "DevSecOps"
+    en: "DevSecOps"
+    fa: "دِوسِک‌آپس"
+    note_fa: "گسترش DevOps با تیم امنیت؛ امنیت در کل چرخه‌ی تحویل خودکار ادغام می‌شود و مسئولیت آن با کل تیم است. نیازمند تغییر فرهنگ، فرایندها و ابزارها."
+    slide: 32
+  - id: sdl
+    de: "der Security Development Lifecycle (SDL)"
+    en: "security development lifecycle (SDL)"
+    fa: "چرخه‌ی توسعه‌ی امن"
+    note_fa: "مجموعه‌ای از اقدام‌های امنیتی در سراسر چرخه‌ی توسعه؛ اسلاید ۳۳ دوازده اقدام رایج را نام می‌برد، از آموزش کارکنان تا فرایند پاسخ به رخداد."
+    slide: 33
+  - id: secure-by-design
+    de: "das Secure-Design-Prinzip, -ien"
+    en: "secure design principle (secure by design)"
+    fa: "اصل طراحی امن"
+    note_fa: "قاعده‌های طراحی که رعایتشان امنیت نرم‌افزار را بالا می‌برد؛ اسلاید ۳۴ یازده اصل را نام می‌برد، مثل Defense in Depth، Least Privilege و Fail Securely."
+    slide: 34
+  - id: secure-defaults
+    de: "die sicheren Standardeinstellungen (Use of Secure Defaults)"
+    en: "secure defaults"
+    fa: "پیش‌فرض‌های امن"
+    note_fa: "سیستم در حالت پیش‌فرض و بدون تنظیم اضافه امن باشد؛ هر کاهش امنیت باید آگاهانه انتخاب شود."
+    slide: 34
+  - id: fail-securely
+    de: "das sichere Fehlschlagen (Fail Securely)"
+    en: "fail securely"
+    fa: "شکست امن"
+    note_fa: "اگر چیزی خطا داد، سیستم باید در حالت امن بماند، یعنی دسترسی را رد کند و جزئیات داخلی را فاش نکند."
+    slide: 34
+  - id: security-by-obscurity
+    de: "die Sicherheit durch Verschleierung (Security by Obscurity)"
+    en: "security by obscurity"
+    fa: "امنیت از راه پنهان‌کاری"
+    note_fa: "تکیه بر مخفی‌ماندن طرز کار سیستم به‌جای سازوکار امنیتی واقعی؛ اصل اسلاید ۳۴ می‌گوید: No Security by Obscurity."
+    slide: 34
+  - id: secure-coding-pipeline
+    de: "die Secure Coding Pipeline, -s"
+    en: "secure coding pipeline"
+    fa: "خط لوله‌ی کدنویسی امن"
+    note_fa: "خط لوله‌ی خودکار طبق OWASP که پس از هر تغییر کد، مرحله‌های بررسی امنیتی را اجرا می‌کند: Secret Scanning، SCA، SAST، IaC Scanning، Container Scanning، DAST، Infrastructure Scanning و Compliance Check."
+    slide: 35
+  - id: secret-scanning
+    de: "das Secret Scanning"
+    en: "secret scanning"
+    fa: "پویش رازها"
+    note_fa: "بررسی کد برای یافتن رمز عبور، کلید خصوصی، توکن و رازهای دیگری که نباید در مخزن باشند."
+    slide: 35
+  - id: sca
+    de: "die Software Composition Analysis (SCA)"
+    en: "software composition analysis (SCA)"
+    fa: "تحلیل اجزای نرم‌افزار"
+    note_fa: "بررسی اجزای شخص ثالث، مثل کتابخانه‌ها و وابستگی‌ها، برای آسیب‌پذیری‌های شناخته‌شده و مشکلات دیگر."
+    slide: 35
+
+questions:
+  - id: tf-01
+    type: tf
+    q: "Laut Folien ist eine Public Key Infrastructure (PKI) die Lösung für das Problem, die Legitimität eines Kommunikationspartners am anderen Ende eines unsicheren Mediums festzustellen."
+    answer: true
+    explain_fa: "اسلاید ۴ سه مسئله را نام می‌برد: مشروعیت طرف مقابل در یک رسانه‌ی ناامن، مدیریت هویت‌ها و اینکه وقتی یک هویت دیگر قابل اعتماد نیست چه باید کرد. راه‌حلی که اسلاید برای هر سه می‌آورد [[pki]] است."
+    group: pki
+    slide: 4
+
+  - id: tf-02
+    type: tf
+    q: "Bei der Ausstellung eines Zertifikats signiert die Certification Authority das Zertifikat mit dem Private Key des Antragstellers."
+    answer: false
+    correction: "Die CA signiert das Zertifikat mit ihrem eigenen Private Key; geprüft wird die Signatur später mit dem Public Key der CA."
+    explain_fa: "کلید خصوصی متقاضی هرگز از دستش خارج نمی‌شود و در [[csr]] هم نیست. [[certificate-authority]] با کلید خصوصی خودش [[digitale-signatur]] می‌سازد و هر کس کلید عمومی CA را دارد (مثلاً مرورگر از طریق [[root-zertifikat]]) می‌تواند امضا را بررسی کند."
+    why_tempting_fa: "گواهی مال متقاضی است، پس به نظر می‌رسد با کلید خود او امضا شود؛ اما ارزش گواهی دقیقاً در این است که شخص ثالث مورد اعتماد آن را امضا کرده باشد."
+    group: pki
+    slide: 10
+
+  - id: tf-03
+    type: tf
+    q: "Ein Certificate Signing Request (CSR) wird vom Antragsteller erstellt und an die CA gesendet, die ihn validiert, bevor sie ein Zertifikat ausstellt."
+    answer: true
+    explain_fa: "این مرحله‌های ۲ تا ۵ اسلاید ۱۰ است: هر کدام از Alice و Bob یک [[csr]] می‌سازند، آن را برای [[certificate-authority]] می‌فرستند، CA درخواست را بررسی می‌کند و بعد گواهی امضاشده را برمی‌گرداند."
+    group: pki
+    slide: 10
+
+  - id: tf-04
+    type: tf
+    q: "Durch Bobs Zertifikat erhält Alice auch Bobs Private Key und kann damit Nachrichten an Bob verschlüsseln."
+    answer: false
+    correction: "Bobs Zertifikat enthält seinen Public Key; damit kann Alice Nachrichten an Bob verschlüsseln. Bobs Private Key verlässt Bob nie."
+    explain_fa: "طبق مرحله‌ی ۸ اسلاید ۱۰، پس از تبادل گواهی‌ها هر طرف کلید **عمومی** طرف دیگر را دارد و اصالت آن را هم بررسی کرده است. برای رمزکردن پیام به Bob کلید عمومی او کافی است و فقط Bob با کلید خصوصی‌اش آن را باز می‌کند."
+    why_tempting_fa: "جمله کاری درست (رمزکردن برای Bob) را به کلید اشتباه نسبت می‌دهد؛ کسی که نقش کلید عمومی و خصوصی را هنوز محکم نکرده، فریب می‌خورد."
+    group: pki
+    slide: 10
+
+  - id: tf-05
+    type: tf
+    q: "Zu den Komponenten einer PKI zählen laut Folien neben asymmetrischer Verschlüsselung auch symmetrische Verschlüsselung und Hashverfahren."
+    answer: true
+    explain_fa: "اسلاید ۵ هفت جزء را می‌شمارد: گواهی دیجیتال (مثلاً X.509)، کلیدهای عمومی و خصوصی (مثلاً RSA)، مرجع صدور گواهی (Root)، مرجع ثبت (Intermediate)، رمزنگاری متقارن، رمزنگاری نامتقارن و روش‌های درهم‌سازی. رمزنگاری متقارن برای سرعت در داده‌های حجیم و درهم‌سازی برای امضا و یکپارچگی لازم است."
+    group: pki
+    slide: 5
+
+  - id: tf-06
+    type: tf
+    q: "Authentifizierung stellt sicher, dass ein Benutzer, ein System oder eine Komponente tatsächlich der ist, für den er sich ausgibt."
+    answer: true
+    explain_fa: "این تعریف اسلاید ۱۲ برای [[authentifizierung]] است. پرسش آن «تو کیستی؟» است، نه «چه اجازه‌ای داری؟»."
+    group: aaa
+    slide: 12
+
+  - id: tf-07
+    type: tf
+    q: "Ein Fingerabdruck ist bei der Authentifizierung ein Nachweis über Besitz."
+    answer: false
+    correction: "Ein Fingerabdruck ist ein Nachweis über eine Eigenschaft; Besitz ist z. B. eine Smartcard, Wissen z. B. ein Passwort."
+    explain_fa: "اسلاید ۱۲ سه نوع مدرک دارد: دانش (چیزی که می‌دانی)، مالکیت (چیزی که داری) و ویژگی (چیزی که هستی). اثر انگشت ویژگی زیستی خود توست."
+    why_tempting_fa: "در زبان روزمره می‌گوییم اثر انگشت «مال» من است؛ اما مالکیت در این طبقه‌بندی یعنی یک شیء جدا مثل کارت یا گوشی که می‌شود دزدید یا قرض داد."
+    group: aaa
+    slide: 12
+
+  - id: tf-08
+    type: tf
+    q: "Die Autorisierung findet vor der Authentifizierung statt, damit sich nur berechtigte Benutzer überhaupt anmelden können."
+    answer: false
+    correction: "Erst nach erfolgreicher Authentifizierung erhält der Benutzer bzw. das System bei der Autorisierung die zugewiesenen Rechte."
+    explain_fa: "ترتیب منطقی است: سیستم تا ندانند تو کیستی، نمی‌تواند تصمیم بگیرد چه حقی داری. مثال اسلاید ۱۲: ورود با نام کاربری و رمز عبور ([[authentifizierung]])، سپس اختصاص نقش یا گروه ([[autorisierung]])."
+    why_tempting_fa: "«فقط کاربران مجاز وارد شوند» منطقی به نظر می‌رسد؛ اما همین «مجاز بودن» را هم سیستم فقط پس از شناختن هویت می‌تواند بررسی کند."
+    group: aaa
+    slide: 13
+
+  - id: tf-09
+    type: tf
+    q: "Zugriffsrechte werden meist zusammengefasst, beispielsweise in Gruppen oder Rollen, und über diese vergeben."
+    answer: true
+    explain_fa: "طبق اسلاید ۱۳، حقوق را به‌جای تک‌تک کاربران به نقش‌ها می‌دهند و کاربر عضو نقش می‌شود. جدول همان اسلاید یک ماتریس دسترسی است: سطرها نقش‌ها (R1 تا R3)، ستون‌ها اشیا (Obj1 تا Obj3) و خانه‌ها حقوق مثل Read، Write یا Execute."
+    group: aaa
+    slide: 13
+
+  - id: tf-10
+    type: tf
+    q: "Benutzer, Rechte und Rollen werden laut Folien grundsätzlich nur dezentral in jeder einzelnen Applikation verwaltet; zentrale Systeme kommen dafür nicht zum Einsatz."
+    answer: false
+    correction: "Authentifizierung und Autorisierung finden oft in der Applikation selbst statt, Benutzer, Systeme, Rechte und Rollen werden aber oft in zentralen Identity- and Access-Management-Systemen verwaltet."
+    explain_fa: "اسلاید ۱۳ هر دو را می‌گوید: بررسی اغلب در خود برنامه انجام می‌شود، اما داده‌های هویت و نقش اغلب در یک [[iam]] مرکزی نگه‌داری می‌شوند. در میکروسرویس‌ها این مهم است، چون ده‌ها سرویس نباید هر کدام فهرست کاربران خودشان را داشته باشند."
+    why_tempting_fa: "نیمه‌ی درست اسلاید (بررسی در خود برنامه) را به کل مدیریت هویت تعمیم می‌دهد."
+    group: aaa
+    slide: 13
+
+  - id: tf-11
+    type: tf
+    q: "Im AAA-Modell entspricht die Protokollierung dem Accounting."
+    answer: true
+    explain_fa: "عنوان اسلاید ۱۴ دقیقاً «Protokollierung (=Accounting)» است. سه A یعنی Authentication، Authorization و Accounting؛ به آلمانی [[authentifizierung]]، [[autorisierung]] و [[protokollierung]]."
+    group: aaa
+    slide: 14
+
+  - id: tf-12
+    type: tf
+    q: "Logging und Monitoring sind Synonyme: Beide bezeichnen das Aufzeichnen von Events während der Verwendung."
+    answer: false
+    correction: "Logging ist das Aufzeichnen von Events, Aktionen und Fehlern; Monitoring wertet aktive Logs aus, erkennt Fehler und Sicherheitsvorfälle und kann den Kontext eines Events herstellen."
+    explain_fa: "در اسلاید ۱۴ دو ستون جداست: وب‌سرور درخواست‌ها را لاگ می‌کند ([[protokollierung]])، و نرم‌افزاری مثل Splunk این لاگ‌ها را ارزیابی می‌کند ([[monitoring]]). لاگ بدون پایش فقط داده‌ی انبارشده است."
+    why_tempting_fa: "در عمل هر دو در یک ابزار دیده می‌شوند و هر دو با لاگ کار دارند؛ اما یکی تولید داده است و دیگری تحلیل آن."
+    group: aaa
+    slide: 14
+
+  - id: tf-13
+    type: tf
+    q: "Protokollierung kann unter anderem eine rechtliche Anforderung sein, etwa im Zusammenhang mit personenbezogenen Daten (PII)."
+    answer: true
+    explain_fa: "اسلاید ۱۴ صریحاً «rechtliche Anforderung (PII)» را می‌آورد. PII یعنی اطلاعات شناسایی شخصی؛ مثلاً باید بتوان نشان داد چه کسی کی به داده‌های شخصی دسترسی داشته است."
+    group: aaa
+    slide: 14
+
+  - id: tf-14
+    type: tf
+    q: "Laut der NIST-Tabelle kostet die Behebung eines Fehlers nach dem Release etwa fünfmal so viel wie in der Anforderungs- und Designphase."
+    answer: false
+    correction: "Nach dem Release (Post-product Release) kostet die Behebung etwa 30X; 5X gilt für die Phase Coding/Unit Test."
+    explain_fa: "جدول اسلاید ۱۶: نیازمندی و طراحی ۱X، کدنویسی و آزمون واحد ۵X، آزمون یکپارچه‌سازی ۱۰X، بازخورد اولیه‌ی مشتری و بتا ۱۵X، پس از انتشار ۳۰X. پیام اسلاید ۱۵: هرچه زودتر، ارزان‌تر."
+    why_tempting_fa: "عدد ۵ واقعاً در جدول هست، اما برای مرحله‌ی کدنویسی؛ جابه‌جایی ستون‌ها رایج‌ترین اشتباه در این جدول است."
+    group: frueh
+    slide: 16
+
+  - id: tf-15
+    type: tf
+    q: "Im Lifecycle einer Schwachstelle kann ein Exploit bereits existieren, bevor die Schwachstelle öffentlich bekannt gemacht wird."
+    answer: true
+    explain_fa: "در نمودار اسلاید ۱۷ ترتیب این است: Creation، Discovery، Exploit، Disclosure، Countermeasure، Patch Available. بین Discovery و Disclosure بازه‌ی Private knowledge است و Exploit درست در همین بازه است؛ این حالت را [[zero-day]] می‌نامند."
+    group: frueh
+    slide: 17
+
+  - id: tf-16
+    type: tf
+    q: "Laut Folien ist Security in gängigen Vorgehensmodellen wie Wasserfall, Spiral oder Prototyping standardmäßig integriert."
+    answer: false
+    correction: "Laut Folien gibt es keine standardmäßige Integration von Security; Security wird meist erst zum Ende hinzugezogen, z. B. mit Pentests vor dem Release."
+    explain_fa: "اسلاید ۱۸ می‌گوید تمرکز توسعه روی قابلیت‌هاست، مدیریت به زمان‌بندی و قابلیت‌ها توجه دارد و امنیت معمولاً در پایان با [[pentest]] اضافه می‌شود. برچسب نمودار: Keine standardmäßige Integration von Security."
+    why_tempting_fa: "مدل‌هایی مثل Wasserfall مرحله‌ی Verification دارند و آدم فکر می‌کند بررسی امنیت هم جزو آن است؛ اما هیچ‌کدام امنیت را به‌طور پیش‌فرض در نظر ندارند."
+    group: frueh
+    slide: 18
+
+  - id: tf-17
+    type: tf
+    q: "Eine Weakness (CWE) ist eine Kategorie für eine Gruppe von Schwachstellen und beschreibt keine Details über eine konkrete Schwachstelle."
+    answer: true
+    explain_fa: "طبق اسلاید ۲۵، [[schwaeche]] یک دسته است، مثل Improper Input Validation. اغلب برای نشان‌دادن علت‌های مشترک آسیب‌پذیری‌ها به کار می‌رود. جزئیات یک مورد مشخص در [[cve]] است."
+    group: terminologie
+    slide: 25
+
+  - id: tf-18
+    type: tf
+    q: "Ein CVE-Eintrag muss immer eine genaue Anleitung enthalten, wie die Schwachstelle ausgenutzt werden kann."
+    answer: false
+    correction: "Eine Vulnerability (CVE) beinhaltet nicht zwingend Details dazu, wie der Fehler explizit ausgenutzt werden kann; der konkrete Weg der Ausnutzung ist ein Exploit."
+    explain_fa: "اسلاید ۲۵ سه سطح را جدا می‌کند: [[schwaeche]] (دسته)، [[schwachstelle]] (خطای مشخص) و [[exploit]] (راه عملی سوءاستفاده). مدخل CVE خطا را توصیف می‌کند، نه دستور حمله را."
+    why_tempting_fa: "در عمل برای بسیاری از CVEها اکسپلویت عمومی هم پیدا می‌شود و در اخبار همیشه با هم می‌آیند؛ اما این دو مفهوم جدا هستند."
+    group: terminologie
+    slide: 25
+
+  - id: tf-19
+    type: tf
+    q: "Für dieselbe Schwachstelle kann es mehrere unterschiedliche Exploits geben, beispielsweise in unterschiedlichen Programmiersprachen."
+    answer: true
+    explain_fa: "اسلاید ۲۹ همین را می‌گوید و مثال CVE-2023-30777 را می‌آورد: آسیب‌پذیری Cross-Site Scripting در یک افزونه‌ی وردپرس با ضعف Improper Input Validation که یک اکسپلویت آزمایشی (PoC) به زبان پایتون برایش منتشر شد."
+    group: terminologie
+    slide: 29
+
+  - id: tf-20
+    type: tf
+    q: "Die CVE-Liste wird von der National Vulnerability Database geführt, die zusätzlich die Weaknesses der CWE-Liste veröffentlicht."
+    answer: false
+    correction: "Sowohl CVE als auch CWE werden von der Non-Profit-Organisation MITRE geführt bzw. veröffentlicht; die National Vulnerability Database führt die Bewertung (CVSS) durch."
+    explain_fa: "اسلایدهای ۲۶ و ۲۷: [[cwe]] و [[cve]] هر دو کار MITRE هستند. [[nvd]] (متعلق به NIST) مدخل‌ها را ارزیابی می‌کند و امتیاز [[cvss]] می‌دهد."
+    why_tempting_fa: "در عمل اغلب صفحه‌ی NVD یک CVE را باز می‌کنی و همه‌چیز آنجاست؛ برای همین فکر می‌کنی NVD مالک فهرست است."
+    group: terminologie
+    slide: 27
+
+  - id: tf-21
+    type: tf
+    q: "Ein Eintrag in das CVE-Register kann auch anonym beantragt werden."
+    answer: true
+    explain_fa: "اسلاید ۲۷ این را صریحاً می‌گوید. همچنین: مدخل‌ها از نظر معقول‌بودن بررسی می‌شوند و فهرست در زمان تهیه‌ی اسلاید حدود ۱۷۸٬۰۰۰ آسیب‌پذیری داشت."
+    group: terminologie
+    slide: 27
+
+  - id: tf-22
+    type: tf
+    q: "CVSS v4.0 liefert am Ende eine Zahl, wobei ein niedrigerer Wert eine kritischere Schwachstelle bedeutet."
+    answer: false
+    correction: "Am Ende wird eine Zahl ermittelt; je höher der Wert, desto kritischer ist die Schwachstelle."
+    explain_fa: "اسلاید ۲۸: [[cvss]] جنبه‌هایی مثل اثر بر محرمانگی، یکپارچگی و دسترس‌پذیری (None، Low، High) و پیچیدگی (Low، High) را به عدد تبدیل می‌کند؛ بالاتر یعنی بحرانی‌تر. مقیاس ۰ تا ۱۰ است و ۹ تا ۱۰ را Critical می‌نامند."
+    why_tempting_fa: "در فهرست‌های اولویت، «رتبه‌ی ۱» مهم‌ترین است؛ ولی CVSS رتبه نیست، شدت است."
+    group: terminologie
+    slide: 28
+
+  - id: tf-23
+    type: tf
+    q: "In einem CVSS-Vektor bedeutet AV:N, dass die Schwachstelle über das Netzwerk ausgenutzt werden kann."
+    answer: true
+    explain_fa: "AV یعنی Attack Vector و N یعنی Network. در تصویر اسلاید ۳۰ بقیه‌ی بخش‌ها هم معنی شده‌اند: AC:L پیچیدگی حمله پایین، PR:L دسترسی لازم پایین، UI:N بدون تعامل کاربر، و C:H/I:H/A:H اثر بالا بر سه هدف امنیتی."
+    group: terminologie
+    slide: 30
+
+  - id: tf-24
+    type: tf
+    q: "Bei DevSecOps trägt allein das Security-Team die Verantwortung für die Sicherheit der Software."
+    answer: false
+    correction: "Bei DevSecOps wird das DevOps-Team um das Security-Team erweitert; die Verantwortung für Security trägt das gesamte Team."
+    explain_fa: "اسلاید ۳۲: در [[devsecops]] تیم امنیت به تیم DevOps افزوده می‌شود و مسئولیت امنیت با کل تیم است. این کار تغییر فرهنگ توسعه، فرایندها و ابزارها را لازم دارد."
+    why_tempting_fa: "وقتی یک تیم امنیت جدا اضافه می‌شود، طبیعی است فکر کنی مسئولیت هم فقط با اوست؛ اسلاید دقیقاً برعکس این را تأکید می‌کند."
+    group: entwicklung
+    slide: 32
+
+  - id: tf-25
+    type: tf
+    q: "Im agilen Vorgehen ist Security laut Folien in jeder Phase zu beachten, beispielsweise durch Security Stories."
+    answer: true
+    explain_fa: "ستون Agil در اسلاید ۳۲: انتشار زودهنگام و مداوم قابلیت‌ها، مناسب برای پروژه‌های پیچیده و انعطاف‌پذیر، تغییر آسان، و امنیت در هر مرحله، مثلاً با Security Stories کنار User Stories."
+    group: entwicklung
+    slide: 32
+
+  - id: tf-26
+    type: tf
+    q: "Threat Modeling und statische Code-Analyse gehören zu den verbreiteten Maßnahmen im Bereich SDL."
+    answer: true
+    explain_fa: "در دایره‌ی اسلاید ۳۳ اقدام ۴ Threat Modeling durchführen و اقدام ۹ Statische Code-Analyse durchführen است. [[sdl]] دوازده اقدام دارد، از آموزش کارکنان (۱) تا فرایند پاسخ به رخداد (۱۲)."
+    group: entwicklung
+    slide: 33
+
+  - id: tf-27
+    type: tf
+    q: "Security by Obscurity ist eines der Secure-Design-Prinzipien der Folien: Implementierungsdetails sollen geheim bleiben, damit Angreifer sie nicht ausnutzen können."
+    answer: false
+    correction: "Das Prinzip lautet No Security by Obscurity: Sicherheit darf nicht darauf beruhen, dass die Funktionsweise geheim bleibt."
+    explain_fa: "اصل ۷ اسلاید ۳۴ «No Security by Obscurity» است. [[security-by-obscurity]] می‌تواند یک لایه‌ی کمکی باشد، اما اگر تنها دفاع باشد، با لو رفتن راز همه‌چیز فرو می‌ریزد."
+    why_tempting_fa: "پنهان‌کردن جزئیات حس امنیت می‌دهد و نام اصل در فهرست هست؛ فقط کلمه‌ی No جلوی آن حذف شده است."
+    group: entwicklung
+    slide: 34
+
+  - id: tf-28
+    type: tf
+    q: "Software Composition Analysis (SCA) prüft die Codebase auf Schwachstellen und Probleme in verwendeten Komponenten wie Bibliotheken."
+    answer: true
+    explain_fa: "تعریف اسلاید ۳۵. [[sca]] کد خودت را تحلیل نمی‌کند، بلکه وابستگی‌ها را با فهرست آسیب‌پذیری‌های شناخته‌شده ([[cve]]) مقایسه می‌کند؛ log4shell نمونه‌ی کلاسیکی است که SCA پیدا می‌کرد."
+    group: pipeline
+    slide: 35
+
+  - id: tf-29
+    type: tf
+    q: "SAST testet die laufende Anwendung von außen, während DAST den Quellcode statisch analysiert."
+    answer: false
+    correction: "SAST ist die statische Code-Analyse ohne Ausführung; DAST ist die dynamische Analyse der laufenden Anwendung."
+    explain_fa: "حرف S در [[sast]] یعنی Static: کد بدون اجرا بررسی می‌شود. حرف D در [[dast]] یعنی Dynamic: برنامه اجرا می‌شود و از بیرون با درخواست‌ها آزموده می‌شود. در خط لوله‌ی اسلاید ۳۵، SAST زود و DAST پس از ساخت کانتینر می‌آید."
+    why_tempting_fa: "فقط جای دو تعریف عوض شده و هر دو تعریف به‌تنهایی درست به نظر می‌رسند."
+    group: pipeline
+    slide: 35
+
+  - id: tf-30
+    type: tf
+    q: "Bei log4shell handelte es sich um eine Schwachstelle in einem Microsoft-Betriebssystem, deren Patch außerhalb des normalen Patchzyklus verteilt werden musste."
+    answer: false
+    correction: "log4shell (2021) war eine Schwachstelle in einem Logging-Framework, die Remote Code Execution erlaubte; die Beschreibung mit dem Microsoft-Betriebssystem passt zu PrintNightmare."
+    explain_fa: "اسلاید ۱۹: log4shell در یک چارچوب لاگ‌کردن (Log4j جاوا) بود، [[remote-code-execution]] می‌داد و طبق برآوردها تا ۹۳٪ محیط‌های ابری سازمانی را درگیر کرد. PrintNightmare در سیستم‌عامل مایکروسافت بود و [[security-patch]] آن خارج از چرخه‌ی معمول منتشر شد."
+    why_tempting_fa: "هر دو در سال ۲۰۲۱ بودند و هر دو اجرای کد از راه دور می‌دادند؛ فرق در محل آسیب‌پذیری است."
+    group: beispiele
+    slide: 19
+
+  - id: rc-01
+    type: recall
+    q: "Alice möchte Bob eine große Datei vertraulich und integer schicken, es erfolgte aber noch kein Schlüsselaustausch. Erklären Sie, wie beide mithilfe einer PKI vertrauenswürdig an den Public Key des jeweils anderen kommen."
+    model: "1. Alice und Bob erstellen jeweils ein Schlüsselpaar (Private und Public Key). 2. Beide erstellen einen Certificate Signing Request (CSR) mit ihrem Public Key und ihren Identitätsdaten. 3. Der CSR wird an die Certification Authority (CA) gesendet. 4. Die CA prüft bzw. validiert die Anfrage. 5. Die CA stellt jeweils ein Zertifikat aus, signiert es mit ihrem eigenen Private Key und sendet es an den Antragsteller zurück. 6. Bob sendet Alice sein Zertifikat und umgekehrt. 7. Beide validieren das Zertifikat des anderen mit dem Public Key der CA. 8. Damit besitzen beide den Public Key des Gesprächspartners und haben dessen Authentizität geprüft. Ein bloßer Austausch der Public Keys ohne CA wäre anfällig, weil niemand bestätigt, dass der Schlüssel wirklich zum Partner gehört."
+    checklist:
+      - "Schlüsselpaar und CSR erstellen"
+      - "CA validiert den CSR"
+      - "CA signiert das Zertifikat mit ihrem Private Key"
+      - "Zertifikate werden ausgetauscht"
+      - "Prüfung mit dem Public Key der CA"
+      - "Ergebnis: authentischer Public Key des Partners"
+    explain_fa: "نکته‌ی اصلی این است که چرا مرحله‌ی ساده‌ی «کلید عمومی‌ات را برایم بفرست» کافی نیست: در رسانه‌ی ناامن، مهاجم میانی می‌تواند کلید خودش را جا بزند. [[certificate-authority]] با [[digitale-signatur]] خودش تأیید می‌کند که کلید عمومی واقعاً مال Bob است. برای فایل چندگیگابایتی در عمل یک کلید متقارن تصادفی ساخته و با کلید عمومی Bob رمز می‌شود (رمزنگاری ترکیبی)؛ برای همین اسلاید ۵ رمزنگاری متقارن و درهم‌سازی را هم جزو [[pki]] می‌شمارد."
+    group: pki
+    slide: 10
+
+  - id: rc-02
+    type: recall
+    q: "Erklären Sie die drei Bestandteile von AAA und nennen Sie jeweils ein Beispiel."
+    model: "Authentifizierung stellt sicher, dass Benutzer, System oder Komponente der ist, für den er sich ausgibt; Nachweis über Wissen (Passwort), Besitz (Smartcard) oder Eigenschaft (Fingerabdruck), auch kombiniert als Zwei- oder Mehrfaktor-Authentifizierung (z. B. Kreditkarte und PIN). Autorisierung: Nach erfolgreicher Authentifizierung erhält der Benutzer bzw. das System die zugewiesenen Rechte, meist über Gruppen oder Rollen, oft zentral in einem IAM-System verwaltet (z. B. Rolle R2 darf Obj2 lesen und ausführen). Accounting bzw. Protokollierung: Aufzeichnen von Events, Aktionen und Fehlern während der Verwendung, inkl. sicherheitsrelevanter Events wie Anmeldungen und Rechteerweiterungen (z. B. Webserver-Log); Monitoring wertet diese Logs aus (z. B. mit Splunk)."
+    checklist:
+      - "Authentifizierung: Wer bist du? Wissen, Besitz, Eigenschaft"
+      - "Mehrfaktor-Authentifizierung als Kombination"
+      - "Autorisierung erst nach erfolgreicher Authentifizierung"
+      - "Rechte über Gruppen/Rollen, oft zentrales IAM"
+      - "Accounting = Protokollierung von Events, Aktionen, Fehlern"
+      - "Monitoring wertet Logs aus"
+    explain_fa: "مثال روزمره برای حفظ‌کردن: در فرودگاه، نشان‌دادن گذرنامه [[authentifizierung]] است، کارت پرواز که می‌گوید فقط به گیت B12 و صندلی 14C حق داری [[autorisierung]] است، و دوربین‌ها و ثبت عبور از گیت [[protokollierung]]. اگر ترتیب یا مثال هر بخش را بنویسی، امتیاز کامل می‌گیری."
+    group: aaa
+    slide: 12
+
+  - id: rc-03
+    type: recall
+    q: "Grenzen Sie die Begriffe Weakness (CWE), Vulnerability (CVE) und Exploit voneinander ab und erläutern Sie, wozu CVSS dient."
+    model: "Weakness (CWE): Kategorie für eine Gruppe von Schwachstellen ohne Details zu einer konkreten Schwachstelle, z. B. Improper Input Validation; die CWE-Liste wird von MITRE veröffentlicht und zeigt gemeinsame Ursachen. Vulnerability (CVE): konkreter Fehler einer bestimmten Kategorie in einer bestimmten Hard- oder Software, z. B. XSS im Kommentarfeld einer Webanwendung; beinhaltet nicht zwingend Details zur Ausnutzung; das CVE-Register wird von MITRE geführt. Exploit: beschreibt einen konkreten Weg, eine Schwachstelle auszunutzen; für dieselbe Schwachstelle kann es mehrere Exploits geben. CVSS (Common Vulnerability Scoring System, aktuell v4.0) bewertet die Kritikalität einer Schwachstelle, indem es Aspekte wie Auswirkungen auf Vertraulichkeit, Integrität und Verfügbarkeit sowie die Komplexität quantifiziert; das Ergebnis ist eine Zahl, höher bedeutet kritischer. Die NVD führt diese Bewertung durch."
+    checklist:
+      - "CWE = Kategorie, keine Details"
+      - "CVE = konkrete Schwachstelle einer Kategorie"
+      - "Exploit = konkreter Weg der Ausnutzung"
+      - "Beispiel: Improper Input Validation → XSS"
+      - "CVSS bewertet Kritikalität, höhere Zahl = kritischer"
+      - "MITRE führt CVE/CWE, NVD bewertet"
+    explain_fa: "این سه سطح را مثل یک هرم ببین: [[schwaeche]] نوع بیماری است، [[schwachstelle]] یک بیمار مشخص با آن بیماری است و [[exploit]] راهی است که بیماری از آن سرایت می‌کند. [[cvss]] شدت را عدد می‌کند تا تیم‌ها بدانند کدام وصله را اول نصب کنند. این سؤال یکی از محتمل‌ترین سؤال‌های امتحان است."
+    group: terminologie
+    slide: 25
+
+  - id: rc-04
+    type: recall
+    q: "Beschreiben Sie den Lifecycle einer Schwachstelle und begründen Sie, warum Security möglichst früh in den Entwicklungsprozess eingebunden werden sollte."
+    model: "Phasen: Creation (Fehler entsteht, z. B. beim Programmieren), Discovery (jemand findet die Schwachstelle), Exploit (sie wird ausgenutzt), Disclosure (öffentliche Bekanntgabe), Countermeasure (Gegenmaßnahmen/Workarounds), Patch Available. Zwischen Discovery und Disclosure besteht Private knowledge; ab dem Exploit beginnt die Vulnerable period, die erst mit Gegenmaßnahmen bzw. Patch endet, und das Risiko steigt bis dahin stark an. Frühe Einbindung lohnt sich, weil die Kosten zur Fehlerbehebung mit jeder Phase steigen: laut NIST ca. 1X in Anforderungen/Design, 5X bei Coding/Unit Test, 10X im Integrationstest, 15X im Beta-Test und 30X nach dem Release. Zudem verhindert ein früh vermiedener Fehler, dass überhaupt eine Vulnerable period entsteht."
+    checklist:
+      - "Creation, Discovery, Exploit, Disclosure, Countermeasure, Patch"
+      - "Private knowledge vor der Disclosure"
+      - "Vulnerable period / steigendes Risiko"
+      - "Kosten 1X → 5X → 10X → 15X → 30X"
+      - "Security heute oft erst am Ende (Pentest vor Release)"
+    explain_fa: "دو نمودار اسلایدهای ۱۶ و ۱۷ را با هم ترکیب کن: هرچه خطا دیرتر پیدا شود، هم رفعش گران‌تر است و هم مدت بیشتری مهاجمان می‌توانند از آن استفاده کنند. اگر [[exploit]] پیش از Disclosure رخ دهد، [[zero-day]] داریم."
+    group: frueh
+    slide: 17
+
+  - id: rc-05
+    type: recall
+    q: "Nennen Sie mindestens fünf Stufen einer Secure Coding Pipeline nach OWASP und erklären Sie kurz, was jeweils geprüft wird."
+    model: "Secret Scanning: Prüfen des Codes auf Passwörter, Private Keys usw. SCA (Software Composition Analysis): Prüfen der Komponenten, z. B. Bibliotheken, auf Schwachstellen. SAST (Static Application Security Test): statische Code-Analyse. IaC Scanning: Prüfen der Infrastructure-as-Code-Konfiguration. Container Scanning: Prüfen von Containern auf Schwachstellen. DAST (Dynamic Application Security Test): dynamische Analyse der laufenden Anwendung. Infrastructure Scanning: Prüfen der Infrastruktur, auf der der Code läuft. Compliance Check: Prüfen der Compliance von Code und Infrastruktur. Ziel: Sicherheit als integraler Bestandteil der Entwicklung und ein hohes Sicherheitsniveau durch Automatisierung."
+    checklist:
+      - "Secret Scanning"
+      - "SCA"
+      - "SAST"
+      - "IaC Scanning / Container Scanning"
+      - "DAST"
+      - "Infrastructure Scanning / Compliance Check"
+    explain_fa: "ترتیب منطقی است: اول ارزان‌ترین بررسی‌ها روی متن کد ([[secret-scanning]]، [[sca]]، [[sast]])، سپس پیکربندی و کانتینر، بعد آزمون برنامه‌ی در حال اجرا ([[dast]]) و در پایان زیرساخت و انطباق. هر مرحله‌ی شکست‌خورده خط لوله را متوقف می‌کند؛ این همان «هرچه زودتر، ارزان‌تر» است که خودکار شده."
+    group: pipeline
+    slide: 35

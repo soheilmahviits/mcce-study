@@ -1,0 +1,427 @@
+lesson: sms-ilv-01a
+course: sms
+title: "LV 1a – Software-Architekturen: Monolith, SOA und Microservices"
+source: "01_LV.pdf (SECIL-ILV 01 – Einführung SSOA), Folien 1–30; Vergleichsfolie 33 und LV 2 Folie 4"
+examLang: de
+
+terms:
+  - id: software-architektur
+    de: "die Softwarearchitektur, -en"
+    en: "software architecture"
+    fa: "معماری نرم‌افزار"
+    note_fa: "ساختار کلی یک سیستم نرم‌افزاری: از چه بخش‌هایی ساخته شده، این بخش‌ها چطور با هم حرف می‌زنند و چطور اجرا و منتشر می‌شوند."
+    slide: 4
+  - id: architekturmuster
+    de: "das Architekturmuster, -"
+    en: "architectural pattern / architectural style"
+    fa: "الگوی معماری"
+    note_fa: "در اسلاید: Architektur Pattern / Stile. یک راه‌حل کلی و بازاستفاده‌پذیر برای مسئله‌ای که در معماری نرم‌افزار در یک زمینه‌ی مشخص زیاد پیش می‌آید."
+    slide: 5
+  - id: monolith
+    de: "der Monolith, -en"
+    en: "monolith / monolithic architecture"
+    fa: "مونولیت (معماری یکپارچه)"
+    note_fa: "کل برنامه یک واحد اجرایی و یک بسته‌ی استقرار است (یک برنامه = یک آرتیفکت)؛ اغلب سیستم قدیمی، بزرگ و وابسته به یک فناوری."
+    slide: 7
+  - id: legacy-system
+    de: "das Legacy-System, -e"
+    en: "legacy system"
+    fa: "سیستم قدیمی (میراثی)"
+    note_fa: "سیستمی که سال‌ها پیش ساخته شده، هنوز برای کسب‌وکار حیاتی است، اما تغییردادنش سخت و پرهزینه است."
+    slide: 7
+  - id: lehman-gesetze
+    de: "das Gesetz der Softwareevolution, -e"
+    en: "Lehman's laws of software evolution"
+    fa: "قوانین تکامل نرم‌افزار (لمان و بلیدی)"
+    note_fa: "هشت قانون؛ چهار قانون منتخب اسلاید: Continuing Change، Increasing Complexity، Continuing Growth و Declining Quality."
+    slide: 10
+  - id: soa
+    de: "die serviceorientierte Architektur (SOA), -en"
+    en: "service-oriented architecture (SOA)"
+    fa: "معماری سرویس‌گرا"
+    note_fa: "یک سبک معماری، نه یک فناوری: قابلیت‌های توزیع‌شده‌ی سیستم‌های ناهمگون به شکل سرویس سازمان‌دهی و از راه شبکه استفاده می‌شوند."
+    slide: 12
+  - id: service
+    de: "der Service, -s"
+    en: "service"
+    fa: "سرویس"
+    note_fa: "پیاده‌سازی یک کارکرد کسب‌وکاری کاملاً تعریف‌شده که مصرف‌کننده‌ها از راه یک رابط تعریف‌شده صدا می‌زنند (Consumer / Producer)."
+    slide: 14
+  - id: lose-kopplung
+    de: "die lose Kopplung, -en"
+    en: "loose coupling"
+    fa: "اتصال سست (وابستگی کم)"
+    note_fa: "هدف معماری SOA و ویژگی مهم میکروسرویس‌ها: هر چه وابستگی بین سرویس‌ها کمتر باشد، تغییر و توسعه ساده‌تر است. نقطه‌ی مقابل: tight coupling."
+    slide: 15
+  - id: granularitaet
+    de: "die Granularität, -en"
+    en: "granularity (coarse-grained / fine-grained)"
+    fa: "دانه‌بندی (درشت‌دانه / ریزدانه)"
+    note_fa: "میزان پیچیدگی یک سرویس. درشت‌دانه: یک فرایند کامل سفارش. ریزدانه: عملیات ساده‌ی CRUD."
+    slide: 16
+  - id: service-contract
+    de: "der Servicevertrag (Contract), ¨-e"
+    en: "service contract"
+    fa: "قرارداد سرویس"
+    note_fa: "تعامل با سرویس را تعریف می‌کند و برای مصرف‌کننده الزام‌آور است: عملیات، مقادیر و پارامترهای مجاز، کیفیت سرویس (QoS) مثل زمان پاسخ، و محل سرویس."
+    slide: 17
+  - id: api
+    de: "die Programmierschnittstelle (API), -n"
+    en: "application programming interface (API)"
+    fa: "رابط برنامه‌نویسی کاربردی (API)"
+    note_fa: "قرارداد فنی که می‌گوید یک برنامه یا سرویس را چطور می‌توان صدا زد؛ در میکروسرویس‌ها کارکرد سرویس را بیرون می‌دهد، مثلاً با REST و GET/POST/PUT/DELETE."
+    slide: 29
+  - id: service-repository
+    de: "das Service-Repository, -s"
+    en: "service repository / service registry (SOA)"
+    fa: "مخزن سرویس"
+    note_fa: "«دفترچه‌ی تلفن» سرویس‌ها در SOA: تأمین‌کننده سرویس را ثبت می‌کند، مصرف‌کننده جست‌وجو می‌کند و قرارداد و نشانی endpoint را می‌گیرد."
+    slide: 18
+  - id: enterprise-service-bus
+    de: "der Enterprise Service Bus (ESB), -se"
+    en: "enterprise service bus (ESB)"
+    fa: "گذرگاه سرویس سازمانی"
+    note_fa: "میان‌افزار مرکزی SOA برای یکپارچه‌سازی: تبدیل مدل داده، پیام‌رسانی، مسیریابی، تبدیل پروتکل و گاهی ترکیب چند درخواست."
+    slide: 19
+  - id: web-service
+    de: "der Webservice, -s"
+    en: "web service"
+    fa: "وب‌سرویس"
+    note_fa: "سرویسی که از راه پروتکل‌های وب (مثلاً SOAP روی HTTP، توصیف‌شده با WSDL) در دسترس است. یکی از راه‌های پیاده‌سازی SOA است، اما خودش SOA نیست."
+    slide: 20
+  - id: microservice
+    de: "der Microservice, -s"
+    en: "microservice"
+    fa: "میکروسرویس"
+    note_fa: "طبق Fowler: برنامه به‌صورت مجموعه‌ای از سرویس‌های کوچک، هر کدام در فرایند خودش، با ارتباط سبک (اغلب HTTP)، حول توانمندی‌های کسب‌وکار و مستقل قابل استقرار. معماری کل: MSA."
+    slide: 23
+  - id: conways-law
+    de: "das Gesetz von Conway (Conway’s Law), –"
+    en: "Conway's law"
+    fa: "قانون کانوی"
+    note_fa: "سازمان‌ها سیستم‌هایی می‌سازند که ساختار ارتباطی خودشان را بازتاب می‌دهد؛ پس تیم‌ها باید حول کارکردهای کسب‌وکار چیده شوند."
+    slide: 24
+  - id: devops
+    de: "das DevOps, –"
+    en: "DevOps"
+    fa: "دِواپس"
+    note_fa: "یکی‌شدن توسعه (Development) و بهره‌برداری (Operations): تیم سازنده مسئول محصول در محیط عملیاتی هم هست («You build it, you run it»)."
+    slide: 24
+  - id: database-per-service
+    de: "die dezentralisierte Datenhaltung (Database per Service), –"
+    en: "database per service / decentralized data management"
+    fa: "پایگاه‌داده‌ی جدا برای هر سرویس"
+    note_fa: "هر میکروسرویس پایگاه‌داده‌ی خودش را دارد و مدیریت می‌کند («Share Nothing»)؛ وابستگی‌ها کم و توسعه سریع‌تر می‌شود."
+    slide: 28
+  - id: shared-database
+    de: "die gemeinsame Datenbank (Shared Database), -en"
+    en: "shared database"
+    fa: "پایگاه‌داده‌ی مشترک"
+    note_fa: "چند سرویس روی یک پایگاه‌داده کار می‌کنند («One Database fits all»)؛ در میکروسرویس‌ها نامطلوب است، چون اتصال سست را از بین می‌برد."
+    slide: 28
+
+questions:
+  - id: tf-01
+    type: tf
+    q: "Ein Architekturmuster ist laut Folien eine allgemeine, wiederverwendbare Lösung für ein häufig auftretendes Problem der Softwarearchitektur in einem bestimmten Kontext."
+    answer: true
+    explain_fa: "این همان تعریف اسلاید ۵ برای [[architekturmuster]] است. سه سبک معماری این درس، یعنی [[monolith]]، [[soa]] و [[microservice]]، هر کدام چنین الگوی کلی‌ای هستند و به یک فناوری خاص بسته نیستند."
+    slide: 5
+
+  - id: tf-02
+    type: tf
+    q: "Monolithische Systeme zeichnen sich laut Folien typischerweise durch einen hohen Grad an Automatisierung bei Build, Test und Deployment aus."
+    answer: false
+    correction: "Laut Folien haben monolithische Systeme oftmals einen geringen Grad an Automatisierung; sie sind meist Legacy-Systeme, umfangreich und technologieabhängig."
+    explain_fa: "اسلاید ۷ در فهرست ویژگی‌های [[monolith]] صریحاً «درجه‌ی پایین خودکارسازی» را آورده است. در مقابل، اسلاید ۲۵ «Infrastructure Automation» یعنی خط لوله‌ی ساخت خودکار، CI/CD و آزمون خودکار را از ویژگی‌های [[microservice]] می‌داند."
+    why_tempting_fa: "استقرار یک مونولیت ساده است، چون فقط یک فایل منتشر می‌شود؛ آدم از «ساده» به «خودکار» می‌رسد. اما ساده‌بودن استقرار با خودکاربودن آن یکی نیست."
+    group: monolith
+    slide: 7
+
+  - id: tf-03
+    type: tf
+    q: "Ein Vorteil des Monolithen ist laut Folien das einfache Deployment, zum Beispiel lediglich einer einzigen .war-Datei."
+    answer: true
+    explain_fa: "در [[monolith]] کل برنامه یک بسته است؛ در جاوا مثلاً یک فایل `.war` که روی سرور برنامه قرار می‌گیرد. اسلاید ۹ این را در کنار «شروع ساده‌ی توسعه» و «آزمون سرتاسری ساده‌تر» از مزایا می‌شمارد."
+    group: monolith
+    slide: 9
+
+  - id: tf-04
+    type: tf
+    q: "„All-or-nothing Deployments“ werden in den Folien als Vorteil monolithischer Architekturen genannt, weil immer eine konsistente Gesamtversion ausgeliefert wird."
+    answer: false
+    correction: "„All-or-nothing Deployments“ sind laut Folien ein Nachteil des Monolithen: Auch für eine kleine Änderung muss die gesamte Anwendung neu ausgeliefert werden."
+    explain_fa: "در [[monolith]] اگر فقط یک خط کد در بخش پرداخت عوض شود، کل برنامه باید دوباره ساخته، آزموده و منتشر شود. اسلاید ۹ این را کنار «تعداد زیاد توسعه‌دهنده روی یک محصول» و «مقیاس‌پذیری و توسعه‌پذیری» از معایب آورده است."
+    why_tempting_fa: "«یک نسخه‌ی یکپارچه» واقعاً ثبات به نظر می‌رسد و با مزیت «استقرار ساده» هم قاطی می‌شود؛ اما اسلاید آن را در ستون معایب گذاشته است."
+    group: monolith
+    slide: 9
+
+  - id: tf-05
+    type: tf
+    q: "Debugging, Monitoring und End-to-End-Tests sind bei einem Monolithen laut Folien einfacher durchzuführen."
+    answer: true
+    explain_fa: "در [[monolith]] همه‌ی کد در یک فرایند اجرا می‌شود: یک فایل لاگ، یک دیباگر و یک برنامه برای آزمون سرتاسری. در [[microservice]] یک درخواست از چند سرویس و شبکه عبور می‌کند؛ برای همین اسلاید ۲۷ «End-to-End Testing?» و «Logging & Monitoring» را از چالش‌ها می‌شمارد."
+    group: monolith
+    slide: 9
+
+  - id: tf-06
+    type: tf
+    q: "Zu den von Lehman und Belady formulierten Gesetzen der Softwareevolution gehört „Declining Complexity“: Software wird mit der Zeit einfacher."
+    answer: false
+    correction: "Lehman und Belady nennen u. a. „Increasing Complexity“; weitere ausgewählte Gesetze sind Continuing Change, Continuing Growth und Declining Quality."
+    explain_fa: "طبق [[lehman-gesetze]]، نرم‌افزاری که استفاده می‌شود باید مدام تغییر کند و رشد کند، و اگر کسی برای کنترلش کار نکند، پیچیدگی‌اش زیاد و کیفیتش کم می‌شود. این توضیح می‌دهد چرا [[monolith]] با گذشت زمان مشکل‌ساز می‌شود."
+    why_tempting_fa: "در کنار «Declining Quality» یک قانون «Declining» دیگر هم معقول به نظر می‌رسد؛ اما پیچیدگی رو به افزایش است، نه کاهش."
+    slide: 10
+
+  - id: tf-07
+    type: tf
+    q: "SOA ist laut Folien ein Architekturstil und keine Technologie; Web Services sind nicht gleichbedeutend mit SOA."
+    answer: true
+    explain_fa: "اسلاید ۱۲ این را با دو نامساوی نوشته است: «Architekturstil != Technologie» و «Web Services != SOA». [[web-service]] فقط یک راه فنی برای پیاده‌سازی سرویس‌هاست؛ [[soa]] یک شیوه‌ی سازمان‌دهی است که با فناوری‌های دیگر هم شدنی است."
+    group: soa
+    slide: 12
+
+  - id: tf-08
+    type: tf
+    q: "SOA setzt voraus, dass alle beteiligten Systeme mit derselben Technologie und vom selben Anbieter umgesetzt werden."
+    answer: false
+    correction: "SOA ist unabhängig von Technologie und Anbietern; sie integriert heterogene sowie neue und alte Systeme und Services."
+    explain_fa: "اسلایدهای ۱۲ و ۱۳ «سیستم‌های ناهمگون» و «مستقل از فناوری و فروشنده» را از ویژگی‌های [[soa]] می‌دانند. هدف اصلی SOA دقیقاً یکپارچه‌کردن سیستم‌های قدیمی و جدید با فناوری‌های مختلف است؛ ابزار این کار [[enterprise-service-bus]] است."
+    why_tempting_fa: "در عمل پروژه‌های SOA اغلب با محصولات یک فروشنده‌ی بزرگ اجرا می‌شدند؛ اما این انتخاب پیاده‌سازی است، نه پیش‌شرط سبک معماری."
+    group: soa
+    slide: 13
+
+  - id: tf-09
+    type: tf
+    q: "Loose Coupling ist ein Architekturziel von SOA: Je weniger Abhängigkeiten zwischen Services bestehen, desto einfacher sind Veränderungen und Erweiterungen."
+    answer: true
+    explain_fa: "اسلاید ۱۵ [[lose-kopplung]] را «میزان وابستگی سرویس‌ها به یکدیگر» تعریف می‌کند. اگر سرویس A فقط قرارداد سرویس B را بشناسد و نه جزئیات داخلی‌اش را، B را می‌توان عوض کرد بی‌آنکه A بشکند."
+    group: soa
+    slide: 15
+
+  - id: tf-10
+    type: tf
+    q: "Ein Service, der einen vollständigen Bestellprozess abbildet, ist laut Folien ein Beispiel für einen fine-grained Service."
+    answer: false
+    correction: "Ein Service, der einen Bestellprozess abbildet, ist coarse-grained; fine-grained Services sind z. B. einfache CRUD-Operationen."
+    explain_fa: "طبق اسلاید ۱۶، [[granularitaet]] پیچیدگی سرویس را نشان می‌دهد. درشت‌دانه یعنی پیچیده با ساختار داده‌ی بزرگ، مثل کل فرایند سفارش. ریزدانه یعنی ساده با داده‌ی کم و درخواست و پاسخ کوتاه، مثل ساختن، خواندن، به‌روزرسانی و حذف یک رکورد."
+    why_tempting_fa: "«دقیق و جزئی» یک فرایند کامل را هم توصیف می‌کند؛ اما grain به اندازه‌ی دانه اشاره دارد: دانه‌ی درشت یعنی کار بزرگ."
+    slide: 16
+
+  - id: tf-11
+    type: tf
+    q: "In SOA ist der Contract für den Consumer bindend und legt u. a. erlaubte Operationen, Parameter und QoS-Eigenschaften wie die Response Time fest."
+    answer: true
+    explain_fa: "طبق اسلاید ۱۷، [[service-contract]] تعامل با سرویس را تعریف می‌کند و مصرف‌کننده «حق انتخاب ندارد». علاوه بر عملیات و پارامترها، کیفیت سرویس (QoS) و محل سرویس هم در قرارداد می‌آید."
+    group: soa-elemente
+    slide: 17
+
+  - id: tf-12
+    type: tf
+    q: "In SOA enthält das Interface eines Services die Geschäftslogik, während die Implementation lediglich den Aufruf ermöglicht."
+    answer: false
+    correction: "Das Interface versteckt die Implementierung und ermöglicht den Aufruf; die Implementation enthält die Geschäftslogik und die Daten."
+    explain_fa: "در درخت عناصر SOA (اسلایدهای ۱۳ و ۱۷)، [[service]] سه بخش دارد: قرارداد، رابط و پیاده‌سازی. رابط مثل پیشخوان یک اداره است: درخواست را می‌گیرد و پشت صحنه را پنهان می‌کند. منطق کسب‌وکار و داده زیر شاخه‌ی Implementation قرار دارند."
+    why_tempting_fa: "نقش‌ها عمداً جابه‌جا شده‌اند؛ هر دو جمله‌ی اصلی در اسلاید هست، فقط به بخش اشتباه نسبت داده شده‌اند."
+    group: soa-elemente
+    slide: 17
+
+  - id: tf-13
+    type: tf
+    q: "Im Service Repository registrieren Service Provider ihre Services, und Service Consumer suchen dort nach passenden Services – ähnlich wie in einem Telefonbuch."
+    answer: true
+    explain_fa: "طبق اسلاید ۱۸، [[service-repository]] مشخص می‌کند چه سرویس‌هایی هست و کجا هستند. اگر سرویس مناسبی پیدا شود، مصرف‌کننده قرارداد و نشانی endpoint را می‌گیرد. همین ایده در میکروسرویس‌ها به شکل Service Registry و [[service-discovery]] برمی‌گردد."
+    group: soa-elemente
+    slide: 18
+
+  - id: tf-14
+    type: tf
+    q: "Ein ESB ist eine zentrale Middleware-Komponente, die u. a. Datenmodelle transformiert, Nachrichten routet und Kommunikationsprotokolle konvertiert."
+    answer: true
+    explain_fa: "اسلاید ۱۹: [[enterprise-service-bus]] یک جزء نرم‌افزاری مرکزی است که برنامه‌ها را یکپارچه می‌کند، مدل‌های داده را تبدیل می‌کند، اتصال و پیام‌رسانی را مدیریت می‌کند، مسیریابی و تبدیل پروتکل انجام می‌دهد و گاهی چند درخواست را ترکیب می‌کند."
+    group: soa-elemente
+    slide: 19
+
+  - id: tf-15
+    type: tf
+    q: "Die Spezifikationen rund um Web Services (WS-*) werden laut Folien hauptsächlich von der IETF und der ISO vorangetrieben."
+    answer: false
+    correction: "Laut Folien sind die zwei treibenden Organisationen hinter den WS-*-Spezifikationen das W3C und OASIS."
+    explain_fa: "اسلاید ۲۰ پشته‌ی [[web-service]] را نشان می‌دهد (SOAP، WSDL، XML و پروتکل‌های انتقال مثل HTTP) و دو سازمان پیش‌برنده را نام می‌برد: W3C و OASIS. تعریف SOA در اسلاید ۱۲ هم از OASIS است."
+    why_tempting_fa: "IETF و ISO هم استانداردهای مشهور اینترنت و فناوری را می‌نویسند (مثلاً HTTP از IETF)، پس نامشان آشنا و معقول به نظر می‌رسد."
+    slide: 20
+
+  - id: tf-16
+    type: tf
+    q: "Nach Fowler läuft jeder Microservice in einem eigenen Prozess und kommuniziert über leichtgewichtige Mechanismen, häufig eine HTTP-Ressourcen-API."
+    answer: true
+    explain_fa: "این بخش اول تعریف Fowler در اسلاید ۲۳ است. [[microservice]] یک کتابخانه یا ماژول داخل یک برنامه‌ی بزرگ نیست، بلکه فرایند مستقلی است که فقط از راه شبکه و یک [[api]] با بقیه حرف می‌زند."
+    group: msa-definition
+    slide: 23
+
+  - id: tf-17
+    type: tf
+    q: "Nach Fowler müssen alle Microservices einer Anwendung in derselben Programmiersprache geschrieben sein und dieselbe Datenspeichertechnologie verwenden."
+    answer: false
+    correction: "Nach Fowler können Microservices in unterschiedlichen Programmiersprachen geschrieben sein und unterschiedliche Datenspeichertechnologien verwenden; es gibt nur ein Minimum an zentralem Management."
+    explain_fa: "بخش دوم تعریف اسلاید ۲۳ دقیقاً برعکس است. اسلاید ۲۲ هم «زبان‌مستقل‌بودن» را از اهداف معماری می‌داند (C#، Python، Java) و اسلاید ۲۵ آن را Decentralized Governance می‌نامد: ابزار درست برای کار درست."
+    why_tempting_fa: "در شرکت‌های واقعی اغلب یک زبان استاندارد انتخاب می‌شود تا نگه‌داری ساده بماند؛ اما این تصمیم سازمانی است، نه بخشی از تعریف میکروسرویس."
+    group: msa-definition
+    slide: 23
+
+  - id: tf-18
+    type: tf
+    q: "Das Prinzip „You build it, you run it“ bedeutet, dass das Entwicklerteam auch im Produktivbetrieb für sein Produkt zuständig ist; die Folien verweisen dabei auf DevOps."
+    answer: true
+    explain_fa: "اسلاید ۲۴ زیر عنوان «Produkte keine Projekte» می‌گوید تیم سازنده مسئول محصول در محیط عملیاتی هم هست و نتیجه می‌گیرد: [[devops]]. پروژه پایان دارد، اما محصول چرخه‌ی عمر دارد."
+    group: msa-merkmale
+    slide: 24
+
+  - id: tf-19
+    type: tf
+    q: "Statt auf „Smart endpoints“ setzen Microservices auf einen intelligenten ESB, der die Logik der Kommunikation zentral übernimmt."
+    answer: false
+    correction: "Microservices setzen auf „Smart endpoints“: Die Logik liegt in den Services, die Kommunikation erfolgt über einfache Protokolle und Message Queues; ein zentraler ESB wird als Problem gesehen."
+    explain_fa: "اسلاید ۲۴ زیر «Smart endpoints» می‌پرسد «مشکل ESB چیست؟» و پاسخ می‌دهد: پروتکل‌های ساده و صف پیام. در [[soa]]، [[enterprise-service-bus]] منطق زیادی (تبدیل، مسیریابی، ترکیب) دارد و خودش گلوگاه و نقطه‌ی وابستگی مرکزی می‌شود."
+    why_tempting_fa: "ESB در SOA واقعاً هسته‌ی ارتباط است و میکروسرویس‌ها هم از SOA آمده‌اند؛ پس آدم فکر می‌کند ESB را به ارث برده‌اند. اما میکروسرویس‌ها عمداً آن را کنار گذاشته‌اند."
+    group: msa-merkmale
+    slide: 24
+
+  - id: tf-20
+    type: tf
+    q: "Unter „Decentralized Governance“ versteht man bei Microservices, dass es keine Vorgaben zu Technologien und Sprachen gibt; Ansatz: das richtige Tool für den richtigen Job."
+    answer: true
+    explain_fa: "اسلاید ۲۵: هیچ الزام مرکزی برای فناوری و زبان نیست و هر تیم مسئول محصول خودش است. هزینه‌اش این است که سازمان باید قواعد مشترک حداقلی (Governance در اسلاید ۲۷) را جای دیگری تعریف کند."
+    group: msa-merkmale
+    slide: 25
+
+  - id: tf-21
+    type: tf
+    q: "Kommunizieren 10 Microservices alle direkt miteinander, ergeben sich nach der Formel aus den Folien 90 Kommunikationswege."
+    answer: false
+    correction: "Nach der Formel n·(n−1)/2 ergeben sich bei 10 Services 10·9/2 = 45 Kommunikationswege."
+    explain_fa: "اسلاید ۲۷ در چالش «Integration und Kommunikation» فرمول `(n*(n-1))/2` را آورده است. هر سرویس با n−1 سرویس دیگر مسیر دارد، اما هر مسیر بین دو سرویس دو بار شمرده می‌شود، پس بر ۲ تقسیم می‌کنیم: ۱۰ × ۹ ÷ ۲ = ۴۵."
+    why_tempting_fa: "۹۰ همان n·(n−1) بدون تقسیم بر ۲ است؛ یعنی مسیر A به B و B به A دو بار شمرده شده‌اند."
+    slide: 27
+
+  - id: tf-22
+    type: tf
+    q: "Laut Folien sollte jeder Microservice seine eigene Datenbank verwalten („Share Nothing“); diese Vorgehensweise reduziert Abhängigkeiten und beschleunigt die Entwicklung."
+    answer: true
+    explain_fa: "این [[database-per-service]] در اسلاید ۲۸ است. اگر سرویس‌ها جدول مشترک داشته باشند ([[shared-database]])، تغییر یک ستون توسط یک تیم ممکن است سرویس تیم دیگر را بشکند؛ یعنی [[lose-kopplung]] از بین می‌رود."
+    group: daten
+    slide: 28
+
+  - id: tf-23
+    type: tf
+    q: "Ein API Gateway ist laut Folien nur einer von mehreren gleichwertigen Zugangswegen; Clients sprechen parallel dazu meist direkt mit den Microservices."
+    answer: false
+    correction: "Ein API Gateway stellt laut Folien den einzigen Kommunikationskanal dar; es können aber mehrere API Gateways verwendet werden, z. B. für Web Clients und für Third-Party-Zugriffe."
+    explain_fa: "اسلاید ۲۹: [[api-gateway]] کارکرد یک یا چند میکروسرویس را بیرون می‌دهد و تنها کانال ارتباطی است. یعنی کلاینت بیرونی مستقیم به سرویس‌ها وصل نمی‌شود. اما می‌توان برای گروه‌های مختلف کلاینت چند دروازه داشت."
+    why_tempting_fa: "جمله‌ی «چند API Gateway ممکن است» در همان اسلاید هست و آدم آن را با «چند راه دسترسی» اشتباه می‌گیرد؛ اما هر کلاینت همچنان فقط از راه یک دروازه وارد می‌شود."
+    group: tools
+    slide: 29
+
+  - id: tf-24
+    type: tf
+    q: "Als Mittel für Fault Tolerance nennen die Folien das Circuit-Breaker-Pattern, z. B. mit Netflix Hystrix oder resilience4j."
+    answer: true
+    explain_fa: "جدول اسلاید ۳۰ برای هر مسئله یک ابزار می‌گذارد؛ برای تحمل خطا [[circuit-breaker]]. این الگو در درس بعدی (اسلاید ۶۰) با جزئیات می‌آید: بعد از رسیدن به یک نرخ خطا، درخواست‌ها برای مدتی رد می‌شوند تا سرویس خراب کل سیستم را پایین نکشد."
+    group: tools
+    slide: 30
+
+  - id: tf-25
+    type: tf
+    q: "Für schnelle Deployments nennt die Tool-Übersicht eine Container-Management-Plattform wie Kubernetes, für die Skalierung dagegen die Containerisierung mit Docker."
+    answer: false
+    correction: "Für schnelle Deployments nennt die Tool-Übersicht die Containerisierung (z. B. Docker), für die Skalierung eine Container-Management-Plattform (z. B. Kubernetes)."
+    explain_fa: "[[container]] برنامه را با همه‌ی وابستگی‌هایش در یک ایمیج بسته‌بندی می‌کند، پس انتشار سریع می‌شود. اما اجرای ده‌ها نمونه روی چند سرور و [[scale-out]] خودکار کار پلتفرم مدیریت کانتینر مثل Kubernetes است."
+    why_tempting_fa: "هر دو ابزار در یک جدول و پشت سر هم آمده‌اند و Kubernetes هم در استقرار نقش دارد؛ جابه‌جایی ردیف‌ها به‌راحتی اتفاق می‌افتد."
+    group: tools
+    slide: 30
+
+  - id: tf-26
+    type: tf
+    q: "In der Gegenüberstellung der Folien gilt für den Monolithen: Eine Anwendung entspricht einem Artefakt."
+    answer: true
+    explain_fa: "اسلاید ۳۳ و تکرار آن در LV 2 (اسلاید ۴) [[monolith]] را این‌طور خلاصه می‌کنند: یک برنامه = یک آرتیفکت، وابسته به فناوری، وابستگی زیاد اجزا به هم، اغلب سیستم قدیمی."
+    group: vergleich
+    slide: 33
+
+  - id: tf-27
+    type: tf
+    q: "In der Gegenüberstellung der Folien ist eine Middleware wie ein ESB, die die Kommunikation ermöglicht, ein Kennzeichen der Microservice-Architektur."
+    answer: false
+    correction: "Die Kommunikation über eine Middleware wie einen ESB ist ein Kennzeichen der SOA; die Microservice-Architektur verwendet einfache Protokolle."
+    explain_fa: "در جدول مقایسه‌ی اسلاید ۳۳، «Middleware ermöglicht Kommunikation (zB ESB)» در ستون [[soa]] است و «Verwendung von einfachen Protokollen» در ستون MSA. این همان تفاوت «smart pipes» در SOA با «smart endpoints» در [[microservice]] است."
+    why_tempting_fa: "هر دو سبک از سرویس ساخته شده‌اند و [[lose-kopplung]] دارند، پس مرزشان مبهم به نظر می‌رسد؛ نقش ESB مهم‌ترین نشانه‌ی تفاوت است."
+    group: vergleich
+    slide: 33
+
+  - id: rc-01
+    type: recall
+    q: "Nennen Sie je drei Vor- und Nachteile einer monolithischen Architektur."
+    model: "Vorteile: Am Beginn einfach zu entwickeln; einfaches Deployment (z. B. lediglich eine .war-Datei); Abhängigkeiten sind ggf. einfacher zu handhaben; einfacheres Debugging und Monitoring; einfachere End-to-End-Tests. Nachteile: Viele Entwickler:innen arbeiten an einem Produkt; „All-or-nothing Deployments“ – jede Änderung erfordert ein Deployment der ganzen Anwendung; eingeschränkte Skalierbarkeit und Erweiterbarkeit; Abhängigkeit von der eingesetzten Technologie; hohe Komplexität und oftmals geringer Automatisierungsgrad, was die Time-to-Market verlängert."
+    checklist:
+      - "Vorteil: am Beginn einfach zu entwickeln"
+      - "Vorteil: einfaches Deployment, ein Artefakt (.war)"
+      - "Vorteil: einfacheres Debugging, Monitoring, End-to-End-Tests"
+      - "Nachteil: viele Entwickler:innen an einem Produkt"
+      - "Nachteil: All-or-nothing Deployments"
+      - "Nachteil: Skalierbarkeit, Erweiterbarkeit, Technologieabhängigkeit"
+    explain_fa: "مزایای [[monolith]] همه از «یک چیز بودن» می‌آیند: یک کد، یک فرایند، یک فایل. معایبش هم از همان‌جا می‌آیند، اما وقتی سیستم و تیم بزرگ می‌شوند: همه منتظر هم می‌مانند، هر تغییر کل سیستم را منتشر می‌کند و نمی‌توان فقط بخش پرترافیک را بزرگ کرد. اسلاید «سریع مقیاس‌پذیر؟» را عمداً به بحث گذاشته است: کل مونولیت را می‌توان چند بار اجرا کرد، اما نه فقط یک بخش آن را."
+    group: monolith
+    slide: 9
+
+  - id: rc-02
+    type: recall
+    q: "Beschreiben Sie die wesentlichen Elemente einer SOA."
+    model: "Eine SOA besteht aus Application Frontends, Services, einem Service Repository und einem Service Bus. Ein Service repräsentiert eine Geschäftsfunktion und wird von Consumern über eine definierte Schnittstelle genutzt; er besteht aus Contract (bindende Beschreibung der Interaktion: Operationen, Parameter, QoS, Ort), Interface (versteckt die Implementierung, ermöglicht den Aufruf) und Implementation (Geschäftslogik und Daten). Im Service Repository registrieren Provider ihre Services, Consumer suchen dort danach und erhalten Contract und Endpoint-Adresse (wie ein Telefonbuch). Der Service Bus (ESB) ist die zentrale Middleware für die Integration heterogener, neuer und alter Systeme und übernimmt Routing, Protokollkonvertierung und Datentransformation."
+    checklist:
+      - "Application Frontend, Service, Service Repository, Service Bus"
+      - "Service = Geschäftsfunktion, Consumer/Producer, definierte Schnittstelle"
+      - "Contract, Interface, Implementation (Geschäftslogik + Daten)"
+      - "Repository: Provider registrieren, Consumer suchen (Telefonbuch)"
+      - "ESB: Middleware, Integration, Transformation, Routing"
+    explain_fa: "درخت اسلاید ۱۳ را از بالا به پایین به خاطر بسپار: زیر [[soa]] چهار شاخه (Application frontend، Service، Service repository، Service bus)، زیر [[service]] سه شاخه (Contract، Implementation، Interface) و زیر Implementation دو برگ (Business logic، Data). اسلایدهای ۱۴ تا ۱۹ هر بار با یک ستاره یکی از این شاخه‌ها را توضیح می‌دهند."
+    group: soa-elemente
+    slide: 13
+
+  - id: rc-03
+    type: recall
+    q: "Was versteht man unter Microservices? Geben Sie die Definition nach Fowler wieder und nennen Sie vier Charakteristiken."
+    model: "Nach Fowler ist der Microservice-Architekturstil ein Ansatz, eine einzelne Anwendung als Menge kleiner Services zu entwickeln, die jeweils in einem eigenen Prozess laufen und über leichtgewichtige Mechanismen (oft eine HTTP-Ressourcen-API) kommunizieren. Die Services sind um Geschäftsfähigkeiten herum gebaut und durch vollständig automatisierte Deployment-Mechanismen unabhängig deploybar; es gibt nur ein Minimum an zentralem Management, und die Services können in unterschiedlichen Sprachen geschrieben sein und unterschiedliche Datenspeicher nutzen. Charakteristiken: Aufteilung durch Services (unabhängig austauschbar, sprachunabhängig), Ausrichtung an Geschäftsfunktionen (Conway's Law), Produkte statt Projekte („You build it, you run it“, DevOps), Smart endpoints mit einfachen Protokollen, Decentralized Governance, Decentralized Data Management, Infrastructure Automation (CI/CD, IaC) und Design for Failure (Monitoring, Logging)."
+    checklist:
+      - "kleine Services, eigener Prozess, leichtgewichtige Kommunikation (HTTP)"
+      - "um Geschäftsfähigkeiten gebaut, unabhängig deploybar, automatisiert"
+      - "minimales zentrales Management, verschiedene Sprachen und Datenspeicher"
+      - "mindestens vier Charakteristiken, z. B. Smart endpoints, Decentralized Data"
+    explain_fa: "تعریف [[microservice]] را با پنج کلیدواژه حفظ کن: کوچک، فرایند جدا، ارتباط سبک، حول کسب‌وکار، استقرار مستقل. هشت ویژگی اسلایدهای ۲۴ و ۲۵ در واقع همین تعریف را باز می‌کنند؛ مثلاً «استقرار مستقل» بدون Infrastructure Automation عملی نیست و «حول کسب‌وکار» همان [[conways-law]] است."
+    group: msa-definition
+    slide: 23
+
+  - id: rc-04
+    type: recall
+    q: "Vergleichen Sie Monolith, SOA und Microservice-Architektur anhand von mindestens drei Kriterien."
+    model: "Aufbau: Der Monolith ist eine Anwendung = ein Artefakt; SOA besteht aus Services; MSA teilt die Komponenten in einzelne, kleine Services auf, die jeweils eine konkrete Geschäftsfunktion umfassen. Technologie: Der Monolith ist (oftmals) technologieabhängig; SOA ist technologieunabhängig und integriert heterogene Systeme; MSA ist sprachunabhängig. Kopplung und Kommunikation: Beim Monolithen bestehen große Abhängigkeiten der Komponenten untereinander; SOA setzt auf Loose Coupling und eine Middleware wie den ESB; MSA verwendet einfache Protokolle. Daten: Monolith und klassische SOA nutzen meist gemeinsame Datenbanken; MSA setzt auf dezentralisierte Datenhaltung. Weitere MSA-Merkmale: Feature Teams, unabhängig austauschbar, skalierbar, robust gegen Fehler. Der Monolith ist meistens ein Legacy-System; SOA betont Governance (Prozesse, Standards)."
+    checklist:
+      - "Aufbau: ein Artefakt / Services / kleine Services je Geschäftsfunktion"
+      - "Technologie: abhängig / unabhängig, heterogen / sprachunabhängig"
+      - "Kommunikation: intern / ESB-Middleware / einfache Protokolle"
+      - "Daten: zentral / dezentralisierte Datenhaltung bei MSA"
+    explain_fa: "این همان هدف یادگیری آخر اسلاید ۲ است و جدول اسلاید ۳۳ (و اسلاید ۴ در LV 2) پاسخ مستقیمش است. ترفند حفظ کردن: تصویرهای همان اسلاید؛ یک قطعه‌ی بزرگ (مونولیت)، چند قطعه که با یک میله‌ی افقی (ESB) به هم وصل‌اند (SOA) و شکل‌های کوچک و مستقل بدون میله‌ی مرکزی (MSA). درباره‌ی داده: اسلایدها برای SOA چیزی صریح نمی‌گویند؛ «پایگاه‌داده‌ی مشترک» در SOA یک برداشت رایج است."
+    group: vergleich
+    slide: 33
+
+  - id: rc-05
+    type: recall
+    q: "Nennen Sie fünf Aspekte bzw. Herausforderungen, die beim Einsatz von Microservices beachtet werden müssen."
+    model: "Dependency Management und Versionierung; Kontext des Services – wie „micro“ sind die Microservices?; Aufstellung des Teams; Datenmanagement und Datenhaltung (serviceübergreifende Transaktionen); Automatisierung (Testing, Deployment, horizontale Skalierung); Integration und Kommunikation (APIs, n·(n−1)/2 Kommunikationswege, Netzwerklast); Security, Authentifizierung und Autorisierung; End-to-End-Testing; Logging und Monitoring; Governance (Regeln, Standards)."
+    checklist:
+      - "Dependency Management / Versionierung"
+      - "Größe bzw. Kontext des Services, Aufstellung des Teams"
+      - "Datenhaltung, serviceübergreifende Transaktionen"
+      - "Kommunikation: APIs, n·(n−1)/2 Wege, Netzwerklast"
+      - "Security, Testing, Logging & Monitoring, Governance"
+    explain_fa: "اسلاید ۲۷ ده چالش را دور یک مغز چیده است. یک راه به خاطر سپردن: هر چیزی که در [[monolith]] «مجانی» بود، در [[microservice]] کار می‌خواهد؛ تراکنش (حالا بین چند پایگاه‌داده)، فراخوانی تابع (حالا از راه شبکه)، آزمون و لاگ (حالا در چند فرایند) و امنیت (حالا در هر سرویس و هر مسیر ارتباطی)."
+    slide: 27
