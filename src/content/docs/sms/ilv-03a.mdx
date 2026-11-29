@@ -91,7 +91,7 @@ import { T, De, Explain, Quiz, TermTable, LessonHeader } from '~/components/less
 
 ### ۳.۱ مرور: اهداف امنیتی (<bdi>Folien 1–2</bdi>)
 
-اسلاید ۲ تکرار اهداف <T id="cia-triade" short /> از جلسه‌ی قبل است. فقط دو نکته‌اش را برای این درس به خاطر بسپار، چون بعداً دوباره لازم می‌شوند: مثال اسلاید برای محرمانگی، رمزکردن ترافیک شبکه با <bdi>TLS</bdi> است، و مثال آن برای یکپارچگی، <T id="hashfunktion" short /> یا <bdi>MAC</bdi>. هر دو در <bdi>PKI</bdi> و در امتیازدهی <bdi>CVSS</bdi> دوباره ظاهر می‌شوند.
+اسلاید ۲ تکرار اهداف <T id="cia-triade" short /> از جلسه‌ی قبل است. فقط دو نکته‌اش را برای این درس به خاطر بسپار، چون بعداً دوباره لازم می‌شوند: مثال اسلاید برای محرمانگی، رمزکردن ترافیک شبکه با <bdi>TLS</bdi> است، و مثال آن برای یکپارچگی، <T id="hashfunktion" short /> یا <bdi>MAC</bdi>. درهم‌سازی و رمزنگاری بعداً در اجزای <bdi>PKI</bdi> (اسلاید ۵) دوباره می‌آیند، و خود هدف‌های محرمانگی، یکپارچگی و دسترس‌پذیری در امتیازدهی <bdi>CVSS</bdi> (اسلاید ۲۸) به‌صورت <bdi>C</bdi>، <bdi>I</bdi> و <bdi>A</bdi> ظاهر می‌شوند.
 
 ### ۳.۲ اعتماد در سیستم‌های توزیع‌شده (<bdi>Folien 3–5</bdi>)
 
@@ -175,6 +175,8 @@ ISRG Root X1              ← مرجع ریشه (Root CA)
 
 <De slide="10">CA erstellt jeweils ein Zertifikat aus, welches mit Ihrem Private Key signiert wird.</De>
 
+(اسلاید دستوری غلط نوشته؛ شکل درست: «<bdi>Die CA stellt jeweils ein Zertifikat aus, das mit ihrem (= dem der CA) Private Key signiert wird</bdi>». «<bdi>Ihrem</bdi>» با <bdi>I</bdi> بزرگ در اینجا یعنی کلید خود <bdi>CA</bdi>، نه کلید متقاضی.)
+
 در نمودار اسلاید، کلید قرمز «<bdi>CA Private Key</bdi>» فقط نزد مرجع است و کلید سبز «<bdi>CA Public Key</bdi>» نزد همه، یعنی هم <bdi>Alice</bdi> و هم <bdi>Bob</bdi>.
 
 **برای امتحان:** ترتیب هشت مرحله و به‌خصوص این دو جمله را حفظ کن: «<bdi>CA</bdi> با کلید خصوصی خودش امضا می‌کند» و «بررسی با کلید عمومی <bdi>CA</bdi> انجام می‌شود». رایج‌ترین گزینه‌ی غلط این است که کلید را جابه‌جا کند یا بگوید کلید خصوصی متقاضی در گواهی است.
@@ -201,7 +203,7 @@ ISRG Root X1              ← مرجع ریشه (Root CA)
 - **مالکیت** (<bdi>Besitz</bdi>): چیزی که داری، مثلاً کارت هوشمند یا گوشی.
 - **ویژگی** (<bdi>Eigenschaft</bdi>): چیزی که هستی، مثلاً اثر انگشت.
 
-ترکیب چند مدرک هم ممکن است: احراز هویت دوعاملی یا <T id="mfa" short />، مثلاً کارت اعتباری و <bdi>PIN</bdi>. نکته‌ی ظریف: دو مدرک از **یک** نوع، مثلاً رمز عبور و سؤال امنیتی، هر دو دانش‌اند و دوعاملی واقعی نیستند.
+ترکیب چند مدرک هم ممکن است: احراز هویت دوعاملی یا <T id="mfa" short />، مثلاً کارت اعتباری و <bdi>PIN</bdi>. نکته‌ی ظریف (دانش عمومی، فراتر از اسلاید): دو مدرک از **یک** نوع، مثلاً رمز عبور و سؤال امنیتی، هر دو دانش‌اند و دوعاملی واقعی نیستند.
 
 <De slide="12">Stellt sicher, dass der Benutzer, System oder Komponente der ist, für den er sich ausgibt.</De>
 
@@ -288,7 +290,7 @@ ISRG Root X1              ← مرجع ریشه (Root CA)
 **یک نمونه‌ی تازه: <bdi>PHP2Shell</bdi> (اسلایدهای ۲۰ تا ۲۴).** اسلایدها گزارشی از <bdi>Wiz Research</bdi> را نشان می‌دهند:
 
 - **جدول زمانی افشا (اسلاید ۲۱):** ۱۹ اوت ۲۰۲۶ کشف نخستین آسیب‌پذیری <bdi>PHP</bdi> با کمک ابزارها و مدل‌های هوش مصنوعی؛ ۲۰ و ۲۱ اوت تأیید اجرای کد از راه دور بدون احراز هویت روی <bdi>Drupal</bdi> و <bdi>WordPress</bdi>؛ ۲۴ اوت گزارش به تیم امنیت <bdi>PHP</bdi>؛ ۲۱ سپتامبر پذیرش و شروع ساخت وصله‌ی هماهنگ؛ ۲۱ اکتبر انتشار نسخه‌های وصله‌شده و **در همان روز** افشای عمومی. این همان افشای هماهنگ (<bdi>Coordinated Disclosure</bdi>) است: افشا هم‌زمان با در دسترس بودن وصله، تا <bdi>Vulnerable period</bdi> اسلاید ۱۷ تا حد ممکن کوتاه شود.
-- **جدول <bdi>CVE</bdi>ها (اسلاید ۲۲):** دو شناسه‌ی <T id="cve" short /> با خطاهای حافظه از نوع <bdi>use-after-free</bdi> و <bdi>type confusion</bdi>. پیامد: خراب‌کردن حافظه‌ی فرایند و اجرای کد، و افشای حافظه‌ی پردازش‌گرهای <bdi>PHP</bdi> بدون احراز هویت. آنچه نشان داده شد: اجرای کد پیش از احراز هویت روی <bdi>WordPress</bdi>، <bdi>Drupal</bdi> و <bdi>Joomla</bdi>.
+- **جدول <bdi>CVE</bdi>ها (اسلاید ۲۲):** دو شناسه‌ی <T id="cve" short /> با خطاهای حافظه از نوع <bdi>use-after-free</bdi> و <bdi>type confusion</bdi>. پیامد: خراب‌کردن حافظه‌ی فرایند و اجرای کد، و افشای حافظه‌ی فرایندهای کارگر <bdi>PHP</bdi> (<bdi>PHP worker</bdi>) بدون احراز هویت. آنچه نشان داده شد: اجرای کد پیش از احراز هویت روی <bdi>WordPress</bdi>، <bdi>Drupal</bdi> و <bdi>Joomla</bdi>.
 - **نمودار حمله (اسلاید ۲۳):** مهاجم یک درخواست <bdi>HTTP POST</bdi> دست‌ساز می‌فرستد و در هر سه برنامه به اجرای کد از راه دور می‌رسد.
 - **افشای حافظه (اسلاید ۲۴):** با درخواست دست‌ساز، سرور در پاسخ بخشی از حافظه‌اش را برمی‌گرداند: متغیرهای محیطی، رمز پایگاه داده و کلیدهای <bdi>API</bdi>. یعنی رازهایی که در حافظه‌ی سرور بودند لو می‌روند، و ممکن است سرور با خطای کمبود حافظه (<bdi>OOM</bdi>) از کار بیفتد.
 
@@ -370,7 +372,7 @@ AV:N / AC:L / PR:L / UI:N / S:U / C:H / I:H / A:H
 | <bdi>S</bdi> | <bdi>Scope</bdi> | <bdi>Unchanged</bdi>: اثر در همان جزء می‌ماند |
 | <bdi>C</bdi>، <bdi>I</bdi>، <bdi>A</bdi> | اثر بر محرمانگی، یکپارچگی، دسترس‌پذیری | هر سه <bdi>High</bdi> |
 
-توجه: این بردار به قالب <bdi>CVSS v3.x</bdi> است (بخش <bdi>Scope</bdi> در <bdi>v4.0</bdi> وجود ندارد و جای خود را به اثر بر سیستم‌های بعدی داده است). در <bdi>v3.x</bdi> گروه <bdi>Temporal</bdi> (مثلاً آیا اکسپلویت عمومی وجود دارد) و <bdi>Environmental</bdi> (اهمیت سیستم در محیط خودت) امتیاز پایه را تعدیل می‌کنند؛ در <bdi>v4.0</bdi> گروه <bdi>Temporal</bdi> به <bdi>Threat</bdi> تغییر نام داده است. همین تعدیل‌ها پاسخ پرسش «عینی یا ذهنی؟» را نشان می‌دهند: امتیاز پایه نسبتاً استاندارد است، اما انتخاب مقدارها و به‌ویژه امتیاز محیطی به قضاوت ارزیاب بستگی دارد.
+تکمیلی (فراتر از اسلاید): این بردار به قالب <bdi>CVSS v3.x</bdi> است (بخش <bdi>Scope</bdi> در <bdi>v4.0</bdi> وجود ندارد و جای خود را به اثر بر سیستم‌های بعدی داده است). در <bdi>v3.x</bdi> گروه <bdi>Temporal</bdi> (مثلاً آیا اکسپلویت عمومی وجود دارد) و <bdi>Environmental</bdi> (اهمیت سیستم در محیط خودت) امتیاز پایه را تعدیل می‌کنند؛ در <bdi>v4.0</bdi> گروه <bdi>Temporal</bdi> به <bdi>Threat</bdi> تغییر نام داده است. همین تعدیل‌ها پاسخ پرسش «عینی یا ذهنی؟» را نشان می‌دهند: امتیاز پایه نسبتاً استاندارد است، اما انتخاب مقدارها و به‌ویژه امتیاز محیطی به قضاوت ارزیاب بستگی دارد.
 
 اسلاید ۳۱ پرسش‌های بحث کلاسی است: امنیت در توسعه‌ی نرم‌افزار در تجربه‌ی شما چه جایگاهی دارد؟ امروز چه ریسک‌هایی می‌بینید؟ بزرگ‌ترین چالش‌ها کجاست؟
 
@@ -420,11 +422,11 @@ AV:N / AC:L / PR:L / UI:N / S:U / C:H / I:H / A:H
 | ۴ | <T id="fail-securely" short /> | هنگام خطا دسترسی رد شود و جزئیات داخلی لو نرود |
 | ۵ | <bdi>Balance Security and Usability</bdi> | امنیتی که کار را ناممکن کند، دور زده می‌شود |
 | ۶ | <T id="least-privilege" short /> | هر کاربر و سرویس فقط حداقل حق لازم را دارد |
-| ۷ | <bdi>No</bdi> <T id="security-by-obscurity" short /> | امنیت نباید فقط بر پنهان‌ماندن طرز کار تکیه کند |
+| ۷ | <bdi>No Security by Obscurity</bdi> (نه به <T id="security-by-obscurity" short />) | امنیت نباید فقط بر پنهان‌ماندن طرز کار تکیه کند |
 | ۸ | <bdi>Fix Issues Correctly</bdi> | علت را رفع کن، نه فقط نشانه را؛ و بررسی کن جای دیگری هم همین خطا هست یا نه |
 | ۹ | <bdi>Minimize Attack Surfaces</bdi> | هر رابط، پورت و قابلیت اضافه یک در ورودی برای مهاجم است |
 | ۱۰ | <bdi>No Trust</bdi> | به هیچ ورودی یا سرویسی بدون بررسی اعتماد نکن |
-| ۱۱ | <T id="separation-of-duties" short /> | کار حساس بین چند نقش تقسیم شود |
+| ۱۱ | <bdi>Segregation of Duties</bdi> (<T id="separation-of-duties" short />) | کار حساس بین چند نقش تقسیم شود |
 
 این‌ها <T id="secure-by-design" /> هستند. اصل ۱۰، <bdi>No Trust</bdi>، به بخش ۳.۲ برمی‌گردد: در میکروسرویس‌ها حتی سرویس همسایه در همان شبکه هم بدون احراز هویت قابل اعتماد نیست، و برای همین سرویس‌ها اغلب با گواهی‌های <bdi>PKI</bdi> هویت یکدیگر را بررسی می‌کنند.
 
@@ -564,7 +566,7 @@ Get-ChildItem Cert:\LocalMachine\Root |
 
 - <De>Lifecycle: Creation → Discovery → Exploit → Disclosure → Countermeasure → Patch Available.</De>
 
-  اکسپلویت پیش از افشا یعنی روز صفر.
+  تکمیلی: اکسپلویت پیش از افشا یعنی روز صفر.
 
 - <De>CWE = Kategorie (Weakness), CVE = konkrete Schwachstelle (Vulnerability), Exploit = Weg der Ausnutzung.</De>
 
@@ -572,7 +574,7 @@ Get-ChildItem Cert:\LocalMachine\Root |
 
 - <De>CVSS v4.0: quantifiziert Auswirkungen (C, I, A) und Komplexität; höhere Zahl = kritischer.</De>
 
-  مقیاس ۰ تا ۱۰.
+  تکمیلی: مقیاس ۰ تا ۱۰.
 
 - <De>DevSecOps: DevOps-Team wird um Security erweitert; Verantwortung trägt das gesamte Team.</De>
 

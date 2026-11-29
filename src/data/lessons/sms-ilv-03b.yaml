@@ -63,7 +63,7 @@ terms:
     de: "das Cross-Site-Scripting, –"
     en: "cross-site scripting (XSS)"
     fa: "اسکریپت‌نویسی بین‌سایتی"
-    note_fa: "مهاجم کد JavaScript را در صفحه‌ای جا می‌دهد که مرورگر کاربر دیگری اجرا می‌کند، مثلاً از راه یک نظر در وبلاگ. از ۲۰۲۱ دسته‌ی جدا نیست و زیر Injection قرار می‌گیرد (جدول اسلاید ۳۹)."
+    note_fa: "مهاجم کد JavaScript را در صفحه‌ای جا می‌دهد که مرورگر کاربر دیگری اجرا می‌کند، مثلاً از راه یک نظر در وبلاگ. از ۲۰۲۱ دسته‌ی جدا نیست و زیر Injection قرار می‌گیرد (جدول اسلاید ۳۹ فقط نشان می‌دهد ردیف جدا ندارد؛ ادغام در Injection طبق OWASP، فراتر از اسلاید)."
     slide: 39
   - id: insecure-design
     de: "das unsichere Design, -s"
@@ -183,7 +183,7 @@ questions:
     answer: false
     correction: "A03:2025 Software Supply Chain Failures erweitert die Kategorie A06:2021 Vulnerable and Outdated Components; Software and Data Integrity Failures bleibt als A08 bestehen."
     explain_fa: "در اسلاید ۳۸ پیکان سبز از A06:2021 Vulnerable and Outdated Components به A03:2025 می‌رود و Software and Data Integrity Failures در هر دو نسخه رتبه‌ی ۸ است. اسلاید ۴۴ هم زیر عنوان A03:2025 هنوز می‌پرسد Was bedeutet Vulnerable and Outdated Components. [[software-supply-chain-failures]]"
-    why_tempting_fa: "هر دو دسته درباره‌ی نرم‌افزار شخص ثالث و منابع نامطمئن‌اند و هر دو اندازه‌گیری یکپارچگی را به عنوان پیشگیری دارند؛ برای همین مرزشان مبهم به نظر می‌رسد."
+    why_tempting_fa: "هر دو دسته درباره‌ی نرم‌افزار شخص ثالث و منابع نامطمئن‌اند و هر دو بررسی یکپارچگی (Verifikation/Überprüfung der Integrität) را به‌عنوان پیشگیری دارند؛ برای همین مرزشان مبهم به نظر می‌رسد."
     group: aenderungen
     slide: 38
 
@@ -445,6 +445,6 @@ questions:
       - "Fehler am Entstehungsort abfangen, Expect the worst, Logging"
       - "Rollback bei Fehlern (SAGA), konsistenter Zustand"
       - "Rate Limiting, Input-Validierung, Threat Modeling, Code Review"
-    explain_fa: "پرسش راهنما برای [[mishandling-exceptional-conditions]]: «وقتی چیزی خراب شود، سیستم در چه وضعیتی می‌ماند؟» اگر پاسخ «باز»، «نیمه‌کاره» یا «با جزئیات فنی در پیام خطا» باشد، این دسته است. پیشگیری را در چهار گروه اسلایدهای ۶۲ و ۶۳ به خاطر بسپار: مدیریت استثنا، پایش، تراکنش امن، و پیشگیری در طراحی."
+    explain_fa: "پرسش راهنما برای [[mishandling-exceptional-conditions]]: «وقتی چیزی خراب شود، سیستم در چه وضعیتی می‌ماند؟» اگر پاسخ «باز» یا «نیمه‌کاره» باشد، این دسته است. پیام خطا با جزئیات فنی مرزی است: اسلاید ۴۲ پیام خطای پیش‌فرضِ تغییرنیافته را مثال A02 می‌آورد، و فهرست CWE اسلاید ۶۲ (CWE-209/550) آن را به A10 هم وصل می‌کند؛ اگر سناریو درباره‌ی تنظیم پیش‌فرض سرور است A02، اگر درباره‌ی مدیریت خطا در کد است A10. پیشگیری را در چهار گروه اسلایدهای ۶۲ و ۶۳ به خاطر بسپار: مدیریت استثنا، پایش، تراکنش امن، و پیشگیری در طراحی."
     group: a10
     slide: 62

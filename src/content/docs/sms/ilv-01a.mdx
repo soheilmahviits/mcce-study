@@ -100,7 +100,7 @@ import { T, De, Explain, Quiz, TermTable, LessonHeader } from '~/components/less
 
 **الگوی معماری (اسلاید ۵).** وقتی یک مسئله‌ی معماری بارها در پروژه‌های مختلف تکرار شود، راه‌حل‌های خوب آن به‌صورت «الگو» نام‌گذاری و بازاستفاده می‌شوند. اسلاید ۵ تعریف ویکی‌پدیا را آورده است:
 
-<De slide="5" lang="en">An architectural pattern […] is a general, reusable solution to a commonly occurring problem in software architecture within a given context.</De>
+<De slide="5" lang="en">An architectural pattern often uses the same description as a general, reusable solution to a commonly occurring problem in software architecture within a given context.</De>
 
 <T id="architekturmuster" short /> را اسلاید با «<bdi>Pattern / Stile</bdi>» نام می‌برد و سه سبک را موضوع این درس می‌داند: معماری مونولیتی، معماری سرویس‌گرا و معماری میکروسرویس. جدول کنار اسلاید (از ویکی‌پدیا) نشان می‌دهد الگوها برای حوزه‌های زیادی وجود دارند؛ برای امتحان فقط همین سه سبک مهم‌اند.
 
@@ -182,7 +182,7 @@ import { T, De, Explain, Quiz, TermTable, LessonHeader } from '~/components/less
 
 <De slide="14" lang="en">A service is an implementation of a well-defined business functionality […]</De>
 
-**اتصال سست (اسلاید ۱۵).** <T id="lose-kopplung" /> **هدف معماری SOA** است و میزان وابستگی سرویس‌ها و سیستم‌ها به هم را توصیف می‌کند. نقطه‌ی مقابل آن اتصال محکم (<bdi>tight coupling</bdi>) است؛ اسلاید وب‌سرویس را مثال اتصال سست می‌آورد. قاعده: هر چه وابستگی کمتر، تغییر و توسعه ساده‌تر. اسلاید همچنین تفاوت سرویس بی‌حالت و باحالت (<bdi>Stateless / Stateful</bdi>) را نام می‌برد: سرویس بی‌حالت بین دو درخواست چیزی از مشتری به خاطر نمی‌سپارد، پس هر نمونه‌اش می‌تواند هر درخواستی را جواب دهد و جایگزین‌کردنش ساده است؛ سرویس باحالت وضعیت جلسه را نگه می‌دارد و به همین دلیل وابستگی بیشتری می‌سازد.
+**اتصال سست (اسلاید ۱۵).** <T id="lose-kopplung" /> **هدف معماری SOA** است و میزان وابستگی سرویس‌ها و سیستم‌ها به هم را توصیف می‌کند. نقطه‌ی مقابل آن اتصال محکم (<bdi>tight coupling</bdi>) است؛ اسلاید وب‌سرویس را مثال اتصال سست می‌آورد. قاعده: هر چه وابستگی کمتر، تغییر و توسعه ساده‌تر. اسلاید فقط «<bdi>Stateless vs. Stateful Services</bdi>» را نام می‌برد. (دانش عمومی، فراتر از اسلاید: سرویس بی‌حالت بین دو درخواست چیزی از مشتری به خاطر نمی‌سپارد، پس هر نمونه‌اش می‌تواند هر درخواستی را جواب دهد و جایگزین‌کردنش ساده است؛ سرویس باحالت وضعیت جلسه را نگه می‌دارد و معمولاً وابستگی بیشتری می‌سازد.)
 
 <De slide="15">Je weniger Abhängigkeiten desto einfacher sind Veränderungen / Erweiterungen</De>
 
@@ -237,7 +237,7 @@ import { T, De, Explain, Quiz, TermTable, LessonHeader } from '~/components/less
 | ویژگی | معنی |
 | --- | --- |
 | <bdi>Aufteilung durch Services</bdi> | هر سرویس یک واحد نرم‌افزاری است، مستقل قابل تعویض و به‌روزرسانی، و مستقل از زبان |
-| تمرکز بر کارکردهای اصلی کسب‌وکار | <T id="conways-law" short />؛ تیم‌های مستقل و هرکدام با همه‌ی مهارت‌های لازم، به‌جای یک تیم برای هر لایه‌ی فنی |
+| تمرکز بر کارکردهای اصلی کسب‌وکار | <T id="conways-law" short />؛ اسلاید: «<bdi>Unterschiedliche eigenständige Teams vs. ein Team mit allen Skills</bdi>». (برداشت تکمیلی طبق Fowler: تیم‌های چندمهارتی حول کارکرد کسب‌وکار، به‌جای تیم‌های جدا برای هر لایه‌ی فنی.) |
 | محصول، نه پروژه | پروژه پایان دارد، محصول چرخه‌ی عمر دارد؛ «<bdi>You build it, you run it</bdi>»؛ تیم مسئول محصول در محیط عملیاتی هم هست؛ نتیجه: <T id="devops" short /> |
 | <bdi>Smart endpoints</bdi> | «مشکل ESB چیست؟»؛ به‌جای آن پروتکل‌های ساده و صف پیام (<bdi>Message Queues</bdi>) |
 | <bdi>Decentralized Governance</bdi> | هیچ الزامی برای فناوری و زبان نیست؛ ابزار درست برای کار درست؛ تیم‌ها مسئول محصولشان‌اند |
@@ -325,14 +325,18 @@ import { T, De, Explain, Quiz, TermTable, LessonHeader } from '~/components/less
 
 | معیار | مونولیت | SOA | MSA |
 | --- | --- | --- | --- |
-| ساختار | یک برنامه = یک آرتیفکت | از سرویس‌ها تشکیل می‌شود | تقسیم اجزا به سرویس‌های جدا؛ هر کدام یک کارکرد مشخص کسب‌وکار |
-| فناوری | (اغلب) وابسته به فناوری | مستقل از فناوری، سیستم‌های ناهمگون | مستقل از زبان |
-| وابستگی | وابستگی زیاد اجزا به هم | <T id="lose-kopplung" short /> | مستقل و قابل تعویض |
-| ارتباط | داخل یک فرایند | میان‌افزار، مثلاً <bdi>ESB</bdi> | پروتکل‌های ساده |
+| ساختار | یک برنامه = یک آرتیفکت | از سرویس‌ها تشکیل می‌شود | هر سرویس یک کارکرد مشخص کسب‌وکار را در بر می‌گیرد |
+| فناوری | وابسته به فناوری | مستقل از فناوری، سیستم‌های ناهمگون | مستقل از زبان |
+| وابستگی | وابستگی اجزا به یکدیگر | <T id="lose-kopplung" short /> | مستقل و قابل تعویض |
+| ارتباط | (دانش عمومی، فراتر از اسلاید: معمولاً فراخوانی داخل یک فرایند) | میان‌افزار، مثلاً <bdi>ESB</bdi> | پروتکل‌های ساده |
 | داده | — | — | داده‌ی غیرمتمرکز (در LV 2: «<bdi>MSA basierte Datenhaltung</bdi>») |
 | ویژگی‌های دیگر | (اغلب) سیستم قدیمی | حاکمیت (فرایندها، استانداردها) | تیم‌های قابلیت‌محور، مقیاس‌پذیر، مقاوم در برابر خطا |
 
-نسخه‌ی <bdi>LV 2</bdi> کمی فرق دارد: برای مونولیت «اغلب وابسته به فناوری» و «وابستگی **زیاد** اجزا» می‌گوید، «حاکمیت» را برای SOA حذف کرده و برای MSA «تقسیم اجزا به سرویس‌های جدا» را آورده است.
+جدول بالا متن اسلاید ۳۳ است. نسخه‌ی <bdi>LV 2</bdi> (اسلاید ۴) کمی فرق دارد:
+
+- **مونولیت:** «اغلب وابسته به فناوری» (<bdi>Oftmals Technologieabhängig</bdi>) و «وابستگی‌های **زیاد** اجزا به یکدیگر» (<bdi>Große Abhängigkeiten der Komponenten untereinander</bdi>).
+- **SOA:** «حاکمیت» (<bdi>Governance</bdi>) حذف شده است.
+- **MSA:** «تقسیم اجزا به سرویس‌های جدا» (<bdi>Aufteilung der Komponenten in einzelne Services</bdi>) آمده؛ به‌جای «داده‌ی غیرمتمرکز» نوشته «<bdi>MSA basierte Datenhaltung</bdi>»؛ «مستقل» و «قابل تعویض» در یک مورد «<bdi>Unabhängig Austauschbar</bdi>» ادغام شده‌اند؛ و «<bdi>Feature Teams</bdi>»، «<bdi>Skalierbar</bdi>»، «<bdi>Robust gegen Fehler</bdi>» و «<bdi>Umfasst eine konkrete Geschäftsfunktion</bdi>» حذف شده‌اند.
 
 <Explain q="SOA و میکروسرویس هر دو از سرویس ساخته می‌شوند؛ مهم‌ترین تفاوتشان چیست؟ / Was ist der wichtigste Unterschied zwischen SOA und Microservices?">
 تفاوت در جای «هوش» و میزان استقلال است. در <T id="soa" short /> یک میان‌افزار مرکزی (<T id="enterprise-service-bus" short />) تبدیل داده، مسیریابی و یکپارچه‌سازی را انجام می‌دهد و حاکمیت مرکزی (فرایندها و استانداردها) مهم است؛ هدف اصلی یکپارچه‌کردن سیستم‌های ناهمگون موجود است. در <T id="microservice" short /> هوش در خود سرویس‌هاست، ارتباط با پروتکل‌های ساده انجام می‌شود، هر سرویس پایگاه‌داده‌ی خودش را دارد و یک تیم مستقل آن را از توسعه تا بهره‌برداری در اختیار دارد؛ هدف اصلی استقرار و مقیاس‌دهی مستقل است.

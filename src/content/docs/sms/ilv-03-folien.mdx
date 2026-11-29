@@ -395,7 +395,7 @@ import { T, De } from '~/components/lesson';
 
 **مثال (پایین راست):** ضعف «Improper input validation» (اعتبارسنجی ناکافی ورودی؛ اسلاید «Inproper» نوشته). آسیب‌پذیری حاصل در برنامه: XSS؛ در بخش نظرات یک وب‌اپ، مهاجم به دلیل اعتبارسنجی ناکافی پارامتر HTTP به نام `content` می‌تواند حمله‌ی Cross-Site Scripting علیه کاربران دیگر انجام دهد.
 
-**نمودار بالا راست** از OWASP Top 10 سال ۲۰۱۷ (نسخه‌ی آلمانی) مسیر یک حمله را از چپ به راست در شش ستون نشان می‌دهد: «منابع تهدید (Bedrohungsquellen)» با دو آدمک، «بردارهای حمله (Angriffsvektoren)» با سه جعبه‌ی Angriff، «آسیب‌پذیری‌ها (Schwachstellen)» با چهار جعبه، «اقدام‌های امنیتی (Sicherheitsmaßnahmen)» با سه جعبه‌ی Maßnahme، «پیامدهای فنی (Technische Auswirkungen)» با Ressource، Funktionalität و Ressource، و «پیامدهای تجاری (Auswirkungen auf das Unternehmen)» با سه جعبه‌ی Auswirkung. خط قرمز پررنگ یک حمله‌ی موفق است: از آدمک بالا، از Angriff دوم، به آسیب‌پذیری چهارم، از یک Maßnahme که آن را متوقف نمی‌کند (قرمز شده)، به Funktionalität و در نهایت به یک پیامد برای سازمان. مسیرهای نقطه‌چین صورتی حمله‌های دیگری‌اند که به جایی نرسیده‌اند یا متوقف شده‌اند. پیام: <T id="risiko" short /> وقتی به آسیب تبدیل می‌شود که <T id="bedrohung" short />، آسیب‌پذیری و نبود اقدام امنیتی مؤثر با هم جمع شوند.
+**نمودار بالا راست** از OWASP Top 10 سال ۲۰۱۷ (نسخه‌ی آلمانی) مسیر یک حمله را از چپ به راست در شش ستون نشان می‌دهد: «منابع تهدید (Bedrohungsquellen)» با دو آدمک، «بردارهای حمله (Angriffsvektoren)» با سه جعبه‌ی Angriff، «آسیب‌پذیری‌ها (Schwachstellen)» با چهار جعبه، «اقدام‌های امنیتی (Sicherheitsmaßnahmen)» با سه جعبه‌ی Maßnahme، «پیامدهای فنی (Technische Auswirkungen)» با Ressource، Funktionalität و Ressource، و «پیامدهای تجاری (Auswirkungen auf das Unternehmen)» با سه جعبه‌ی Auswirkung. خط قرمز پررنگ یک حمله‌ی موفق است: از آدمک بالا، از Angriff دوم، به آسیب‌پذیری چهارم، از یک Maßnahme که آن را متوقف نمی‌کند (قرمز شده)، به Funktionalität و در نهایت به یک پیامد برای سازمان. مسیرهای نقطه‌چین صورتی مسیرهای حمله‌ی ممکن دیگرند؛ بعضی به یک Ressource می‌رسند. خط قرمز فقط یک مسیر موفق را برجسته می‌کند. پیام: <T id="risiko" short /> وقتی به آسیب تبدیل می‌شود که <T id="bedrohung" short />، آسیب‌پذیری و نبود اقدام امنیتی مؤثر با هم جمع شوند.
 
 **برای امتحان:** سه تعریف را کلمه‌به‌کلمه یاد بگیر و مثال Improper input validation → XSS را بتوانی بیاوری.
 
@@ -658,7 +658,7 @@ import { T, De } from '~/components/lesson';
 - **Security Logging and Monitoring Failures:** از ۲۰۱۷ (A10)، A9، A09.
 - **Mishandling of Exceptional Conditions:** فقط در ستون ۲۰۲۵ (A10).
 
-سطرهای پایین‌تر دسته‌های قدیمی‌اند که امروز دیگر جدا نیستند: XML External Entity (XXE) در ۲۰۱۷ (A4) و ۲۰۲۱ (زرد، ادغام‌شده)؛ Code Quality Issues، Denial of Service و Memory Management Errors با برچسب A11 در ۲۰۲۱ (فراتر از اسلاید: A11 بخش «قدم‌های بعدی» آن نسخه بود، نه یک رتبه‌ی واقعی)؛ Unvalidated Input (A1 در ۲۰۰۳ و ۲۰۰۴)؛ Buffer Overflows (A5 در ۲۰۰۳ و ۲۰۰۴)؛ Cross Site Scripting (XSS) از ۲۰۰۳ تا ۲۰۱۷ (A4، A4، A1، A2، A3، A7)؛ Insecure Direct Object Reference از ۲۰۰۴ تا ۲۰۱۷ (آخرین بار زرد با A5)؛ Cross-Site Request Forgery (CSRF) در ۲۰۰۷ تا ۲۰۱۳؛ Unvalidated Redirects and Forwards در ۲۰۱۰ و ۲۰۱۳؛ Information Leakage and Improper Error Handling تا ۲۰۱۰؛ Malicious File Execution، Insecure Communications و Remote Administration Flaws در نسخه‌های اولیه؛ و Insufficient Attack Protection و Unprotected APIs که در هیچ ستون پر نشده‌اند.
+سطرهای پایین‌تر دسته‌های قدیمی‌اند که امروز دیگر جدا نیستند: XML External Entity (XXE) در ۲۰۱۷ (A4) و ۲۰۲۱ (A5 زرد، یعنی ادغام‌شده)؛ Denial of Service در ۲۰۰۴ (A9 زرد) و در ۲۰۲۱ مثل Code Quality Issues و Memory Management Errors با برچسب A11 (فراتر از اسلاید: A11 بخش «قدم‌های بعدی» آن نسخه بود، نه یک رتبه‌ی واقعی)؛ Unvalidated Input (A1 در ۲۰۰۳ و ۲۰۰۴)؛ Buffer Overflows (A5 در ۲۰۰۳ و ۲۰۰۴)؛ Cross Site Scripting (XSS) از ۲۰۰۳ تا ۲۰۱۷ (A4، A4، A1، A2، A3، A7)؛ Insecure Direct Object Reference از ۲۰۰۴ تا ۲۰۱۷ (آخرین بار زرد با A5)؛ Cross-Site Request Forgery (CSRF) در ۲۰۰۷ تا ۲۰۱۳؛ Unvalidated Redirects and Forwards در ۲۰۱۰ و ۲۰۱۳؛ Information Leakage and Improper Error Handling تا ۲۰۱۰؛ Malicious File Execution، Insecure Communications و Remote Administration Flaws در نسخه‌های اولیه؛ و Insufficient Attack Protection و Unprotected APIs که در هیچ ستون پر نشده‌اند.
 
 سه برداشت آموزنده: Injection سال‌ها اول بود و افتش یعنی فریم‌ورک‌ها بهتر محافظت می‌کنند، نه اینکه از بین رفته باشد؛ <T id="xss" short /> از ۲۰۲۱ زیر Injection است و <T id="idor" short /> از ۲۰۱۷ زیر Broken Access Control (هر دو طبق توضیح رسمی OWASP، فراتر از اسلاید)؛ و فقط Mishandling of Exceptional Conditions واقعاً تازه است.
 
@@ -677,7 +677,7 @@ import { T, De } from '~/components/lesson';
 
 <T id="broken-access-control" /> یعنی این بررسی وجود ندارد یا خراب است.
 
-**«مشکلات رایج در عمل (Häufige Probleme aus der Praxis)»:** استفاده از سرویس‌ها و توابعی که محدود نشده‌اند؛ خطا در «مفهوم مجوزها (das Berechtigungskonzept)»؛ کار نکردن درست تابع بررسی مجوز؛ و «نبود بررسی سمت سرور (keine serverseitige Prüfung)» که اسلاید آن را «بررسی یکپارچگی» نامیده است.
+**«مشکلات رایج در عمل (Häufige Probleme aus der Praxis)»:** استفاده از سرویس‌ها و توابعی که محدود نشده‌اند؛ خطا در «مفهوم مجوزها (das Berechtigungskonzept)»؛ کار نکردن درست تابع بررسی مجوز؛ و «نبود بررسی یکپارچگی در سمت سرور (keine serverseitige Prüfung der Integrität)».
 
 **کد سمت راست، دو کادر PHP:**
 
@@ -902,7 +902,7 @@ $row  = mysql_fetch_array(mysql_query(
 - **از کتابخانه‌های زبان برنامه‌نویسی و فریم‌ورک‌ها استفاده کن:** مثلاً Prepared Statement در PDO یا JDBC، یا موتور قالبی که خروجی را خودکار کدگذاری می‌کند، به جای escape دست‌ساز.
 - **از «عبارت‌های منظم (reguläre Ausdrücke, regular expressions)» استفاده کن:** برای بررسی قالب ورودی، مثل <code>^[0-9]+$</code> برای یک شناسه‌ی فقط عددی، یا همان <code>^(any|mx|cname)$</code> اسلاید ۴۸.
 
-سمت راست کمیک xkcd شماره‌ی ۳۲۷ است، در چهار کادر: مدرسه به مادری زنگ می‌زند که سیستم رایانه‌اش مشکل پیدا کرده است. معلوم می‌شود مادر نام پسرش را <code>Robert'); DROP TABLE Students;--</code> گذاشته؛ وقتی این نام در یک پرس‌وجوی SQL چسبانده شود، کوتیشن و پرانتز جمله‌ی قبلی را می‌بندند، <code>DROP TABLE Students</code> جدول دانش‌آموزان را پاک می‌کند و <code>--</code> باقی پرس‌وجو را به کامنت تبدیل می‌کند. مادر پسرش را «Little Bobby Tables» صدا می‌زند و در پایان به مدرسه توصیه می‌کند ورودی‌های پایگاه داده را «پاک‌سازی (sanitize)» کند. برای همین «Bobby Tables» در دنیای امنیت نماد SQL Injection است.
+سمت راست کمیک xkcd شماره‌ی ۳۲۷ است، در چهار کادر: مدرسه به یک مادر زنگ می‌زند و می‌گوید سیستم رایانه‌ای مدرسه مشکل پیدا کرده است. معلوم می‌شود مادر نام پسرش را <code>Robert'); DROP TABLE Students;--</code> گذاشته؛ وقتی این نام در یک پرس‌وجوی SQL چسبانده شود، کوتیشن و پرانتز جمله‌ی قبلی را می‌بندند، <code>DROP TABLE Students</code> جدول دانش‌آموزان را پاک می‌کند و <code>--</code> باقی پرس‌وجو را به کامنت تبدیل می‌کند. مادر پسرش را «Little Bobby Tables» صدا می‌زند و در پایان به مدرسه توصیه می‌کند ورودی‌های پایگاه داده را «پاک‌سازی (sanitize)» کند. برای همین «Bobby Tables» در دنیای امنیت نماد SQL Injection است.
 
 **برای امتحان:** «ALL input is evil» را با چهار منبع ورودی توضیح بده و بگو چرا لیست سفید امن‌تر از لیست سیاه است.
 
@@ -1145,8 +1145,6 @@ $row  = mysql_fetch_array(mysql_query(
 - خطاهایی را مشخص می‌کند که از «مدیریت نادرست خطا (falsches Error Handling)»، «خطای منطقی (der Logikfehler)» و <T id="fail-open" /> ناشی می‌شوند. Failing Open یعنی سیستم در حالت خطا «باز» می‌شود؛ مثلاً اگر سرویس مجوز جواب ندهد، به همه اجازه می‌دهد. نقطه‌ی مقابلش <T id="fail-securely" short /> است: در خطا رد کن.
 - هر چیزی که از «موقعیت‌ها و وضعیت‌های غیرعادی (abnormale Situationen & Zustände)» ناشی شود: پایگاه داده‌ای که جواب نمی‌دهد، دیسک پر، ورودی خالی، شبکه‌ی قطع.
 
-برچسب «Classification: NON-BUSINESS» پایین بعضی اسلایدها از این‌جا به بعد، برچسب طبقه‌بندی سند در سازمان مدرس است، نه محتوای درس.
-
 ### اسلاید ۶۱ · A10:2025 – Mishandling of Exceptional Conditions
 
 <De slide="61">Ausnutzen von Fehlern die durch unerwartetes Verhalten durch unerwartete Zustände entstehen</De>
@@ -1177,7 +1175,7 @@ $row  = mysql_fetch_array(mysql_query(
 - **«پایش و تشخیص حمله (Monitoring & Angriffserkennung)»** (روی اسلاید «Angriffserkennun» با غلط تایپی): «Auffälligkeiten»، یعنی رفتارهای غیرعادی، پیوسته پایش شوند؛ و واکنش‌های خودکار، مثلاً مسدودکردن موقت IPای که هزار خطا ساخته است.
 - **«پردازش امن تراکنش (sichere Transaktionsverarbeitung)»:** «Rollback» کامل در خطا با الگوی <T id="saga" short />، و تضمین «وضعیت سازگار و امن سیستم (konsistenter und sicherer Systemzustand)». در میکروسرویس‌ها یک تراکنش پایگاه داده‌ی واحد وجود ندارد؛ SAGA برای هر گام یک <T id="kompensierende-transaktion" short /> دارد، مثلاً اگر پرداخت شکست خورد، رزرو انبار و سفارش لغو شوند.
 
-**ستون راست، «List of Mapped CWEs»:** هجده CWE که OWASP به این دسته وصل کرده است، گروه‌بندی‌شده:
+**ستون راست، «List of Mapped CWEs»:** نوزده CWE که OWASP به این دسته وصل کرده است، گروه‌بندی‌شده:
 
 - **پیام خطای پرحرف:** CWE-209 پیام خطا با اطلاعات حساس؛ CWE-215 درج اطلاعات حساس در کد اشکال‌زدایی؛ CWE-550 پیام خطای تولیدشده در سرور با اطلاعات حساس.
 - **پارامترها:** CWE-234 رسیدگی‌نکردن به پارامتر غایب؛ CWE-235 رسیدگی نادرست به پارامترهای اضافه.
@@ -1278,10 +1276,12 @@ $row  = mysql_fetch_array(mysql_query(
 | --- | --- |
 | Vertraulichkeit (C) | محافظت در برابر دسترسی غیرمجاز به اطلاعات |
 | Integrität (I) | داده نباید بی‌آنکه کسی بفهمد تغییر کند |
-| Verfügbarkeit (A) | دسترسی به داده و سیستم در یک «بازه‌ی زمانی توافق‌شده (vereinbarter Zeitrahmen)» تضمین شود، مثلاً ۹۹٫۹ درصد در ماه طبق قرارداد |
+| Verfügbarkeit (A) | دسترسی به داده و سیستم در یک «بازه‌ی زمانی توافق‌شده (vereinbarter Zeitrahmen)» تضمین شود |
 | Authentifizierung | ویژگی‌های «اصالت، قابل‌بررسی‌بودن و قابل‌اعتمادبودن (Echtheit, Überprüfbarkeit, Vertrauenswürdigkeit)» یک شیء یا شخص، از راه هویتش |
 | Autorisierung | بررسی این‌که آیا اجازه‌ی دسترسی به یک شیء وجود دارد |
 | Nicht-Abstreitbarkeit | هیچ‌کس نتواند کاری را که انجام داده «به‌ناروا انکار کند (unzulässiges Abstreiten)» |
+
+تکمیلی: مثلاً ۹۹٫۹ درصد دسترس‌پذیری در ماه طبق قرارداد (SLA).
 
 یعنی سه‌گانه‌ی CIA با سه ویژگی دیگر کامل می‌شود: <T id="authentifizierung" short />، <T id="autorisierung" short /> و <T id="nicht-abstreitbarkeit" short />. مثال برای آخری: مشتری نمی‌تواند بگوید «من این سفارش را ثبت نکردم»، چون ثبت با امضای دیجیتال یا لاگ قابل اثبات است.
 
@@ -1459,7 +1459,7 @@ $row  = mysql_fetch_array(mysql_query(
 | Denial of Service | Verfügbarkeit | ACLs, Filtering, Quotas | فیلترکردن ترافیک و «سهمیه (die Quote, quota)» برای هر کاربر |
 | Elevation of Privilege | Autorisierung | ACLs, Rollen- und Berechtigungskonzepte, Reviews, Least-Privilege-Prinzip | مفهوم نقش و مجوز، بازبینی دوره‌ای حقوق، <T id="least-privilege" short /> |
 
-ACL یعنی «فهرست کنترل دسترسی (die Zugriffskontrollliste, access control list)»: برای هر منبع می‌گوید چه کسی چه کاری مجاز است. به همین دلیل در پنج ردیف از شش ردیف آمده است؛ فقط Repudiation آن را ندارد. <T id="digitale-signatur" short /> هم در سه ردیف S، T و R تکرار شده است.
+ACL یعنی «فهرست کنترل دسترسی (die Zugriffskontrollliste, access control list)»: برای هر منبع می‌گوید چه کسی چه کاری مجاز است. به همین دلیل در چهار ردیف از شش ردیف (Tampering، Information Disclosure، Denial of Service و Elevation of Privilege) آمده است؛ Spoofing و Repudiation آن را ندارند. <T id="digitale-signatur" short /> هم در سه ردیف S، T و R تکرار شده است.
 
 **برای امتحان:** برای هر حرف STRIDE یک اقدام استاندارد به آلمانی بنویس.
 

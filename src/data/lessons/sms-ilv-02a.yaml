@@ -263,11 +263,10 @@ questions:
 
   - id: tf-11
     type: tf
-    q: "Insider handeln laut Folie immer vorsätzlich."
-    answer: false
-    correction: "Insider können vorsätzlich oder unabsichtlich handeln."
+    q: "Laut Folie können Insider sowohl vorsätzlich als auch unabsichtlich zur Bedrohung werden."
+    answer: true
     explain_fa: "طبق اسلاید ۴۰، [[insider]] ممکن است عمداً (از سر حسادت یا برای پول) یا ناخواسته آسیب بزند، مثلاً کارمندی که روی لینک فیشینگ کلیک می‌کند."
-    why_tempting_fa: "واژه‌ی «عامل تهدید» حس نیت بد می‌دهد، اما خطای انسانی هم تهدید است."
+    why_tempting_fa: "واژه‌ی «عامل تهدید» حس نیت بد می‌دهد و ممکن است فکر کنی فقط آسیب عمدی حساب می‌شود؛ اما اسلاید خطای انسانی را هم تهدید می‌داند."
     group: akteure
     slide: 40
 
@@ -276,8 +275,8 @@ questions:
     q: "Hacktivism und Insider werden auf der Folie der Major League der Bedrohungsakteure zugeordnet."
     answer: false
     correction: "Hacktivism und Insider stehen in der Minor League; zur Major League gehören organisierte Kriminalität und staatliche Interessen."
-    explain_fa: "خط‌چین اسلاید ۴۰ [[bedrohungsakteur]] را دو دسته می‌کند. بالا (لیگ پایین): هکتیویسم و خودی‌ها. پایین (لیگ بالا): جرم سازمان‌یافته و دولت‌ها که منابع و توان بسیار بیشتری دارند."
-    why_tempting_fa: "خودی‌ها می‌توانند آسیب بزرگی بزنند و هکتیویست‌ها در خبرها پرسروصدا هستند؛ اما دسته‌بندی اسلاید بر اساس توان و منابع است."
+    explain_fa: "خط‌چین اسلاید ۴۰ [[bedrohungsakteur]] را دو دسته می‌کند. بالا (لیگ پایین): هکتیویسم و خودی‌ها. پایین (لیگ بالا): جرم سازمان‌یافته و دولت‌ها، احتمالاً چون منابع و توان بسیار بیشتری دارند."
+    why_tempting_fa: "خودی‌ها می‌توانند آسیب بزرگی بزنند و هکتیویست‌ها در خبرها پرسروصدا هستند؛ اما اسلاید آن‌ها را در Minor League گذاشته است؛ برداشت معقول این است که معیار، منابع و توان عامل است (این معیار در اسلاید نوشته نشده)."
     group: akteure
     slide: 40
 
@@ -449,7 +448,7 @@ questions:
       - "Informationssicherheit: alle Informationswerte, jede Form"
       - "Datenschutz: personenbezogene Daten, gesetzliche Vorschriften"
       - "TOM als Verbindung, Datenschutz braucht Datensicherheit"
-    explain_fa: "سه دایره‌ی تو در تو را به خاطر بیاور: [[it-sicherheit]] داخل [[informationssicherheit]] است. [[datenschutz]] دایره‌ی جداگانه‌ای است که با امنیت داده هم‌پوشانی دارد و نقطه‌ی اشتراکشان [[tom]] است."
+    explain_fa: "هرم اسلاید ۴۳ را به خاطر بیاور: [[it-sicherheit]] باریک‌ترین لایه و بخشی از [[informationssicherheit]] است. در نمودار اسلاید ۴۴ دایره‌ی امنیت داده/امنیت اطلاعات و دایره‌ی [[datenschutz]] هم‌پوشانی دارند و دایره‌ی وسطشان DSGVO-TOMs یعنی [[tom]] است."
     group: abgrenzung
     slide: 43
 

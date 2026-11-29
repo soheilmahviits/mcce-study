@@ -403,13 +403,13 @@ questions:
   - id: rc-04
     type: recall
     q: "Vergleichen Sie Monolith, SOA und Microservice-Architektur anhand von mindestens drei Kriterien."
-    model: "Aufbau: Der Monolith ist eine Anwendung = ein Artefakt; SOA besteht aus Services; MSA teilt die Komponenten in einzelne, kleine Services auf, die jeweils eine konkrete Geschäftsfunktion umfassen. Technologie: Der Monolith ist (oftmals) technologieabhängig; SOA ist technologieunabhängig und integriert heterogene Systeme; MSA ist sprachunabhängig. Kopplung und Kommunikation: Beim Monolithen bestehen große Abhängigkeiten der Komponenten untereinander; SOA setzt auf Loose Coupling und eine Middleware wie den ESB; MSA verwendet einfache Protokolle. Daten: Monolith und klassische SOA nutzen meist gemeinsame Datenbanken; MSA setzt auf dezentralisierte Datenhaltung. Weitere MSA-Merkmale: Feature Teams, unabhängig austauschbar, skalierbar, robust gegen Fehler. Der Monolith ist meistens ein Legacy-System; SOA betont Governance (Prozesse, Standards)."
+    model: "Aufbau: Der Monolith ist eine Anwendung = ein Artefakt; SOA besteht aus Services; MSA teilt die Komponenten in einzelne, kleine Services auf, die jeweils eine konkrete Geschäftsfunktion umfassen. Technologie: Der Monolith ist (oftmals) technologieabhängig; SOA ist technologieunabhängig und integriert heterogene Systeme; MSA ist sprachunabhängig. Kopplung und Kommunikation: Beim Monolithen bestehen große Abhängigkeiten der Komponenten untereinander; SOA setzt auf Loose Coupling und eine Middleware wie den ESB; MSA verwendet einfache Protokolle. Daten: MSA setzt auf dezentralisierte Datenhaltung (jeder Service verwaltet seine eigenen Daten). Weitere MSA-Merkmale: Feature Teams, unabhängig austauschbar, skalierbar, robust gegen Fehler. Der Monolith ist meistens ein Legacy-System; SOA betont Governance (Prozesse, Standards)."
     checklist:
       - "Aufbau: ein Artefakt / Services / kleine Services je Geschäftsfunktion"
       - "Technologie: abhängig / unabhängig, heterogen / sprachunabhängig"
-      - "Kommunikation: intern / ESB-Middleware / einfache Protokolle"
-      - "Daten: zentral / dezentralisierte Datenhaltung bei MSA"
-    explain_fa: "این همان هدف یادگیری آخر اسلاید ۲ است و جدول اسلاید ۳۳ (و اسلاید ۴ در LV 2) پاسخ مستقیمش است. ترفند حفظ کردن: تصویرهای همان اسلاید؛ یک قطعه‌ی بزرگ (مونولیت)، چند قطعه که با یک میله‌ی افقی (ESB) به هم وصل‌اند (SOA) و شکل‌های کوچک و مستقل بدون میله‌ی مرکزی (MSA). درباره‌ی داده: اسلایدها برای SOA چیزی صریح نمی‌گویند؛ «پایگاه‌داده‌ی مشترک» در SOA یک برداشت رایج است."
+      - "Kommunikation: ESB-Middleware (SOA) / einfache Protokolle (MSA)"
+      - "Daten: dezentralisierte Datenhaltung bei MSA"
+    explain_fa: "این همان هدف یادگیری آخر اسلاید ۲ است و جدول اسلاید ۳۳ (و اسلاید ۴ در LV 2) پاسخ مستقیمش است. ترفند حفظ کردن: تصویرهای همان اسلاید؛ یک قطعه‌ی بزرگ (مونولیت)، چند قطعه که با یک میله‌ی افقی (ESB) به هم وصل‌اند (SOA) و شکل‌های کوچک و مستقل بدون میله‌ی مرکزی (MSA). درباره‌ی داده: اسلایدها فقط برای MSA درباره‌ی داده حرف می‌زنند («Dezentralisierte Datenhaltung»). (دانش عمومی، فراتر از اسلاید: «پایگاه‌داده‌ی مشترک» برای مونولیت و SOA کلاسیک یک برداشت رایج است، اما روی اسلایدها نیست؛ پس در پاسخ آلمانی آن را به‌عنوان مطلب اسلاید ننویس.)"
     group: vergleich
     slide: 33
 

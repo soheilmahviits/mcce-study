@@ -217,7 +217,7 @@ Bedrohungsquellen → Angriffsvektoren → Schwachstellen → Sicherheitsmaßnah
 
 **هر اقدام کاهشی چه می‌کند؟**
 
-- <bdi>ACL</bdi> (فهرست کنترل دسترسی، <bdi>Access Control List</bdi>) برای هر منبع مشخص می‌کند چه کسی چه کاری مجاز است؛ برای همین در پنج ردیف از شش ردیف آمده است.
+- <bdi>ACL</bdi> (فهرست کنترل دسترسی، <bdi>Access Control List</bdi>) برای هر منبع مشخص می‌کند چه کسی چه کاری مجاز است؛ برای همین در چهار ردیف از شش ردیف (<bdi>T</bdi>، <bdi>I</bdi>، <bdi>D</bdi>، <bdi>E</bdi>) آمده است؛ فقط <bdi>S</bdi> و <bdi>R</bdi> آن را ندارند.
 - <T id="digitale-signatur" short /> هم هویت فرستنده را ثابت می‌کند (<bdi>S</bdi>)، هم تغییر را آشکار می‌کند (<bdi>T</bdi>)، هم انکار را سخت می‌کند (<bdi>R</bdi>).
 - <T id="protokollierung" short /> مدرک می‌سازد: چه کسی، کی، چه کرد (<bdi>R</bdi>).
 - <T id="verschluesselung" short /> داده را برای خواننده‌ی غیرمجاز بی‌معنا می‌کند (<bdi>I</bdi>).
@@ -309,7 +309,7 @@ Open Safe
 | <bdi>sehr wahrscheinlich</bdi> (خیلی محتمل) | هفته‌ای یک بار یا بیشتر |
 | <bdi>wahrscheinlich</bdi> (محتمل) | ماهی یک بار |
 | <bdi>möglich</bdi> (ممکن) | سالی یک بار |
-| <bdi>unwahrscheinlich</bdi> (نامحتمل) | هر ده سال یا کمتر |
+| <bdi>unwahrscheinlich</bdi> (نامحتمل) | یک بار در ده سال یا نادرتر از آن |
 
 و سه عامل طبق <bdi>NIST SP 800-30</bdi>: انگیزه و مهارت منبع تهدید، مستقیم‌بودن و پتانسیل آسیب آسیب‌پذیری، و میزان اثربخشی اقدام‌های امنیتی موجود.
 
@@ -336,7 +336,7 @@ Replay Attacks:      (10 + 10 +  5 +  5 + 5) / 5 = 7
 سپس تهدیدها بر اساس <bdi>Rating</bdi> **از بزرگ به کوچک** مرتب می‌شوند و بالاترین‌ها اول درمان می‌شوند.
 
 <Explain q="چرا در DREAD هر چه حمله آسان‌تر باشد، امتیاز بیشتر است؟ / Warum bedeutet ein hoher DREAD-Wert ein höheres Risiko?">
-چون <bdi>DREAD</bdi> در واقع دو نیمه‌ی فرمول ریسک را تخمین می‌زند. <bdi>Damage</bdi> و <bdi>Affected Users</bdi> «اثر» را می‌سنجند؛ <bdi>Reproducibility</bdi>، <bdi>Exploitability</bdi> و <bdi>Discoverability</bdi> «احتمال» را، چون حمله‌ای که آسان، تکرارپذیر، از اینترنت ممکن و منتشرشده است، احتمالاً زودتر رخ می‌دهد. پس عدد بالا یعنی هم آسیب زیاد و هم احتمال زیاد. ضعف روش: عددها ذهنی‌اند و دو نفر ممکن است امتیاز متفاوتی بدهند؛ برای همین اسلاید ۸۱ آن را «شبه‌کمّی» می‌نامد.
+چون <bdi>DREAD</bdi> در واقع دو نیمه‌ی فرمول ریسک را تخمین می‌زند. <bdi>Damage</bdi> و <bdi>Affected Users</bdi> «اثر» را می‌سنجند؛ <bdi>Reproducibility</bdi>، <bdi>Exploitability</bdi> و <bdi>Discoverability</bdi> «احتمال» را، چون حمله‌ای که آسان، تکرارپذیر، از اینترنت ممکن و منتشرشده است، احتمالاً زودتر رخ می‌دهد. پس عدد بالا یعنی هم آسیب زیاد و هم احتمال زیاد. ضعف روش: عددها ذهنی‌اند و دو نفر ممکن است امتیاز متفاوتی بدهند. اسلاید ۸۲ آن را «<bdi>Quantitatives Modell</bdi>» می‌نامد، اما نتیجه فقط یک رتبه‌بندی برای اولویت‌بندی است، نه اندازه‌گیری دقیق امنیت (اسلاید ۶۹: «<bdi>Sicherheit ist kein quantifizierbares Maß!</bdi>»). عنوان «شبه‌کمّی» در اسلاید ۸۱ مربوط به فرمول ریسک، <bdi>BSI</bdi> و <bdi>NIST</bdi> است.
 </Explain>
 
 ### ۳.۸ مثال کامل: از معماری تا اقدام کاهشی (<bdi>Folien 84–88</bdi>)
@@ -414,7 +414,7 @@ Cloud Storage <-HTTPS-> Web Service <--(2) HTTP--> Web Application <-JDBC-> SQL 
 
 **مقایسه با <bdi>STRIDE</bdi>.** <bdi>STRIDE</bdi> یک طرح دسته‌بندی است و معمولاً از نرم‌افزار شروع می‌شود (رویکرد نرم‌افزارمحور). <bdi>PASTA</bdi> یک فرایند کامل است که از کسب‌وکار شروع می‌کند، مهاجم را شبیه‌سازی می‌کند و همه‌ی ابزارهای دیگر را در خودش جا می‌دهد: <bdi>DFD</bdi> در مرحله‌ی ۳، درخت حمله در مرحله‌ی ۶ و امتیازدهی ریسک در مرحله‌ی ۷. هزینه‌ی این کامل‌بودن، کار و زمان بیشتر است.
 
-**منابع پیشنهادی (اسلاید ۹۲)** شامل راهنمای شروع ابزار مدل‌سازی تهدید مایکروسافت، مقاله‌ی <bdi>MSDN</bdi> درباره‌ی <bdi>STRIDE</bdi>، فهرست دوازده روش مدل‌سازی تهدید از <bdi>SEI</bdi> دانشگاه کارنگی ملون، صفحه‌ی فرایند مدل‌سازی تهدید <bdi>OWASP</bdi> و دو منبع از <bdi>MITRE</bdi> است. اسلاید ۹۳ پایان بخش است (<bdi>Fragen?</bdi>).
+**منابع پیشنهادی (اسلاید ۹۲)** شامل راهنمای شروع ابزار مدل‌سازی تهدید مایکروسافت، مقاله‌ی <bdi>MSDN</bdi> درباره‌ی <bdi>STRIDE</bdi>، فهرست دوازده روش مدل‌سازی تهدید از <bdi>SEI</bdi> دانشگاه کارنگی ملون، صفحه‌ی فرایند مدل‌سازی تهدید <bdi>OWASP</bdi>، یک پست وبلاگ <bdi>ISC2</bdi> درباره‌ی روش <bdi>MITRE</bdi> و یک گزارش <bdi>MITRE</bdi> درباره‌ی مدل‌سازی تهدید سایبری است. اسلاید ۹۳ پایان بخش است (<bdi>Fragen?</bdi>).
 
 ## ۴. کار عملی — Praxis
 
@@ -516,13 +516,13 @@ Browser ──HTTPS──▶ API Gateway ──HTTP──▶ Order Service ─�
 
 - <De>Mitigation: S – Kerberos, Signaturen, PKI; T – ACLs, Signaturen; R – Logging, Signaturen; I – ACLs, Verschlüsselung; D – ACLs, Filtering, Quotas; E – ACLs, Rollenkonzepte, Reviews, Least Privilege.</De>
 
-  <bdi>ACL</bdi> در همه به‌جز <bdi>R</bdi>؛ امضای دیجیتال در <bdi>S</bdi>، <bdi>T</bdi>، <bdi>R</bdi>.
+  <bdi>ACL</bdi> در همه به‌جز <bdi>S</bdi> و <bdi>R</bdi>؛ امضای دیجیتال در <bdi>S</bdi>، <bdi>T</bdi>، <bdi>R</bdi>.
 
 - <De>STRIDE-per-Element: Entität S, R; Datenfluss T, I, D; Datenablage T, R, I, D; Prozess alle sechs.</De>
 
   فرایند تنها عنصری است که همه‌ی شش حرف را دارد.
 
-- <De>DREAD: Damage, Reproducibility, Exploitability, Affected Users, Discoverability; je 0/5/10; Rating = Durchschnitt; absteigend sortieren.</De>
+- <De>DREAD: Damage, Reproducibility, Exploitability, Affected Users, Discoverability; je 0/5/10; Rating ≈ Durchschnitt (Ausnahme ID 1); absteigend sortieren.</De>
 
   هر چه حمله آسان‌تر و آسیب بیشتر، عدد بالاتر.
 

@@ -221,7 +221,7 @@ questions:
     q: "Patterns sollten laut Folien ausschließlich in der Phase der Architekturentwicklung angewendet werden."
     answer: false
     correction: "Patterns sollten in den verschiedensten Phasen angewendet werden: Entwicklung der Architektur, Softwareentwicklung, Testing, Betrieb usw."
-    explain_fa: "اسلاید ۳۷ چهار مرحله را نام می‌برد و با «و غیره» تمام می‌کند. نمودار کنار اسلاید هم نشان می‌دهد الگو در همه‌ی سطح‌ها هست، از Clean Code و الگوهای طراحی تا سبک‌ها و الگوهای معماری. در درس هم [[circuit-breaker]] الگوی دوران بهره‌برداری است، نه فقط طراحی."
+    explain_fa: "اسلاید ۳۷ چهار مرحله را نام می‌برد و با «و غیره» تمام می‌کند. نمودار کنار اسلاید نشان می‌دهد الگوها در چند سطح از پشته‌ی طراحی وجود دارند: الگوهای طراحی (مثل Observer، Strategy)، الگوهای معماری (مثل MVC) و الگوهای سازمانی (Enterprise Patterns). در درس هم [[circuit-breaker]] الگوی دوران بهره‌برداری است، نه فقط طراحی."
     why_tempting_fa: "بیشتر الگوهای این درس «الگوی معماری» نام دارند؛ پس آدم فکر می‌کند فقط هنگام طراحی معماری کاربرد دارند."
     slide: 37
 

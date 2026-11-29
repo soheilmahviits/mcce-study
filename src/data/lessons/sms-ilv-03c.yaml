@@ -156,7 +156,7 @@ questions:
     answer: false
     correction: "Laut Folie 79 richtet sich Repudiation gegen die Nicht-Abstreitbarkeit; Folie 77 nennt als angegriffenes Schutzziel Authentizität bzw. Integrität."
     explain_fa: "[[repudiation]] یعنی انکار یک عمل؛ این به [[nicht-abstreitbarkeit]] آسیب می‌زند. اسلاید ۷۷ به‌جای آن «اصالت یا یکپارچگی» را آورده، چون انکارناپذیری روی این دو بنا شده: باید ثابت شود چه کسی بوده و سابقه تغییر نکرده است. دسترس‌پذیری هدف [[denial-of-service]] است."
-    why_tempting_fa: "در کلمه‌ی STRIDE، حرف R کنار D قرار ندارد ولی در فهرست شش ویژگی، جای سطرها به‌راحتی جابه‌جا می‌شود. هر ردیف را با یک جمله‌ی ساده حفظ کن: «انکار ← انکارناپذیری»."
+    why_tempting_fa: "Repudiation (Verleugnung) و Denial of Service (Verweigerung des Dienstes) هر دو معنای «انکار/امتناع» دارند، پس ذهن R را با D و در نتیجه با دسترس‌پذیری قاطی می‌کند. هر ردیف را با یک جمله حفظ کن: «انکار یک عمل ← انکارناپذیری»، «از کار انداختن سرویس ← دسترس‌پذیری»."
     group: stride-schutzziele
     slide: 79
 
@@ -270,9 +270,9 @@ questions:
 
   - id: tf-20
     type: tf
-    q: "Im Beispiel der Folien ergibt sich die DREAD-Bewertung als Durchschnitt der fünf Einzelwerte; so erhält Data Flow Sniffing mit 10, 10, 10, 10 und 0 den Wert 8."
+    q: "Im Beispiel der Folien entsprechen die Ratings von Data Flow Sniffing (10, 10, 10, 10, 0 → 8) und Replay Attacks (10, 10, 5, 5, 5 → 7) jeweils dem Durchschnitt der fünf Einzelwerte."
     answer: true
-    explain_fa: "(۱۰ + ۱۰ + ۱۰ + ۱۰ + ۰) ÷ ۵ = ۸. همین قاعده برای Replay Attacks هم جواب می‌دهد: (۱۰ + ۱۰ + ۵ + ۵ + ۵) ÷ ۵ = ۷. اسلایدها فرمول را صریح نمی‌نویسند؛ از اعداد جدول اسلاید ۸۷ به دست می‌آید."
+    explain_fa: "(۱۰ + ۱۰ + ۱۰ + ۱۰ + ۰) ÷ ۵ = ۸. همین قاعده برای Replay Attacks هم جواب می‌دهد: (۱۰ + ۱۰ + ۵ + ۵ + ۵) ÷ ۵ = ۷. اسلایدها فرمول را صریح نمی‌نویسند؛ از اعداد جدول اسلاید ۸۷ به دست می‌آید. ردیف ۱ جدول (۰، ۰، ۵، ۵، ۵ ← ۵) با میانگین نمی‌خواند؛ بخش «سؤالات باز» را ببین."
     group: dread
     slide: 87
 
@@ -341,8 +341,8 @@ questions:
     type: tf
     q: "Laut Folien ist Sicherheit ein quantifizierbares Maß, das sich mit DREAD exakt bestimmen lässt."
     answer: false
-    correction: "Laut Folie 69 ist Sicherheit kein quantifizierbares Maß; Modelle wie DREAD oder Risiko = Eintrittswahrscheinlichkeit × Schaden liefern nur eine pseudo-quantitative Einstufung zur Priorisierung."
-    explain_fa: "عددهای DREAD تخمین‌های تقریبی‌اند (۰، ۵ یا ۱۰) و دو نفر ممکن است به یک تهدید امتیاز متفاوتی بدهند. فایده‌شان مقایسه و اولویت‌بندی تهدیدهاست، نه اندازه‌گیری دقیق «میزان امنیت». اسلاید ۸۱ هم عنوان «راهبردهای ارزیابی شبه‌کمّی» دارد."
+    correction: "Laut Folie 69 ist Sicherheit kein quantifizierbares Maß; DREAD (Folie 82: „Quantitatives Modell“) liefert nur eine Einstufung zur Priorisierung von Gefahren, keine exakte Messung der Sicherheit."
+    explain_fa: "عددهای DREAD تخمین‌های تقریبی‌اند (۰، ۵ یا ۱۰) و دو نفر ممکن است به یک تهدید امتیاز متفاوتی بدهند. فایده‌شان مقایسه و اولویت‌بندی تهدیدهاست، نه اندازه‌گیری دقیق «میزان امنیت». عنوان «راهبردهای ارزیابی شبه‌کمّی» در اسلاید ۸۱ برای فرمول ریسک، BSI و NIST است؛ اسلاید ۸۲ خود DREAD را «Quantitatives Modell» می‌نامد، ولی خروجی آن هم فقط برای اولویت‌بندی است."
     why_tempting_fa: "اسلاید ۸۲ عنوان «Quantitatives Modell – DREAD» دارد و خروجی‌اش عدد است؛ اما اسلاید ۶۹ با علامت تعجب می‌گوید امنیت قابل اندازه‌گیری نیست."
     slide: 69
 
@@ -350,12 +350,12 @@ questions:
     type: tf
     q: "Laut Folien gilt Risiko = Eintrittswahrscheinlichkeit × Schaden; nach BSI gilt ein Ereignis, das etwa einmal pro Monat eintritt, als „wahrscheinlich“."
     answer: true
-    explain_fa: "پله‌های BSI در اسلاید ۸۱: «خیلی محتمل» یعنی هفته‌ای یک بار یا بیشتر، «محتمل» یعنی ماهی یک بار، «ممکن» یعنی سالی یک بار، «نامحتمل» یعنی هر ده سال یا کمتر. [[risiko]] حاصل‌ضرب احتمال و میزان آسیب است."
+    explain_fa: "پله‌های BSI در اسلاید ۸۱: «خیلی محتمل» یعنی هفته‌ای یک بار یا بیشتر، «محتمل» یعنی ماهی یک بار، «ممکن» یعنی سالی یک بار، «نامحتمل» یعنی یک بار در ده سال یا نادرتر از آن. [[risiko]] حاصل‌ضرب احتمال و میزان آسیب است."
     slide: 81
 
   - id: tf-30
     type: tf
-    q: "In einem Angriffsbaum nach Schneier ist ein UND-verknüpfter Knoten bereits dann möglich, wenn eines seiner Kindknoten möglich ist."
+    q: "In einem Angriffsbaum nach Schneier ist ein UND-verknüpfter Knoten bereits dann möglich, wenn einer seiner Kindknoten möglich ist."
     answer: false
     correction: "Ein UND-Knoten ist nur möglich, wenn alle Kindknoten möglich sind; im Beispiel ist Eavesdrop unmöglich, weil Listen to Conversation (P) mit Get Target to State Combo (I) verknüpft ist."
     explain_fa: "در [[angriffsbaum]] گره‌های عادی OR هستند: یکی از راه‌ها کافی است. گره AND یعنی مهاجم باید همه‌ی کارها را انجام دهد؛ اگر یکی ناممکن باشد، کل شاخه ناممکن است. در مثال اسلاید ۸۰ فقط دو راه ممکن برای بازکردن گاوصندوق می‌ماند: بریدن گاوصندوق و رشوه‌دادن."
@@ -373,7 +373,7 @@ questions:
       - "Information Disclosure – Vertraulichkeit – ACLs, Verschlüsselung"
       - "Denial of Service – Verfügbarkeit – ACLs, Filtering, Quotas"
       - "Elevation of Privilege – Autorisierung – ACLs, Rollenkonzepte, Least Privilege"
-    explain_fa: "این جدول قلب درس است. ترفند حفظ کردن: سه حرف وسط کلمه، یعنی T، I و D، همان سه‌گانه‌ی CIA هستند به ترتیب I، C و A؛ سه حرف دیگر، یعنی S، R و E، سه ویژگی تکمیلی اسلاید ۶۹ هستند: اصالت یا احراز هویت، [[nicht-abstreitbarkeit]] و [[autorisierung]]."
+    explain_fa: "این جدول قلب درس است. ترفند حفظ کردن: سه حرف T، I و D همان سه‌گانه‌ی CIA هستند (به ترتیب I، C و A)؛ سه حرف دیگر، یعنی S، R و E، سه ویژگی تکمیلی اسلاید ۶۹ هستند: اصالت یا احراز هویت، [[nicht-abstreitbarkeit]] و [[autorisierung]]."
     group: stride-schutzziele
     slide: 79
 
